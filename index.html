@@ -536,14 +536,15 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
   .step-h .sub2{font-size:14px}
   .step-h .cnt{flex:none;margin-left:0;text-align:right;padding-top:4px}
   .step-h .cnt .dots{justify-content:flex-end}
-  .size{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k p" "n n" "d d";column-gap:12px;align-items:start;padding:14px 16px 15px}
+  .size{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k p" "n n" "d d";column-gap:12px;align-items:center;padding:14px 16px 40px}
   .size .k{grid-area:k;height:auto;line-height:1;font-size:22px}
   .size.basis .k{font-size:11px;line-height:1;margin-bottom:2px}
   .size .n{grid-area:n;margin-top:6px;font-size:16px}
   .size .d{grid-area:d;margin-top:4px;font-size:12.5px;gap:0}
   .size .inkl{display:none}
-  .size .p{grid-area:p;margin-top:0;padding-top:0;font-size:21px;text-align:right;white-space:nowrap;line-height:1}
-  .size .p small{font-size:10.5px;max-width:none;white-space:nowrap;margin-left:auto;line-height:1.3}
+  .size .p{grid-area:p;align-self:center;margin:0;padding:6px 12px;font-size:16px;line-height:1;letter-spacing:-.01em;white-space:nowrap;background:var(--ink);color:#fff;border-radius:999px}
+  .size.on .p{background:var(--sage-deep)}
+  .size .p small{display:block;position:absolute;left:16px;right:16px;bottom:12px;margin:0;max-width:none;white-space:nowrap;font-size:11.5px;font-weight:400;color:var(--ink-3);border-top:1px solid var(--line);padding-top:8px;text-align:left}
   .size .p small .u{display:none}
   .size .n{margin-top:10px}
   .size .tag{top:auto;bottom:100%;right:12px;transform:translateY(50%)}

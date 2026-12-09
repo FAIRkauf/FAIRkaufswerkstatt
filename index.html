@@ -143,6 +143,25 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 .ph-btns{display:flex;gap:6px;margin-top:10px}
 .ph-btns span{flex:1;text-align:center;padding:8px 0;border-radius:999px;font-size:12px;font-weight:500;background:#e7efed;color:var(--ink)}
 .ph-btns span.p{background:var(--butter);color:var(--ink)}
+.ph-stage{display:grid}
+.ph-stage>.ph-body{grid-area:1/1;align-content:start;opacity:0;transition:opacity .7s ease;pointer-events:none}
+.ph-stage>.ph-body.on{opacity:1;pointer-events:auto}
+.ph-list{display:grid;gap:9px;padding:10px 12px}
+.ph-list .ph-row .ico b{font-size:11px;font-weight:700;color:var(--sage-deep)}
+.ph-list .ph-row .ico b.ok{color:var(--sage-deep)}.ph-list .ph-row .ico b.du{color:#6b5500}
+.ph-list .ph-row .ico:has(b.du){background:var(--butter)}
+.ph-list .ph-row .ico b.dt{display:grid;line-height:1;font-size:12px;color:var(--ink)}
+.ph-list .ph-row .ico b.dt small{font-size:8.5px;font-weight:500;color:var(--ink-3);margin-top:2px}
+.ph-chip{margin-left:auto;flex:none;font-size:10px;font-weight:600;padding:4px 8px;border-radius:999px;background:var(--sage-soft);color:var(--sage-deep)}
+.ph-chip.neu{background:var(--ink);color:#fff}.ph-chip.p{background:var(--butter);color:var(--ink)}
+.ph-kpis{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.ph-kpis div{background:var(--paper);border-radius:9px;padding:9px 10px}
+.ph-kpis b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1;color:var(--ink)}
+.ph-kpis span{display:block;font-size:10px;color:var(--ink-2);margin-top:4px}
+.ph-bars{display:flex;align-items:flex-end;gap:5px;height:64px;margin-top:10px}
+.ph-bars i{flex:1;background:var(--sage);border-radius:3px 3px 1px 1px}.ph-bars i.hi{background:var(--sage-deep)}
+.ph-axis{display:flex;gap:5px;margin-top:4px}.ph-axis span{flex:1;text-align:center;font-size:8.5px;color:var(--ink-3)}
+.ph-prog{height:5px;border-radius:999px;background:var(--paper-2);margin-top:10px;overflow:hidden}.ph-prog i{display:block;height:100%;width:80%;background:var(--sage-deep);border-radius:999px}
 .ph-tabs{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:10px 8px 18px;background:rgba(255,255,255,.92);border-top:1px solid var(--line);backdrop-filter:blur(10px)}
 .ph-tabs span{font-size:9.5px;font-weight:500;color:var(--ink-3);display:flex;flex-direction:column;align-items:center;gap:3px}
 .ph-tabs span.on{color:var(--ink)}
@@ -480,6 +499,11 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
   .ph-ring .big{font-size:19px}
   .ph-tabs{padding:9px 8px 12px}
   .hero .ph-body>.ph-card:nth-of-type(3){display:none}
+  .hero .hs[data-tab="1"] .ph-list .ph-row:nth-child(4){display:none}
+  .hero .ph-list{gap:7px;padding:8px 11px}
+  .hero .ph-kpis{gap:5px;margin-top:8px}.hero .ph-kpis div{padding:6px 9px}.hero .ph-kpis b{font-size:15px}.hero .ph-kpis span{margin-top:2px}
+  .hero .ph-bars{height:34px;margin-top:6px}
+  .hero .ph-prog{margin-top:8px}
   .fp .fp-scr>.ph-card:first-child .ph-eyebrow,.fp .fp-scr>.ph-card:first-child .ph-h{display:none}
   .fp .fp-scr>.ph-card:first-child .ph-ring{margin-top:0}
   /* Listen statt Kartenstapel */
@@ -588,7 +612,8 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
         <div class="phone-screen">
           <div class="phone-notch"></div>
           <div class="ph-top"><span class="ph-logo"><b>FAIRkaufs</b>WERKSTATT</span><span class="ph-av">SK</span></div>
-          <div class="ph-body">
+          <div class="ph-stage" id="heroStage">
+          <div class="ph-body hs on" data-tab="0">
             <div class="ph-card">
               <div class="ph-eyebrow">Dein Verkaufsfahrplan</div>
               <div class="ph-h">Hallo Sabine, drei neue Anfragen seit gestern.</div>
@@ -612,6 +637,61 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
               <div class="ph-row"><span class="ico"><svg class="sym" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
                 <div><div class="t">Sa 11:00 · Besichtigung</div><div class="u">2 Gäste · Gästeliste steht</div></div></div>
             </div>
+          </div>
+          <div class="ph-body hs" data-tab="1">
+            <div class="ph-card">
+              <div class="ph-eyebrow">Anfragen</div>
+              <div class="ph-h">9 Interessenten, 3 noch ungeprüft.</div>
+            </div>
+            <div class="ph-card ph-list">
+              <div class="ph-row"><span class="ico"><b>I9</b></span><div><div class="t">Interessent 9</div><div class="u">Exposé geöffnet · als Nächstes: Selbstauskunft</div></div><span class="ph-chip neu">Neu</span></div>
+              <div class="ph-row"><span class="ico"><b>I8</b></span><div><div class="t">Interessent 8</div><div class="u">Selbstauskunft vollständig · Finanzierung bestätigt</div></div><span class="ph-chip p">Einladen</span></div>
+              <div class="ph-row"><span class="ico"><b>I7</b></span><div><div class="t">Interessent 7</div><div class="u">Besichtigung Sa 11:00 · als Nächstes: Rückmeldung</div></div><span class="ph-chip">Termin</span></div>
+              <div class="ph-row"><span class="ico"><b>I5</b></span><div><div class="t">Interessent 5</div><div class="u">Rückmeldung „sehr interessiert“ · als Nächstes: Kaufangebot</div></div><span class="ph-chip">Angebot</span></div>
+            </div>
+          </div>
+          <div class="ph-body hs" data-tab="0">
+            <div class="ph-card">
+              <div class="ph-eyebrow">Deine Vermarktung läuft</div>
+              <div class="ph-h">Zahlen aller Portale, Stand heute.</div>
+              <div class="ph-kpis">
+                <div><b>1.284</b><span>Aufrufe gesamt</span></div>
+                <div><b>37</b><span>auf Merklisten</span></div>
+                <div><b>9</b><span>Anfragen</span></div>
+                <div><b>2</b><span>Finanzierung bestätigt</span></div>
+              </div>
+            </div>
+            <div class="ph-card">
+              <div class="ph-eyebrow">Aufrufe je Woche</div>
+              <div class="ph-bars" aria-hidden="true"><i style="height:38%"></i><i style="height:52%"></i><i style="height:47%"></i><i style="height:72%"></i><i class="hi" style="height:100%"></i><i style="height:30%"></i></div>
+              <div class="ph-axis"><span>KW 45</span><span>46</span><span>47</span><span>48</span><span>49</span><span>läuft</span></div>
+            </div>
+          </div>
+          <div class="ph-body hs" data-tab="2">
+            <div class="ph-card">
+              <div class="ph-eyebrow">Termine und nächste Schritte</div>
+              <div class="ph-h">Diese Woche: zwei Besichtigungen.</div>
+            </div>
+            <div class="ph-card ph-list">
+              <div class="ph-row"><span class="ico"><b class="dt">6.<small>Sa</small></b></span><div><div class="t">11:00 · Besichtigung</div><div class="u">Interessent 7 und Interessent 8 · Gästeliste steht</div></div></div>
+              <div class="ph-row"><span class="ico"><b class="dt">7.<small>So</small></b></span><div><div class="t">14:00 · Besichtigung</div><div class="u">Interessent 5, zweiter Termin mit Gutachter</div></div></div>
+              <div class="ph-row"><span class="ico"><b class="dt">9.<small>Di</small></b></span><div><div class="t">17:00 · Beratung per Video</div><div class="u">30 Minuten, Preis und Rückmeldungen</div></div></div>
+              <div class="ph-row"><span class="ico"><b class="dt">12.<small>Fr</small></b></span><div><div class="t">Vermarktungsbericht 4</div><div class="u">kommt als PDF und per E-Mail</div></div></div>
+            </div>
+          </div>
+          <div class="ph-body hs" data-tab="3">
+            <div class="ph-card">
+              <div class="ph-eyebrow">Unterlagen</div>
+              <div class="ph-h">4 von 5 Pflichtunterlagen liegen vor.</div>
+              <div class="ph-prog"><i></i></div>
+            </div>
+            <div class="ph-card ph-list">
+              <div class="ph-row"><span class="ico"><b class="ok">✓</b></span><div><div class="t">Grundbuchauszug</div><div class="u">liegt vor · geschwärzt</div></div></div>
+              <div class="ph-row"><span class="ico"><b class="ok">✓</b></span><div><div class="t">Grundriss</div><div class="u">liegt vor</div></div></div>
+              <div class="ph-row"><span class="ico"><b class="ok">✓</b></span><div><div class="t">Energieausweis</div><div class="u">gültig bis 2034</div></div></div>
+              <div class="ph-row"><span class="ico"><b class="du">!</b></span><div><div class="t">Teilungserklärung</div><div class="u">du bist dran</div></div></div>
+            </div>
+          </div>
           </div>
           <div class="ph-tabs">
             <span class="on"><svg class="sym" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Übersicht</span>
@@ -1158,6 +1238,20 @@ document.getElementById("leadForm").addEventListener("submit", e => {
 
 /* Fahrplan: Phase links wählen, Handy rechts wechselt */
 function fahrplan(i){ document.querySelectorAll('.fp-item').forEach(b=>{ const on=+b.dataset.i===i; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); if(on && innerWidth<=760 && b.scrollIntoView) b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'}); }); document.querySelectorAll('.fp-scr,.fp-tool').forEach(e=>{ e.hidden = +e.dataset.i!==i; }); }
+/* Hero-Tablet: Bildschirme wechseln von selbst (Übersicht, Anfragen, Zahlen, Termine, Unterlagen) */
+(() => {
+  const stage = document.getElementById('heroStage'); if (!stage) return;
+  const scr = [...stage.querySelectorAll('.hs')], tabs = [...stage.parentElement.querySelectorAll('.ph-tabs span')];
+  let i = 0, timer = null;
+  const zeige = n => { i = (n + scr.length) % scr.length; scr.forEach((e, k) => e.classList.toggle('on', k === i)); tabs.forEach((t, k) => t.classList.toggle('on', k === +scr[i].dataset.tab)); };
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start = () => { if (ruhig || timer) return; timer = setInterval(() => zeige(i + 1), 4200); };
+  const stopp = () => { clearInterval(timer); timer = null; };
+  stage.parentElement.addEventListener('click', () => { zeige(i + 1); stopp(); start(); });
+  const fest = new URLSearchParams(location.search).get('hs'); if (fest !== null) { zeige(+fest); return; }
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : stopp()), {threshold: .3}).observe(stage); else start();
+  document.addEventListener('visibilitychange', () => document.hidden ? stopp() : start());
+})();
 </script>
 </body>
 </html>

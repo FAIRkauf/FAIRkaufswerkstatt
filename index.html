@@ -374,9 +374,11 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 .faq .a{padding:0 4px 22px;color:var(--ink-2);font-size:16px;max-width:860px}
 
 /* ---------- Partner ---------- */
-.partners{display:flex;justify-content:center;align-items:center;gap:40px;flex-wrap:wrap;margin-top:40px;opacity:.6}
-.partners img{height:32px;width:auto;filter:grayscale(1)}
-.partners img.kleinanzeigen{height:26px}
+.partners{display:flex;justify-content:center;align-items:center;gap:56px;flex-wrap:wrap;margin-top:56px}
+.partners .pl{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);flex-basis:100%;text-align:center;margin-bottom:-12px}
+.partners img{height:96px;width:auto}
+.partners img.kleinanzeigen{height:60px}
+@media(max-width:760px){.partners{gap:32px}.partners img{height:72px}.partners img.kleinanzeigen{height:44px}}
 
 /* ---------- Kontakt ---------- */
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
@@ -711,6 +713,7 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
       <figure class="q"><p class="stars" role="img" aria-label="5 von 5 Sternen">★★★★★</p><blockquote>„Spektakulärer Service verbunden mit einer neuartigen Idee, die durch die Geschäftsführerin und Gründerin Julija Frideric aktives und einzigartiges Leben erfährt.“</blockquote><figcaption>Theo Herrmann · Google Local Guide</figcaption></figure>
     </div>
     <div class="partners">
+      <div class="pl">Partner der Portale</div>
       <img src="bilder/immoscout24.png" alt="ImmoScout24 Silber Partner" loading="lazy">
       <img src="bilder/immowelt.png" alt="Immowelt Partner" loading="lazy">
       <img class="kleinanzeigen" src="bilder/kleinanzeigen.png" alt="Kleinanzeigen Partner" loading="lazy">

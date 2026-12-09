@@ -183,15 +183,18 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 .step-h .cnt .dots{display:flex;gap:5px;justify-content:flex-end;margin-bottom:6px}
 .step-h .cnt .dots i{width:10px;height:10px;border-radius:50%;background:var(--sage-soft);border:1px solid var(--line-2)}
 .step-h .cnt .dots i.on{background:var(--sage-deep);border-color:var(--sage-deep)}
-.wb-sizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.size{position:relative;text-align:left;border:1px solid var(--line);border-radius:var(--rl);padding:22px 20px 20px;background:#fff;transition:border-color .15s,background .15s,box-shadow .15s}
+.wb-sizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:14px;flex:1}
+.size{position:relative;text-align:left;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--rl);padding:24px 22px 22px;background:#fff;transition:border-color .15s,background .15s,box-shadow .15s}
 .size:hover{background:var(--sage-soft)}
 .size.on{border-color:var(--sage-deep);box-shadow:inset 0 0 0 1px var(--sage-deep);background:var(--sage-soft)}
 .size .k{display:block;font-weight:700;font-size:26px;letter-spacing:-.02em;color:var(--ink);line-height:1;height:26px}
 .size.basis .k{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);line-height:26px}
 .size .n{font-weight:700;font-size:18px;letter-spacing:-.015em;color:var(--ink);margin-top:16px;line-height:1.2}
-.size .d{font-size:13px;color:var(--ink-2);margin-top:6px;line-height:1.45}
-.size .p{font-weight:700;font-size:22px;letter-spacing:-.025em;margin-top:16px;color:var(--ink)}
+.size .d{font-size:14px;color:var(--ink-2);margin-top:8px;line-height:1.5}
+.size .inkl{margin-top:16px;display:grid;gap:7px;font-size:14px;color:var(--ink)}
+.size .inkl li{display:flex;gap:9px;align-items:flex-start}
+.size .inkl li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sage-deep);flex:none;margin-top:7px}
+.size .p{font-weight:700;font-size:24px;letter-spacing:-.025em;margin-top:auto;padding-top:20px;color:var(--ink)}
 .size .p small{display:block;font-size:12px;font-weight:400;color:var(--ink-2);letter-spacing:0;margin-top:3px}
 .size .tag{position:absolute;top:14px;right:14px;background:var(--sage-deep);color:#fff;font-size:11px;font-weight:500;padding:4px 9px}
 .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -883,8 +886,8 @@ const V_EXTRAS = [
   {id:"enb",   k:3, p:149, t:"Energieausweis, Bedarf"},
 ];
 const V_GROESSEN = [
-  {id:"vbasis", k:"S", n:"Nur Werkbank", d:"Inserate, Exposé, Dashboard mit Bewerbungsfahrplan. Werkzeuge und Extras einzeln dazu.", preis:null, nw:0, nx:0, kl:3, preset:{w:[], x:[]}},
-  {id:"V", k:"M", n:"Vermietet in zwei Monaten", d:"3 Werkzeuge nach Wahl, 1 Extra aus Klasse 1, Werkbank zwei Monate", preis:349, nw:3, nx:1, kl:1, preset:{w:["mp","vm","mv"], x:["bild"]}, tag:"Festpreis"},
+  {id:"vbasis", k:"S", n:"Nur Werkbank", d:"Inserate, Exposé, Dashboard mit Bewerbungsfahrplan. Werkzeuge und Extras einzeln dazu.", liste:["Inserate auf drei Portalen","Exposé und Landingpage","Bewerbungsfahrplan mit Selbstauskunft","Vorauswahl und Absagen per Klick"], preis:null, nw:0, nx:0, kl:3, preset:{w:[], x:[]}},
+  {id:"V", k:"M", liste:["Mietpreis und Zielgruppe","Vermietermappe","Mietvertrag und Übergabe","Bildpflege eigener Fotos","Werkbank zwei Monate inklusive"], n:"Vermietet in zwei Monaten", d:"3 Werkzeuge nach Wahl, 1 Extra aus Klasse 1, Werkbank zwei Monate", preis:349, nw:3, nx:1, kl:1, preset:{w:["mp","vm","mv"], x:["bild"]}, tag:"Festpreis"},
 ];
 const MODI = {
   kauf:  {W: WERKZEUGE,   X: EXTRAS,   G: GROESSEN,   basis: basis3, start: BASIS_START,  monat: BASIS_MONAT,  laufzeit: "drei Monate", std: "M", fine: "Alle Preise inkl. 19 % MwSt. Die Werkbank läuft drei Monate, danach 89 € je Monat, jederzeit zum Monatsende beendbar. Amtsgebühren für Unterlagen werden durchgereicht."},
@@ -950,7 +953,7 @@ function render(){
     <button type="button" class="size ${g.id === size.id ? "on" : ""} ${g.k ? "" : "basis"}" role="radio" aria-checked="${g.id === size.id}" onclick="setSize('${g.id}')">
       ${g.tag ? `<span class="chip ok tag">${g.tag}</span>` : ""}
       <span class="k">${g.k || "Basis"}</span>
-      <div class="n">${g.n}</div><div class="d">${g.d}</div>
+      <div class="n">${g.n}</div><div class="d">${g.d}</div>${g.liste ? `<ul class="inkl">${g.liste.map(t => `<li>${t}</li>`).join("")}</ul>` : ""}
       <div class="p">${g.preis ? euro(g.preis) : euro(D.start) + ` <small>Start, dann ${D.monat} € je Monat</small>`}</div>
     </button>`).join("");
   // Werkzeuge: nach Wahl, die ersten nw inklusive

@@ -281,12 +281,12 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 .kpi .n{font-size:26px;font-weight:700;letter-spacing:-.025em;line-height:1;color:var(--ink)}
 .kpi .l{font-size:12px;color:var(--ink-2);margin-top:6px}
 .kpi .d{font-size:12px;font-weight:500;color:var(--tint);margin-top:2px}
-.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:20px;padding:0 2px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;padding:0 2px;margin-bottom:26px}
 .bars div{flex:1;background:var(--sage);border-radius:4px 4px 2px 2px;position:relative;min-height:6px}
 .bars div.hi{background:var(--sage-deep)}
 .bars div::after{content:attr(data-d);position:absolute;top:100%;left:0;right:0;text-align:center;font-size:11px;color:var(--ink-3);margin-top:6px}
 .bars div::before{content:attr(data-v);position:absolute;bottom:100%;left:0;right:0;text-align:center;font-size:11px;font-weight:500;color:var(--ink-2);margin-bottom:4px}
-.empf{margin-top:34px;padding:12px 14px;border-radius:var(--rm);background:var(--paper);border-left:3px solid var(--butter-2);font-size:13.5px;color:var(--ink);line-height:1.45}
+.empf{margin-top:10px;padding:12px 14px;border-radius:var(--rm);background:var(--paper);border-left:3px solid var(--butter-2);font-size:13.5px;color:var(--ink);line-height:1.45}
 .empf b{font-weight:700}
 .term li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:flex-start}
 .term li:first-child{border-top:0;padding-top:0}
@@ -308,6 +308,17 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 .offer .u{font-size:13px;color:var(--ink-2);margin-top:5px}
 .offer ul{margin-top:10px;display:grid;gap:5px;font-size:13px;color:var(--ink-2)}
 .offer ul li::before{content:"✓";color:var(--tint);font-weight:700;margin-right:6px}
+.offer .n.sm{font-size:19px}
+.kpis.vier{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bars-t{font-size:12px;font-weight:600;color:var(--ink-3);letter-spacing:.04em;text-transform:uppercase;margin-top:18px}
+.bars{margin-top:26px}
+.dk-f{font-size:12.5px;color:var(--ink-3);margin-top:14px;line-height:1.45}
+.dk-b{margin-top:14px}
+.dk-b span{flex:none;padding:8px 14px}
+.dk-sub{font-size:12px;font-weight:600;color:var(--ink-3);letter-spacing:.04em;text-transform:uppercase;margin-top:16px}
+.log{margin-top:8px;display:grid;gap:7px;font-size:13px;color:var(--ink)}
+.log li{display:grid;grid-template-columns:70px 1fr;gap:8px}
+.log li span{color:var(--ink-3);font-variant-numeric:tabular-nums}
 @media(max-width:980px){.dk,.dk.s4{grid-column:span 12}}
 
 /* ---------- Fahrplan ---------- */
@@ -458,15 +469,17 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
   .hero .phone-wrap{margin:0 -20px;padding:22px 20px 24px;background:var(--sage-soft);border-radius:28px 28px 0 0}
   .hero .note{display:none}
   /* Mockup als Tablet: volle Breite, ganz sichtbar */
-  .phone{width:100%;border-radius:22px;padding:9px;box-shadow:0 18px 40px rgba(20,40,38,.14),0 1px 3px rgba(20,40,38,.08)}
-  .phone-screen{border-radius:14px;font-size:12.5px}
+  .phone{width:100%;border-radius:26px;padding:16px 14px;position:relative;box-shadow:0 18px 40px rgba(20,40,38,.14),0 1px 3px rgba(20,40,38,.08)}
+  .phone-screen{border-radius:12px;font-size:12.5px}
   .phone-notch{display:none}
+  .phone::before{content:"";position:absolute;top:5px;left:50%;width:6px;height:6px;border-radius:50%;background:#55615f;transform:translateX(-50%)}
   .ph-top{padding:14px 16px 6px}
   .ph-body{gap:8px;padding:4px 12px 62px}
   .ph-card{padding:12px 13px}
   .ph-ring svg{width:66px;height:66px}
   .ph-ring .big{font-size:19px}
   .ph-tabs{padding:9px 8px 12px}
+  .hero .ph-body>.ph-card:nth-of-type(3){display:none}
   /* Listen statt Kartenstapel */
   .tiles,.feat{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
   .tile,.f{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;padding:18px 0 20px;background:none;border:0;border-bottom:1px solid var(--line);box-shadow:none;border-radius:0}
@@ -477,8 +490,14 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
   .dash,.quotes{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:4px 20px 18px;scrollbar-width:none;align-items:stretch}
   .dash::-webkit-scrollbar,.quotes::-webkit-scrollbar{display:none}
   .dk,.dk.s4,.q{flex:0 0 min(84vw,330px);scroll-snap-align:start;scroll-margin-left:20px}
+  .dk{display:flex;flex-direction:column}
+  .dk .dk-f,.dk .dk-b,.dk .empf{margin-top:auto;padding-top:12px}
+  .dk .empf{margin-top:auto}
+  .dk .log{margin-bottom:auto}
   .q{display:flex;flex-direction:column;justify-content:center;text-align:left;min-height:220px}
-  .wisch{display:flex;justify-content:center;gap:6px;font-size:12.5px;color:var(--ink-3);margin:-4px 0 0}
+  .wisch{display:flex;justify-content:center;margin:14px 0 0}
+  .wisch span{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--sage-soft);color:var(--sage-deep);font-size:13.5px;font-weight:600}
+  .wisch i{font-size:15px}
   .wisch i{font-style:normal}
   /* Werkbank */
   .wiz{gap:6px;margin-bottom:14px}
@@ -589,7 +608,7 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
             </div>
             <div class="ph-card">
               <div class="ph-row"><span class="ico"><svg class="sym" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
-                <div><div class="t">Sa 11:00 · Besichtigung</div><div class="u">2 Gäste · Erinnerung ist raus</div></div></div>
+                <div><div class="t">Sa 11:00 · Besichtigung</div><div class="u">2 Gäste · Gästeliste steht</div></div></div>
             </div>
           </div>
           <div class="ph-tabs">
@@ -700,56 +719,68 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
     </div>
     <div class="dash">
       <div class="dk">
-        <div class="dk-h"><h3>Anfragen und Status</h3><span class="more">9 Interessenten</span></div>
+        <div class="dk-h"><h3>Interessenten</h3><span class="more">9 Anfragen · 3 noch ungeprüft</span></div>
         <ul class="lead-list">
-          <li><span class="av n">I9</span><div><div class="t">Interessent 9</div><div class="u">Exposé geöffnet · vor 2 Std.</div></div><span class="chip neu">Neu</span></li>
+          <li><span class="av n">I9</span><div><div class="t">Interessent 9</div><div class="u">Exposé geöffnet · als Nächstes: Selbstauskunft</div></div><span class="chip neu">Neu</span></li>
           <li><span class="av">I8</span><div><div class="t">Interessent 8</div><div class="u">Selbstauskunft vollständig · Finanzierung bestätigt</div></div><span class="mini">Einladen</span></li>
-          <li><span class="av">I7</span><div><div class="t">Interessent 7</div><div class="u">Besichtigung Sa 11:00 · Erinnerung verschickt</div></div><span class="chip ok">Termin</span></li>
-          <li><span class="av">I5</span><div><div class="t">Interessent 5</div><div class="u">Feedback: „sehr interessiert“ · Angebot angekündigt</div></div><span class="chip warn">Angebot</span></li>
-          <li><span class="av n">I3</span><div><div class="t">Interessent 3</div><div class="u">Absage mit einem Klick verschickt</div></div><span class="chip">Absage</span></li>
+          <li><span class="av">I7</span><div><div class="t">Interessent 7</div><div class="u">Besichtigung Sa 11:00 · als Nächstes: Rückmeldung</div></div><span class="chip ok">Termin</span></li>
+          <li><span class="av">I5</span><div><div class="t">Interessent 5</div><div class="u">Besichtigt, Rückmeldung „sehr interessiert“ · als Nächstes: Kaufangebot</div></div><span class="chip warn">Angebot</span></li>
+          <li><span class="av n">I3</span><div><div class="t">Interessent 3</div><div class="u">Abgesagt · Grund: Finanzierung nicht möglich</div></div><span class="chip">Absage</span></li>
         </ul>
+        <p class="dk-f">Interessenten erscheinen ohne Klarnamen, bis du sie zu einem Termin einlädst.</p>
       </div>
       <div class="dk">
-        <div class="dk-h"><h3>Wochenbericht</h3><span class="more">Woche 3 von 12</span></div>
-        <div class="kpis">
-          <div class="kpi"><div class="n">412</div><div class="l">Aufrufe</div><div class="d">+18 % zur Vorwoche</div></div>
-          <div class="kpi"><div class="n">9</div><div class="l">Anfragen</div><div class="d">3 neu</div></div>
-          <div class="kpi"><div class="n">3</div><div class="l">Termine</div><div class="d">2 am Wochenende</div></div>
+        <div class="dk-h"><h3>Zahlen und Berichte</h3><span class="more">alle Portale</span></div>
+        <div class="kpis vier">
+          <div class="kpi"><div class="n">1.284</div><div class="l">Aufrufe gesamt</div></div>
+          <div class="kpi"><div class="n">37</div><div class="l">auf Merklisten</div></div>
+          <div class="kpi"><div class="n">9</div><div class="l">Anfragen</div><div class="d">3 noch ungeprüft</div></div>
+          <div class="kpi"><div class="n">2</div><div class="l">Finanzierung bestätigt</div></div>
         </div>
+        <div class="bars-t">Aufrufe je Woche · Freitag bis Freitag</div>
         <div class="bars" aria-hidden="true">
-          <div style="height:40%" data-d="Mo" data-v="48"></div><div style="height:52%" data-d="Di" data-v="61"></div><div style="height:46%" data-d="Mi" data-v="55"></div><div style="height:60%" data-d="Do" data-v="70"></div><div style="height:70%" data-d="Fr" data-v="82"></div><div class="hi" style="height:100%" data-d="Sa" data-v="118"></div><div style="height:84%" data-d="So" data-v="96"></div>
+          <div style="height:38%" data-d="KW 45" data-v="156"></div><div style="height:52%" data-d="KW 46" data-v="214"></div><div style="height:47%" data-d="KW 47" data-v="193"></div><div style="height:72%" data-d="KW 48" data-v="298"></div><div class="hi" style="height:100%" data-d="KW 49" data-v="412"></div><div style="height:30%" data-d="läuft" data-v="124"></div>
         </div>
-        <div class="empf"><b>Empfehlung für nächste Woche:</b> Aufrufe steigen, Anfragen bleiben stabil, der Preis passt. Ein 360°-Rundgang würde die Besichtigungen vorsortieren.</div>
+        <div class="empf"><b>Vermarktungsbericht 3</b> · 28.11. bis 5.12.: 412 Aufrufe (+18 % zum Zeitraum davor), 37 Merklisten, 9 Anfragen, mit unserer Einschätzung. Als PDF und per E-Mail.</div>
       </div>
       <div class="dk s4">
-        <div class="dk-h"><h3>Termine</h3><span class="more">Gästeliste</span></div>
+        <div class="dk-h"><h3>Termine und nächste Schritte</h3><span class="more">Kalender</span></div>
         <ul class="term">
-          <li><div class="d"><b>6.</b><span>Sa</span></div><div><div class="t">11:00 · Besichtigung</div><div class="u">Interessent 7 und Interessent 8 · Erinnerung ist raus</div></div></li>
+          <li><div class="d"><b>6.</b><span>Sa</span></div><div><div class="t">11:00 · Besichtigung</div><div class="u">Interessent 7 und Interessent 8 · Gästeliste steht</div></div></li>
           <li><div class="d"><b>7.</b><span>So</span></div><div><div class="t">14:00 · Besichtigung</div><div class="u">Interessent 5, zweiter Termin mit Gutachter</div></div></li>
-          <li><div class="d"><b>8.</b><span>Mo</span></div><div><div class="t">Feedbackbögen</div><div class="u">gehen zwei Stunden nach jedem Termin automatisch raus</div></div></li>
+          <li><div class="d"><b>9.</b><span>Di</span></div><div><div class="t">17:00 · Beratung per Video</div><div class="u">30 Minuten, Preis und Rückmeldungen</div></div></li>
+          <li><div class="d"><b>12.</b><span>Fr</span></div><div><div class="t">Vermarktungsbericht 4</div><div class="u">kommt als PDF und per E-Mail</div></div></li>
+          <li><div class="d"><b>31.</b><span>Jan</span></div><div><div class="t">Laufzeit Werkbank</div><div class="u">noch 7 Wochen, danach monatlich kündbar</div></div></li>
         </ul>
+        <div class="ph-btns dk-b"><span>Termin anfragen</span></div>
       </div>
       <div class="dk s4">
-        <div class="dk-h"><h3>Käufermappe</h3><span class="more">4 von 5</span></div>
+        <div class="dk-h"><h3>Unterlagen</h3><span class="more">4 von 5 Pflichtunterlagen</span></div>
+        <div class="prog" style="margin:0 0 12px"><i></i></div>
         <ul class="docs">
-          <li><span class="st ok">✓</span>Grundbuchauszug<span class="r">geschwärzt</span></li>
-          <li><span class="st ok">✓</span>Flurkarte</li>
+          <li><span class="st ok">✓</span>Grundbuchauszug<span class="r">liegt vor · geschwärzt</span></li>
+          <li><span class="st ok">✓</span>Grundriss<span class="r">liegt vor</span></li>
           <li><span class="st ok">✓</span>Energieausweis<span class="r">gültig bis 2034</span></li>
           <li><span class="st du">!</span>Teilungserklärung<span class="r">du bist dran</span></li>
-          <li><span class="st ok">✓</span>Wohnflächenberechnung</li>
+          <li><span class="st ok">✓</span>Wohnflächenberechnung<span class="r">besorgen wir</span></li>
         </ul>
-        <div class="prog"><i></i></div>
+        <p class="dk-f">🔒 Bevor Interessenten eine Unterlage sehen, schwärzen wir Namen, Geburtsdaten und Bankangaben. Das Original bleibt bei uns.</p>
       </div>
       <div class="dk s4">
-        <div class="dk-h"><h3>Angebote</h3><span class="more">1 offen</span></div>
+        <div class="dk-h"><h3>Als Nächstes</h3><span class="more">Phase 4 von 7</span></div>
         <div class="offer">
-          <div class="n">438.000 €</div><div class="u">Interessent 5 · eingegangen Di 18:40</div>
-          <ul><li>Finanzierung bestätigt</li><li>Plausibilität geprüft, keine Rechtsprüfung</li><li>Übergabe gewünscht: 1. März</li></ul>
+          <div class="n sm">Sa, 6. Dez., 11:00 Uhr</div><div class="u">Besichtigung · Interessent 7 und Interessent 8</div>
+          <ul><li>3 Anfragen warten auf Prüfung</li><li>Teilungserklärung hochladen</li><li>Rückmeldung von Interessent 5 lesen</li></ul>
         </div>
-        <div class="ph-btns" style="margin-top:12px"><span class="p">Annehmen</span><span>Gegenangebot</span></div>
+        <div class="dk-sub">Was zuletzt passiert ist</div>
+        <ul class="log">
+          <li><span>heute 09:12</span>Interessent 9 hat das Exposé geöffnet</li>
+          <li><span>gestern</span>Selbstauskunft von Interessent 8 vollständig</li>
+          <li><span>Di 18:40</span>Rückmeldung von Interessent 5 eingegangen</li>
+        </ul>
       </div>
     </div>
-    <p class="wisch" aria-hidden="true"><i>←</i> wischen <i>→</i></p>
+    <p class="wisch" aria-hidden="true"><span><i>←</i> Wischen für die nächste Karte <i>→</i></span></p>
     <p class="note">Beispielhafte Darstellung. Interessenten erscheinen im Dashboard ohne Klarnamen, bis sie zu einem Termin eingeladen sind.</p>
   </div>
 </section>

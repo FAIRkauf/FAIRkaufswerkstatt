@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://www.fairkaufswerkstatt.de/og-image.jpg">
 <style>
 /* ============================================================
-   FAIRkaufswerkstatt – Startseite (Relaunch 09.12.2026, Quelle: Claude Code/fkw-neu/index.html, gebaut mit werkzeug/live_bauen.py)
+   FAIRkaufswerkstatt – Seite „start“ (Quelle: Claude Code/fkw-neu/index.html, gebaut mit werkzeug/seiten_bauen.py am 2026-12-09)
    Bildwelt: Werkbank · Werkzeuge · Extras, Koffer S / M / L
    v8 Feinschliff: Schrift, Gewichte und Grade wie v7 (Julija), eine Tinte,
    ein Akzent, Haarlinien statt Schatten, drei Radien, 8er-Raster.
@@ -66,6 +66,9 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 .sub{font-size:clamp(17px,1.6vw,21px);line-height:1.45;color:var(--ink-2);margin-top:16px;letter-spacing:-.012em;text-wrap:pretty}
 .head{text-align:center;max-width:760px;margin:0 auto 56px}
 .s{padding:136px 0 0}
+.s.sub1{padding-top:72px}
+.hint.auswahl{background:var(--sage-soft);border-radius:12px;padding:10px 14px;color:var(--ink)}
+.hint.auswahl b{font-weight:600}
 @media(max-width:760px){.s{padding-top:88px}.head{margin-bottom:36px}}
 
 /* ---------- Knöpfe, Chips ---------- */
@@ -583,16 +586,14 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
   <div class="nav-in" id="navIn">
     <a class="logo" href="#top" aria-label="FAIRkaufswerkstatt – zum Seitenanfang"><b>FAIRkaufs</b>WERKSTATT</a>
     <nav class="nav-links" aria-label="Hauptnavigation">
-      <a href="#werkbank">Werkbank</a><a href="#dashboard">Dashboard</a><a href="#ablauf">Ablauf</a><a href="#werkbank" onclick="setModus('miete')">Vermietung</a><a href="#faq">Fragen</a>
+      <a href="/werkbank/">Werkbank</a><a href="#dashboard">Dashboard</a><a href="#ablauf">Ablauf</a><a href="/werkbank/?modus=miete">Vermietung</a><a href="#faq">Fragen</a>
     </nav>
-    <a class="btn btn-p btn-sm" href="#kontakt">Erstgespräch</a>
+    <a class="btn btn-p btn-sm" href="/kontakt/">Erstgespräch</a>
     <button class="nav-burger" type="button" aria-label="Menü öffnen" onclick="document.getElementById('navIn').classList.toggle('open')">☰</button>
   </div>
 </header>
 
-<main>
-
-<!-- ============ HERO ============ -->
+<main><!-- ============ HERO ============ -->
 <section class="hero">
   <div class="wrap hero-g">
     <div>
@@ -600,8 +601,8 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
       <h1>Verkauf deine Immobilie selbst. <span class="soft">Aber nicht alleine.</span></h1>
       <p class="lead">Inserate auf drei Portalen, ein Dashboard, das Anfragen, Termine und Unterlagen für dich erledigt, und Werkzeuge, die du dir selbst aussuchst. Zum Festpreis, ohne Provision.</p>
       <div class="hero-cta">
-        <a class="btn btn-p" href="#werkbank">Werkbank zusammenstellen</a>
-        <a class="btn btn-s" href="#kontakt">Kostenloses Erstgespräch</a>
+        <a class="btn btn-p" href="/werkbank/">Werkbank zusammenstellen</a>
+        <a class="btn btn-s" href="/kontakt/">Kostenloses Erstgespräch</a>
       </div>
       <ul class="hero-facts">
         <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Festpreis ab 199 €</li>
@@ -709,7 +710,6 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
   </div>
   <p class="note">Beispielhafte Darstellung des Eigentümerdashboards</p>
 </section>
-
 <!-- ============ SO FUNKTIONIERT ES ============ -->
 <section class="s" id="so">
   <div class="wrap">
@@ -728,7 +728,6 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
     </div>
   </div>
 </section>
-
 <!-- ============ MAKLERWISSEN ============ -->
 <section class="s" id="maklerwissen">
   <div class="wrap">
@@ -741,59 +740,6 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
     </div>
   </div>
 </section>
-
-<!-- ============ WERKBANK ============ -->
-<section class="s" id="werkbank">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">Deine Werkbank</p>
-      <h2 class="h2">Such dir die Werkzeuge aus. <span class="soft">Der Preis steht fest.</span></h2>
-      <p class="sub">Wähle deine Koffergröße und leg Werkzeuge an die Wand, Extras in die Schublade. Jede Größe ist vorbelegt, du kannst alles tauschen.</p>
-    </div>
-
-    <div class="wb">
-      <div class="wb-steps">
-        <div class="modus" role="radiogroup" aria-label="Verkaufen oder vermieten"><button type="button" id="modKauf" class="on" role="radio" aria-checked="true" onclick="setModus('kauf')">Verkaufen</button><button type="button" id="modMiete" role="radio" aria-checked="false" onclick="setModus('miete')">Vermieten</button></div>
-        <div class="wiz" id="wiz" role="tablist" aria-label="Schritte"></div>
-        <div class="step" id="step1">
-          <div class="step-h"><span class="num">1</span><div><h3>Wähl deinen Koffer</h3><p class="sub2">Die Werkbank ist in jedem Koffer drin. Die Größe legt fest, wie viele Werkzeuge und Extras du dazunimmst.</p></div></div>
-          <div class="wb-sizes" id="sizes" role="radiogroup" aria-label="Koffergröße"></div>
-          <div class="wiz-nav"><button type="button" class="btn btn-p" onclick="zeige(2)">Weiter zu den Werkzeugen</button></div>
-        </div>
-        <div class="step" id="step2" hidden>
-          <div class="step-h"><span class="num">2</span><div><h3>Häng deine Werkzeuge an die Wand</h3><p class="sub2">Einzeln 149 bis 249 €. Was in den Koffer passt, ist inklusive, alles darüber kommt zum Einzelpreis dazu.</p></div><span class="cnt" id="cntTools"></span></div>
-          <div class="tools" id="tools"></div>
-          <div class="wiz-nav"><button type="button" class="btn btn-s" onclick="zeige(1)">Zurück zum Koffer</button><button type="button" class="btn btn-p" onclick="zeige(3)">Weiter zu den Extras</button></div>
-        </div>
-        <div class="step" id="step3" hidden>
-          <div class="step-h"><span class="num">3</span><div><h3>Leg Extras in die Schublade</h3><p class="sub2">Drei Preisklassen. Welche Klassen offen sind, hängt vom Koffer ab.</p></div><span class="cnt" id="cntExtras"></span></div>
-          <div id="extras"></div>
-          <div class="wiz-nav"><button type="button" class="btn btn-s" onclick="zeige(2)">Zurück zu den Werkzeugen</button><a class="btn btn-p" href="#kontakt">Diese Werkbank besprechen</a></div>
-        </div>
-      </div>
-        <aside class="wb-right">
-          <div class="sum">
-            <div class="lbl" id="sumLbl">Dein Preis, fest</div>
-            <div class="big" id="sumPrice">498 €</div>
-            <div class="koffer" id="koffer"></div>
-            <ul class="sum-rows" id="sumRows"></ul>
-            <div class="sum-adv" id="sumAdv"><span>Gegenüber Einzelbuchung</span><b id="advVal">–18 %</b></div>
-            <div class="calc">
-              <div class="lbl">Und gegenüber dem Makler</div>
-              <input type="range" id="kp" min="150000" max="1200000" step="10000" value="450000" aria-label="Kaufpreis">
-              <div class="v"><span id="kpLbl">Kaufpreis</span><b id="kpVal">450.000 €</b></div>
-              <div class="v"><span id="mkLbl">Makler, Verkäuferseite Hessen 2,975 %</span><b id="mkVal">13.388 €</b></div>
-              <div class="save" id="saveVal">12.890 € bleiben bei dir<small>Festpreis statt Provision, Käufer zahlen bei uns nie</small></div>
-            </div>
-            <a class="btn btn-p" href="#kontakt" id="sumCta">Diese Werkbank besprechen</a>
-            <p class="fine" id="sumFine">Alle Preise inkl. 19 % MwSt. Die Werkbank läuft drei Monate, danach 89 € je Monat, jederzeit zum Monatsende beendbar. Amtsgebühren für Unterlagen werden durchgereicht.</p>
-          </div>
-        </aside>
-    </div>
-    <p class="note">Jeder Koffer ist vorbelegt, du kannst alles tauschen. Mehr als die Anzahl kommt zum Einzelpreis dazu, Weglassen senkt den Festpreis nicht. Größer werden geht jederzeit gegen die Differenz.</p>
-  </div>
-</section>
-
 <!-- ============ DASHBOARD ============ -->
 <section class="s" id="dashboard">
   <div class="wrap">
@@ -869,7 +815,6 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
     <p class="note">Beispielhafte Darstellung. Interessenten erscheinen im Dashboard ohne Klarnamen, bis sie zu einem Termin eingeladen sind.</p>
   </div>
 </section>
-
 <!-- ============ ABLAUF ============ -->
 <section class="s" id="ablauf">
   <div class="wrap">
@@ -884,26 +829,6 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
     </div>
   </div>
 </section>
-
-<!-- ============ WAS DRIN IST ============ -->
-<section class="s" id="drin">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">In jeder Werkbank drin</p>
-      <h2 class="h2">Das bekommst du immer. <span class="soft">Ab 199 €.</span></h2>
-    </div>
-    <div class="feat">
-      <div class="f"><div class="ico"><svg class="sym" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg></div><h3>Drei Portale</h3><p>Platzierung auf ImmoScout24, Immowelt und Kleinanzeigen. Adresse auf Wunsch verborgen, provisionsfrei für Käufer.</p></div>
-      <div class="f"><div class="ico"><svg class="sym" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg></div><h3>Exposé und Landingpage</h3><p>Aus deinen Angaben und Bildern entstehen ein Exposé als PDF und eine eigene Seite für deine Immobilie.</p></div>
-      <div class="f"><div class="ico"><svg class="sym" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Anfragen von selbst</h3><p>Interessentendashboard mit Exposé, Unterlagen, Selbstauskunft und Terminanfrage. Du entscheidest nur, wen du einlädst.</p></div>
-      <div class="f"><div class="ico"><svg class="sym" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Termine und Feedback</h3><p>Gästeliste, Erinnerungen, Absagen und Feedbackbogen laufen automatisch. Du gehst nur hin.</p></div>
-      <div class="f"><div class="ico"><svg class="sym" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 4 4 5-6"/></svg></div><h3>Wochenbericht</h3><p>Aufrufe, Anfragen, Termine und eine Empfehlung für die nächste Woche. Du siehst, ob es läuft.</p></div>
-      <div class="f"><div class="ico"><svg class="sym" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><h3>Ratgeber und Finanzierung</h3><p>Der Ratgeber „Verkauf es doch einfach selbst“ und ein Finanzierungspartner für deine Interessenten, kostenfrei.</p></div>
-    </div>
-  </div>
-</section>
-
-
 <!-- ============ STIMMEN ============ -->
 <section class="s" id="stimmen">
   <div class="wrap">
@@ -919,39 +844,12 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
     </div>
     <div class="partners">
       <div class="pl">Partner der Portale</div>
-      <img src="bilder/immoscout24.png" alt="ImmoScout24 Silber Partner" loading="lazy">
-      <img src="bilder/immowelt.png" alt="Immowelt Partner" loading="lazy">
-      <img class="kleinanzeigen" src="bilder/kleinanzeigen.png" alt="Kleinanzeigen Partner" loading="lazy">
+      <img src="/bilder/immoscout24.png" alt="ImmoScout24 Silber Partner" loading="lazy">
+      <img src="/bilder/immowelt.png" alt="Immowelt Partner" loading="lazy">
+      <img class="kleinanzeigen" src="/bilder/kleinanzeigen.png" alt="Kleinanzeigen Partner" loading="lazy">
     </div>
   </div>
 </section>
-
-<!-- ============ ÜBER UNS ============ -->
-<section class="s" id="ueber">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">Hinter der Werkstatt</p>
-      <h2 class="h2">Warum es die FAIRkaufswerkstatt überhaupt gibt.</h2>
-    </div>
-    <div class="team">
-      <div class="person">
-        <div class="person-h"><img src="bilder/julija.jpg" alt="Julija Frideric" loading="lazy"><p class="hallo">Hallo, ich bin Julija.</p></div>
-        <div class="person-b">
-          <p>Ich habe die FAIRkaufswerkstatt gegründet, weil Wissen rund um Verkauf und Vermietung nicht vom Geldbeutel abhängen darf. Du bekommst es verständlich, und genau dann, wenn du es brauchst.</p>
-          <p class="sig"><b>Julija Frideric</b><span>Gründerin und Geschäftsführerin</span></p>
-        </div>
-      </div>
-      <div class="person r">
-        <div class="person-h"><img src="bilder/hadiar.jpg" alt="Hadiar El Sawak Herrera" loading="lazy"><p class="hallo">Und ich bin Hadiar.</p></div>
-        <div class="person-b">
-          <p>Im Studium Internationales Immobilienmanagement habe ich gelernt, Immobilien aus vielen Blickwinkeln zu sehen. Hier kommt dieses Wissen direkt bei dir an, transparent und praxisnah.</p>
-          <p class="sig"><b>Hadiar El Sawak Herrera</b><span>Studentische Praktikantin</span></p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ FAQ ============ -->
 <section class="s" id="faq">
   <div class="wrap">
@@ -970,58 +868,22 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
     </div>
   </div>
 </section>
-
 <!-- ============ KONTAKT ============ -->
-<section class="s" id="kontakt">
+<section class="s" id="kontakt-kurz">
   <div class="wrap">
-    <div class="head">
+    <div class="head" style="margin-bottom:0">
       <p class="eyebrow">Kostenloses Erstgespräch</p>
       <h2 class="h2">Erst reden. <span class="soft">Dann entscheiden.</span></h2>
       <p class="sub">Du erzählst uns von deiner Immobilie, wir sagen dir ehrlich, welche Werkbank passt, und ob du uns überhaupt brauchst.</p>
-    </div>
-    <div class="contact">
-      <div class="ccard">
-        <h3>So läuft das Erstgespräch</h3>
-        <ul class="steps">
-          <li><i>1</i><div><b>Du meldest dich</b><span>Formular, E-Mail oder WhatsApp.</span></div></li>
-          <li><i>2</i><div><b>Wir sprechen über deine Immobilie</b><span>Ausgangslage, Zeitrahmen, Preisvorstellung.</span></div></li>
-          <li><i>3</i><div><b>Du bekommst eine Empfehlung</b><span>Welche Koffergröße passt, oder ob die Werkbank allein reicht.</span></div></li>
-        </ul>
-        <div class="direkt">
-          <div class="lab">Oder direkt</div>
-          <a class="dweg" href="https://wa.me/4917672743056?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20die%20FAIRkaufswerkstatt.%20Bitte%20nehmen%20Sie%20Kontakt%20zu%20mir%20auf." target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span><b>WhatsApp</b><span>Kurze Nachricht, wir antworten im Chat.</span></span></a>
-          <a class="dweg" href="mailto:info@fairkaufswerkstatt.de"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><b>E-Mail</b><span>info@fairkaufswerkstatt.de</span></span></a>
-        </div>
-        <div class="person-k">
-          <img src="bilder/julija.jpg" alt="" loading="lazy">
-          <div><b>Julija Frideric</b><span>Gründerin. Du sprichst mit mir, nicht mit einem Callcenter.</span></div>
-        </div>
-      </div>
-      <form id="leadForm" class="formcard" novalidate action="https://formspree.io/f/xrpgkvao" method="POST">
-        <h3>Schreib uns eine Nachricht</h3>
-        <p class="hint">Wir melden uns meist noch am selben Tag, kostenlos und unverbindlich.</p>
-        <div class="fg">
-          <div class="fld"><label for="fName">Name</label><input class="in" id="fName" name="name" required autocomplete="name"></div>
-          <div class="fld"><label for="fMail">E-Mail</label><input class="in" id="fMail" name="email" type="email" required autocomplete="email"></div>
-          <div class="fld"><label for="fTel">Telefon</label><input class="in" id="fTel" name="telefon" type="tel" autocomplete="tel"></div>
-          <div class="fld"><label for="fArt">Objektart</label><select class="in" id="fArt" name="objektart"><option value="">Bitte wählen</option><option>Einfamilienhaus</option><option>Doppelhaushälfte / Reihenhaus</option><option>Eigentumswohnung</option><option>Mehrfamilienhaus</option><option>Grundstück</option><option>Sonstiges</option></select></div>
-          <div class="fld"><label for="fVor">Vorhaben</label><select class="in" id="fVor" name="vorhaben"><option value="">Bitte wählen</option><option>Verkaufen</option><option>Vermieten</option><option>Noch unentschieden</option></select></div>
-          <div class="fld"><label for="fKoffer">Koffergröße, optional</label><select class="in" id="fKoffer" name="koffer"><option>Noch unentschieden</option><option>Nur Werkbank · ab 199 €</option><option>S · 498 €</option><option>M · 898 €</option><option>L · 1.398 €</option><option>Koffer S Vermietung · ab 129 €</option><option>Koffer M Vermietung · 349 €</option></select></div>
-          <div class="fld full"><label for="fMsg">Deine Nachricht</label><textarea class="in" id="fMsg" name="nachricht" placeholder="Wo steht die Immobilie, wann soll es losgehen, was ist dir wichtig?"></textarea></div>
-          <input type="hidden" name="werkbank" id="fWerkbank">
-        </div>
-        <button class="btn btn-p" type="submit">Nachricht senden</button>
-        <p class="legal">Mit dem Absenden stimmst du der Verarbeitung deiner Angaben zur Beantwortung deiner Anfrage zu. Mehr in der <a href="/datenschutz/" style="text-decoration:underline">Datenschutzerklärung</a>.</p>
-      </form>
+      <div class="hero-cta" style="justify-content:center"><a class="btn btn-p" href="/kontakt/">Erstgespräch anfragen</a><a class="btn btn-s" href="https://wa.me/4917672743056?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20die%20FAIRkaufswerkstatt.%20Bitte%20nehmen%20Sie%20Kontakt%20zu%20mir%20auf." target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-s" href="mailto:info@fairkaufswerkstatt.de">E-Mail</a></div>
+      <p class="note" style="margin-top:18px">Du sprichst mit Julija, nicht mit einem Callcenter.</p>
     </div>
   </div>
 </section>
-
 <section class="final wrap">
   <h2><span>Deine Immobilie.</span><span>Dein Geld.</span><span class="soft">Deine Entscheidung.</span></h2>
-  <div class="hero-cta" style="justify-content:center"><a class="btn btn-p" href="#werkbank">Werkbank zusammenstellen</a><a class="btn btn-s" href="#kontakt">Erstgespräch</a></div>
+  <div class="hero-cta" style="justify-content:center"><a class="btn btn-p" href="/werkbank/">Werkbank zusammenstellen</a><a class="btn btn-s" href="/kontakt/">Erstgespräch</a></div>
 </section>
-
 </main>
 
 <footer>
@@ -1031,12 +893,11 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
   </div>
 </footer>
 
-<div class="fab"><a class="btn btn-p" href="#werkbank">Werkbank</a><a class="btn btn-s" href="#kontakt">Erstgespräch</a></div>
+<div class="fab"><a class="btn btn-p" href="/werkbank/">Werkbank</a><a class="btn btn-s" href="/kontakt/">Erstgespräch</a></div>
 
 <script>
-/* Alte Anker der Unterseiten (Stand vor dem Relaunch) auf die neuen Abschnitte umleiten */
-(() => { const alt = {"#module":"#werkbank","#fairkaufen":"#werkbank","#fairmieten":"#werkbank","#haltung":"#ueber","#pakete":"#werkbank"};
-  const z = alt[location.hash]; if (z) { history.replaceState(null, "", z); if (location.hash === "#fairmieten") {} } })();
+/* Alte Anker auf die neuen Seiten umleiten */
+(() => { const alt = {"#module": "/werkbank/", "#fairkaufen": "/werkbank/", "#fairmieten": "/werkbank/?modus=miete", "#pakete": "/werkbank/", "#werkbank": "/werkbank/", "#drin": "/werkbank/#drin", "#haltung": "/kontakt/#ueber", "#ueber": "/kontakt/#ueber", "#kontakt": "/kontakt/"}; const z = alt[location.hash]; if (z) location.replace(z); })();
 /* ============================================================
    Werkbank-Konfigurator – Preise aus dem Konzept vom 04.12.2026
    ============================================================ */
@@ -1154,6 +1015,7 @@ function calc(){
 }
 
 function render(){
+  if (!document.getElementById("sizes")) return;
   const c = calc();
   // Größen
   const sizes = document.getElementById("sizes");
@@ -1213,9 +1075,10 @@ function render(){
   const adv = document.getElementById("sumAdv");
   if (size.preis && c.einzel > c.preis) { adv.style.display = "flex"; document.getElementById("advVal").textContent = "–" + Math.round((1 - c.preis / c.einzel) * 100) + " %"; }
   else adv.style.display = "none";
-  document.getElementById("fWerkbank").value = `${modus === "miete" ? "Vermietung · " : ""}${size.k ? (size.kurz || "Koffer " + size.k) + " · " : ""}${size.n} · ${euro(c.preis)} · Werkzeuge: ${selW.map(id => wz(id).t).join(", ") || "keine"} · Extras: ${selX.map(id => ex(id).t).join(", ") || "keine"}`;
+  const fwb = `${modus === "miete" ? "Vermietung · " : ""}${size.k ? (size.kurz || "Koffer " + size.k) + " · " : ""}${size.n} · ${euro(c.preis)} · Werkzeuge: ${selW.map(id => wz(id).t).join(", ") || "keine"} · Extras: ${selX.map(id => ex(id).t).join(", ") || "keine"}`;
+  { const f = document.getElementById("fWerkbank"); if (f) f.value = fwb; try { localStorage.setItem("fkwWerkbank", fwb); } catch (e) {} }
   const opt = document.getElementById("fKoffer"); const such = modus === "miete" ? (size.preis ? "Koffer M Vermietung" : "Koffer S Vermietung") : (size.preis ? size.k + " ·" : "Nur Werkbank");
-  for (const o of opt.options) if (o.text.startsWith(such)) opt.value = o.value;
+  if (opt) for (const o of opt.options) if (o.text.startsWith(such)) opt.value = o.value;
   const vor = document.getElementById("fVor"); if (vor) vor.value = modus === "miete" ? "Vermieten" : "Verkaufen";
   makler();
   wizard();
@@ -1230,11 +1093,19 @@ function makler(){
   document.getElementById("mkVal").textContent = euro(prov);
   document.getElementById("saveVal").innerHTML = euro(Math.max(0, prov - c.preis)) + " bleiben bei dir<small>" + (miete ? "Festpreis statt zwei Kaltmieten, Mieter zahlen bei uns nie" : "Festpreis statt Provision, Käufer zahlen bei uns nie") + "</small>";
 }
-document.getElementById("kp").addEventListener("input", makler);
-setSize("M");
+if (document.getElementById("sizes")) {
+  document.getElementById("kp").addEventListener("input", makler);
+  setSize(new URLSearchParams(location.search).get("modus") === "miete" ? (setModus("miete"), size.id) : "M");
+}
 
 /* Formular: ohne Server nur Hinweis */
-document.getElementById("leadForm").addEventListener("submit", e => {
+/* Werkbank-Auswahl von der Werkbank-Seite übernehmen */
+(() => {
+  const f = document.getElementById("fWerkbank"); if (!f) return;
+  let w = ""; try { w = localStorage.getItem("fkwWerkbank") || ""; } catch (e) {}
+  if (w) { f.value = w; const h = document.getElementById("fAuswahl"); if (h) { h.hidden = false; h.querySelector("b").textContent = w; } }
+})();
+if (document.getElementById("leadForm")) document.getElementById("leadForm").addEventListener("submit", e => {
   const f = e.target; if (!f.name.value || !f.email.value) { e.preventDefault(); alert("Bitte Name und E-Mail ausfüllen."); }
 });
 

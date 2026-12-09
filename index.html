@@ -262,6 +262,7 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 
 /* ---------- Dashboard-Blöcke ---------- */
 .dash{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.wisch{display:none}
 .dk{grid-column:span 6;background:var(--card);border-radius:var(--rl);padding:24px}
 .dk.s4{grid-column:span 4}
 .dk-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
@@ -438,6 +439,91 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
 .tile,.f{background:var(--card);box-shadow:var(--shadow)}
 .dk,.formcard,.ccard{border:1px solid var(--line);box-shadow:var(--shadow)}
 .step,.wb-right,.fp-item.on{background:var(--card);border-color:var(--line);box-shadow:var(--shadow)}
+
+/* ============================================================
+   Mobil (seit 09.12.): eigene Ideen nur für schmale Bildschirme
+   ============================================================ */
+@media(max-width:760px){
+  /* Rhythmus */
+  .s{padding-top:72px}.head{margin-bottom:28px}
+  .hero{padding-top:36px}
+  .hero-g{gap:36px}
+  .hero .eyebrow{font-size:14px}
+  .hero h1{font-size:clamp(38px,11vw,46px);margin-top:10px}
+  .hero .lead{font-size:17px;margin-top:16px}
+  .hero-cta{margin-top:26px;flex-direction:column}
+  .hero-cta .btn{width:100%}
+  .hero-facts{margin-top:22px;gap:10px;font-size:14.5px}
+  /* Hero-Handy als Anriss auf einer Bühne */
+  .hero .phone-wrap{margin:0 -20px;padding:28px 0 0;background:var(--sage-soft);border-radius:28px 28px 0 0;height:300px;overflow:hidden;align-items:flex-start}
+  .hero .phone{width:272px;box-shadow:0 18px 40px rgba(20,40,38,.14),0 1px 3px rgba(20,40,38,.08)}
+  .hero .phone-screen{font-size:12px}
+  .hero .ph-top{padding:36px 16px 6px}
+  .hero .ph-ring svg{width:64px;height:64px}
+  .hero .ph-ring .big{font-size:18px}
+  .hero .ph-ring{gap:10px}
+  .hero+.note,.hero .note{margin-top:14px}
+  .hero .note{display:none}
+  /* Listen statt Kartenstapel */
+  .tiles,.feat{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+  .tile,.f{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;padding:18px 0 20px;background:none;border:0;border-bottom:1px solid var(--line);box-shadow:none;border-radius:0}
+  .tile .ico,.f .ico{width:40px;height:40px;border-radius:12px;margin:0;font-size:19px;grid-row:span 2;align-self:start}
+  .tile h3,.f h3{font-size:18px;align-self:center}
+  .tile p,.f p{grid-column:2;margin-top:6px;font-size:15px}
+  /* Wischbare Karten: Dashboard und Stimmen */
+  .dash,.quotes{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:4px 20px 18px;scrollbar-width:none;align-items:flex-start}
+  .dash::-webkit-scrollbar,.quotes::-webkit-scrollbar{display:none}
+  .dk,.dk.s4,.q{flex:0 0 min(84vw,330px);scroll-snap-align:start;scroll-margin-left:20px}
+  .wisch{display:flex;justify-content:center;gap:6px;font-size:12.5px;color:var(--ink-3);margin:-4px 0 0}
+  .wisch i{font-style:normal}
+  /* Werkbank */
+  .wiz{gap:6px;margin-bottom:14px}
+  .wiz button{padding:9px 12px;font-size:14px;border-radius:12px}
+  .wiz button i{width:22px;height:22px;font-size:12px}
+  .step-h{flex-wrap:nowrap;gap:12px;margin-bottom:18px}
+  .step-h>div{flex:1 1 auto;min-width:0}
+  .step-h .num{width:30px;height:30px;font-size:14px}
+  .step-h h3{font-size:19px}
+  .step-h .sub2{font-size:14px}
+  .step-h .cnt{flex:none;margin-left:0;text-align:right;padding-top:4px}
+  .step-h .cnt .dots{justify-content:flex-end}
+  .size{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k p" "n p" "d p";column-gap:12px;align-items:end;padding:14px 16px 15px}
+  .size .k{grid-area:k;height:auto;line-height:1;font-size:22px}
+  .size.basis .k{font-size:11px;line-height:1;margin-bottom:2px}
+  .size .n{grid-area:n;margin-top:6px;font-size:16px}
+  .size .d{grid-area:d;margin-top:4px;font-size:12.5px;gap:0}
+  .size .inkl{display:none}
+  .size .p{grid-area:p;margin-top:0;padding-top:0;font-size:21px;text-align:right;white-space:nowrap}
+  .size .p small{font-size:10.5px;max-width:104px;white-space:normal;margin-left:auto;line-height:1.3}
+  .size .tag{top:auto;bottom:100%;right:12px;transform:translateY(50%)}
+  .wb-sizes{gap:10px}
+  /* Fahrplan: Phasen als Chips, Handy darunter */
+  .fp{gap:18px}
+  .fp>*,.fp-l{min-width:0}
+  .fp .phone-wrap{justify-content:center}
+  .fp-list{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:4px 20px 10px;scrollbar-width:none;scroll-snap-type:x proximity}
+  .fp-list::-webkit-scrollbar{display:none}
+  .fp-item{flex:none;padding:7px 14px 7px 8px;border-radius:999px;border:1px solid var(--line);background:#fff;gap:8px;scroll-snap-align:center}
+  .fp-item.on{background:var(--ink);border-color:var(--ink);box-shadow:none}
+  .fp-item .z{width:24px;height:24px;font-size:12px;background:var(--paper-2)}
+  .fp-item.on .z{background:#fff;color:var(--ink)}
+  .fp-t b{display:none}
+  .fp-t span{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+  .fp-item.on .fp-t span{color:#fff}
+  .fp-tool{padding:6px 0 0;font-size:14px}
+  .fp .phone{width:272px}
+  .fp .phone-screen{font-size:12px}
+  .fp .ph-top{padding:36px 16px 6px}
+  /* Rest */
+  .person-b{font-size:16px}
+  .final{padding:96px 0 40px}
+  .final .hero-cta{padding:0 20px}
+  footer a{display:inline-block}
+  footer{padding:24px 0 110px}
+  footer .in{flex-direction:column;align-items:flex-start;gap:10px;padding:0 20px}
+  footer a{margin-right:14px}
+}
+@media(max-width:400px){.dk,.dk.s4,.q{flex-basis:84vw}}
 </style>
 </head>
 <body id="top">
@@ -661,6 +747,7 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
         <div class="ph-btns" style="margin-top:12px"><span class="p">Annehmen</span><span>Gegenangebot</span></div>
       </div>
     </div>
+    <p class="wisch" aria-hidden="true"><i>←</i> wischen <i>→</i></p>
     <p class="note">Beispielhafte Darstellung. Interessenten erscheinen im Dashboard ohne Klarnamen, bis sie zu einem Termin eingeladen sind.</p>
   </div>
 </section>
@@ -1035,7 +1122,7 @@ document.getElementById("leadForm").addEventListener("submit", e => {
 
 
 /* Fahrplan: Phase links wählen, Handy rechts wechselt */
-function fahrplan(i){ document.querySelectorAll('.fp-item').forEach(b=>{ const on=+b.dataset.i===i; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); }); document.querySelectorAll('.fp-scr,.fp-tool').forEach(e=>{ e.hidden = +e.dataset.i!==i; }); }
+function fahrplan(i){ document.querySelectorAll('.fp-item').forEach(b=>{ const on=+b.dataset.i===i; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); if(on && innerWidth<=760 && b.scrollIntoView) b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'}); }); document.querySelectorAll('.fp-scr,.fp-tool').forEach(e=>{ e.hidden = +e.dataset.i!==i; }); }
 </script>
 </body>
 </html>

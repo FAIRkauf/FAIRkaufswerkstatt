@@ -529,13 +529,14 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
   .wiz{gap:6px;margin-bottom:14px}
   .wiz button{padding:9px 12px;font-size:14px;border-radius:12px}
   .wiz button i{width:22px;height:22px;font-size:12px}
-  .step-h{flex-wrap:wrap;gap:10px 12px;margin-bottom:18px}
-  .step-h>div{flex:1 1 0;min-width:0}
+  .step-h{position:relative;flex-wrap:nowrap;gap:12px;margin-bottom:18px}
+  .step-h>div{flex:1 1 auto;min-width:0}
   .step-h .num{width:30px;height:30px;font-size:14px}
   .step-h h3{font-size:19px}
+  .step-h h3::before{content:"";float:right;width:118px;height:1.2em}
   .step-h .sub2{font-size:14px}
-  .step-h .cnt{flex:0 0 100%;margin-left:42px;text-align:left;padding-top:0;display:flex;align-items:center;gap:10px;font-size:13.5px}
-  .step-h .cnt .dots{justify-content:flex-start;margin:0}
+  .step-h .cnt{position:absolute;top:0;right:0;margin:0;padding-top:2px;text-align:right;font-size:13px}
+  .step-h .cnt .dots{justify-content:flex-end;margin-bottom:4px}
   .size{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k p" "n n" "d d";column-gap:12px;align-items:center;padding:14px 16px 40px}
   .size .k{grid-area:k;height:auto;line-height:1;font-size:22px}
   .size.basis .k{font-size:11px;line-height:1;margin-bottom:2px}

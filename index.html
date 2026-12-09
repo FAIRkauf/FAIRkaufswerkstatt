@@ -469,10 +469,10 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
   .hero .phone-wrap{margin:0 -20px;padding:22px 20px 24px;background:var(--sage-soft);border-radius:28px 28px 0 0}
   .hero .note{display:none}
   /* Mockup als Tablet: volle Breite, ganz sichtbar */
-  .phone{width:100%;border-radius:26px;padding:16px 14px;position:relative;box-shadow:0 18px 40px rgba(20,40,38,.14),0 1px 3px rgba(20,40,38,.08)}
-  .phone-screen{border-radius:12px;font-size:12.5px}
+  .phone{width:100%;aspect-ratio:179.5/248.6;border-radius:22px;padding:5%;position:relative;box-shadow:0 18px 40px rgba(20,40,38,.14),0 1px 3px rgba(20,40,38,.08)}
+  .phone-screen{height:100%;overflow:hidden;border-radius:10px;font-size:12.5px}
   .phone-notch{display:none}
-  .phone::before{content:"";position:absolute;top:5px;left:50%;width:6px;height:6px;border-radius:50%;background:#55615f;transform:translateX(-50%)}
+  .phone::before{content:"";position:absolute;top:6px;left:50%;width:6px;height:6px;border-radius:50%;background:#55615f;transform:translateX(-50%)}
   .ph-top{padding:14px 16px 6px}
   .ph-body{gap:8px;padding:4px 12px 62px}
   .ph-card{padding:12px 13px}
@@ -480,6 +480,8 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
   .ph-ring .big{font-size:19px}
   .ph-tabs{padding:9px 8px 12px}
   .hero .ph-body>.ph-card:nth-of-type(3){display:none}
+  .fp .fp-scr>.ph-card:first-child .ph-eyebrow,.fp .fp-scr>.ph-card:first-child .ph-h{display:none}
+  .fp .fp-scr>.ph-card:first-child .ph-ring{margin-top:0}
   /* Listen statt Kartenstapel */
   .tiles,.feat{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
   .tile,.f{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;padding:18px 0 20px;background:none;border:0;border-bottom:1px solid var(--line);box-shadow:none;border-radius:0}

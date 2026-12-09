@@ -190,7 +190,8 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 .size .k{display:block;font-weight:700;font-size:26px;letter-spacing:-.02em;color:var(--ink);line-height:1;height:26px}
 .size.basis .k{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);line-height:26px}
 .size .n{font-weight:700;font-size:18px;letter-spacing:-.015em;color:var(--ink);margin-top:16px;line-height:1.2}
-.size .d{font-size:14px;color:var(--ink-2);margin-top:8px;line-height:1.5}
+.size .d{font-size:14px;color:var(--ink-2);margin-top:8px;line-height:1.5;display:grid;gap:2px}
+.size .d span{display:block}
 .size .inkl{margin-top:16px;display:grid;gap:7px;font-size:14px;color:var(--ink)}
 .size .inkl li{display:flex;gap:9px;align-items:flex-start}
 .size .inkl li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sage-deep);flex:none;margin-top:7px}
@@ -858,10 +859,10 @@ const EXTRAS = [
 const VBASIS_START = 129, VBASIS_MONAT = 59;
 const vbasis2 = VBASIS_START + VBASIS_MONAT; // 188, zwei Monate
 const GROESSEN = [
-  {id:"basis", k:"", n:"Nur Werkbank", d:"Inserate, Exposé, Dashboard. Werkzeuge und Extras einzeln dazu.", preis:null, nw:0, nx:0, kl:3, preset:{w:[], x:[]}},
-  {id:"S", k:"S", n:"Selbst und sichtbar", d:"1 Werkzeug nach Wahl, 1 Extra aus Klasse 1", preis:498, nw:1, nx:1, kl:1, preset:{w:["ps"], x:["bild"]}},
-  {id:"M", k:"M", n:"Gut vorbereitet", d:"3 Werkzeuge nach Wahl, 2 Extras aus Klasse 1 und 2", preis:898, nw:3, nx:2, kl:2, preset:{w:["ps","ul","ws"], x:["env","bild"]}, tag:"Meistgewählt"},
-  {id:"L", k:"L", n:"Entspannt bis zum Notar", d:"Alle 6 Werkzeuge, 3 Extras aus allen Klassen", preis:1398, nw:6, nx:3, kl:3, preset:{w:["ps","ul","fo","be","ws","an"], x:["rund","env","ueb"]}},
+  {id:"basis", k:"", n:"Nur Werkbank", d:["Inserate, Exposé, Dashboard","Werkzeuge und Extras einzeln dazu"], preis:null, nw:0, nx:0, kl:3, preset:{w:[], x:[]}},
+  {id:"S", k:"S", n:"Selbst und sichtbar", d:["1 Werkzeug nach Wahl","1 Extra aus Klasse 1 nach Wahl"], preis:498, nw:1, nx:1, kl:1, preset:{w:["ps"], x:["bild"]}},
+  {id:"M", k:"M", n:"Gut vorbereitet", d:["3 Werkzeuge nach Wahl","2 Extras aus Klasse 1 und 2 nach Wahl"], preis:898, nw:3, nx:2, kl:2, preset:{w:["ps","ul","ws"], x:["env","bild"]}, tag:"Meistgewählt"},
+  {id:"L", k:"L", n:"Entspannt bis zum Notar", d:["Alle 6 Werkzeuge","3 Extras aus allen Klassen nach Wahl"], preis:1398, nw:6, nx:3, kl:3, preset:{w:["ps","ul","fo","be","ws","an"], x:["rund","env","ueb"]}},
 ];
 /* Vermietung: dieselbe Werkbank, kleiner portioniert – eine Koffergröße, eigene Werkzeuge, Extras ohne Mietvertrag/Übergabe */
 const V_WERKZEUGE = [
@@ -886,8 +887,8 @@ const V_EXTRAS = [
   {id:"enb",   k:3, p:149, t:"Energieausweis, Bedarf"},
 ];
 const V_GROESSEN = [
-  {id:"vbasis", k:"S", n:"Nur Werkbank", d:"Inserate, Exposé, Dashboard mit Bewerbungsfahrplan. Werkzeuge und Extras einzeln dazu.", liste:["Inserate auf drei Portalen","Exposé und Landingpage","Bewerbungsfahrplan mit Selbstauskunft","Vorauswahl und Absagen per Klick"], preis:null, nw:0, nx:0, kl:3, preset:{w:[], x:[]}},
-  {id:"V", k:"M", liste:["Mietpreis und Zielgruppe","Vermietermappe","Mietvertrag und Übergabe","Bildpflege eigener Fotos","Werkbank zwei Monate inklusive"], n:"Vermietet in zwei Monaten", d:"3 Werkzeuge nach Wahl, 1 Extra aus Klasse 1, Werkbank zwei Monate", preis:349, nw:3, nx:1, kl:1, preset:{w:["mp","vm","mv"], x:["bild"]}, tag:"Festpreis"},
+  {id:"vbasis", k:"S", n:"Nur Werkbank", d:["Inserate, Exposé, Dashboard mit Bewerbungsfahrplan","Werkzeuge und Extras einzeln dazu"], liste:["Inserate auf drei Portalen","Exposé und Landingpage","Bewerbungsfahrplan mit Selbstauskunft","Vorauswahl und Absagen per Klick"], preis:null, nw:0, nx:0, kl:3, preset:{w:[], x:[]}},
+  {id:"V", k:"M", liste:["Mietpreis und Zielgruppe","Vermietermappe","Mietvertrag und Übergabe","Bildpflege eigener Fotos"], n:"Vermietet in zwei Monaten", d:["3 Werkzeuge nach Wahl","1 Extra aus Klasse 1 nach Wahl"], preis:349, nw:3, nx:1, kl:1, preset:{w:["mp","vm","mv"], x:["bild"]}, tag:"Festpreis"},
 ];
 const MODI = {
   kauf:  {W: WERKZEUGE,   X: EXTRAS,   G: GROESSEN,   basis: basis3, start: BASIS_START,  monat: BASIS_MONAT,  laufzeit: "drei Monate", std: "M", fine: "Alle Preise inkl. 19 % MwSt. Die Werkbank läuft drei Monate, danach 89 € je Monat, jederzeit zum Monatsende beendbar. Amtsgebühren für Unterlagen werden durchgereicht."},
@@ -953,8 +954,8 @@ function render(){
     <button type="button" class="size ${g.id === size.id ? "on" : ""} ${g.k ? "" : "basis"}" role="radio" aria-checked="${g.id === size.id}" onclick="setSize('${g.id}')">
       ${g.tag ? `<span class="chip ok tag">${g.tag}</span>` : ""}
       <span class="k">${g.k || "Basis"}</span>
-      <div class="n">${g.n}</div><div class="d">${g.d}</div>${g.liste ? `<ul class="inkl">${g.liste.map(t => `<li>${t}</li>`).join("")}</ul>` : ""}
-      <div class="p">${g.preis ? euro(g.preis) : euro(D.start) + ` <small>Start, dann ${D.monat} € je Monat</small>`}</div>
+      <div class="n">${g.n}</div><div class="d">${[].concat(g.d).map(z => `<span>${z}</span>`).join("")}</div>${g.liste ? `<ul class="inkl">${g.liste.map(t => `<li>${t}</li>`).join("")}</ul>` : ""}
+      <div class="p">${g.preis ? euro(g.preis) + ` <small>Festpreis, Werkbank ${D.laufzeit} inklusive</small>` : euro(D.start) + ` <small>Start, dann ${D.monat} € je Monat</small>`}</div>
     </button>`).join("");
   // Werkzeuge: nach Wahl, die ersten nw inklusive
   document.getElementById("tools").innerHTML = D.W.map(w => {

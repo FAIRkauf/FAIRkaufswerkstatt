@@ -273,6 +273,11 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 .calc{margin-top:24px;padding:22px 26px;border-radius:var(--rxl);background:var(--card-warm);border:1px solid var(--card-line);box-shadow:var(--card-shadow)}
 .calc.band{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:28px;align-items:center}
 .calc-hint{font-size:12px;color:var(--ink-3);margin-top:2px}
+.wb-note{margin-top:16px;text-align:left;max-width:none}
+.calc-pct{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--ink-2);flex-wrap:wrap}
+.calc-pct input{width:64px;font:inherit;font-weight:600;color:var(--ink);text-align:right;padding:6px 8px;border:1px solid var(--line);border-radius:var(--rs);background:#fff}
+.calc-pct input:focus-visible{outline:2px solid var(--tint);outline-offset:1px}
+.calc-pct small{font-size:12px;color:var(--ink-3)}
 .calc-m{border-left:1px solid var(--line);padding-left:28px}
 .calc-r{text-align:right}
 .calc.band .save{margin-top:0}
@@ -985,6 +990,9 @@ function setModus(m){
   const kp = document.getElementById("kp");
   if (m === "miete") { kp.min = 400; kp.max = 4000; kp.step = 50; kp.value = 1000; kp.setAttribute("aria-label", "Kaltmiete je Monat"); }
   else { kp.min = 150000; kp.max = 1200000; kp.step = 10000; kp.value = 450000; kp.setAttribute("aria-label", "Kaufpreis"); }
+  const pct = document.getElementById("pct"), hint = document.getElementById("kpHint");
+  if (pct) pct.value = m === "miete" ? "2" : "2,5";
+  if (hint) hint.textContent = m === "miete" ? "Zieh den Regler auf deine Kaltmiete." : "Zieh den Regler auf deinen Kaufpreis.";
   setSize(D.std);
   zeige(1);
 }
@@ -1094,18 +1102,29 @@ function render(){
   makler();
   wizard();
 }
+function pctWert(){
+  const el = document.getElementById("pct"); if (!el) return 2.5;
+  const v = parseFloat(String(el.value).replace(",", "."));
+  return isFinite(v) && v >= 0 ? v : 0;
+}
 function makler(){
   const kp = +document.getElementById("kp").value, c = calc();
   const miete = modus === "miete";
-  const prov = miete ? kp * 2 * 1.19 : kp * 0.02975;
+  const satz = pctWert();
+  const netto = miete ? kp * satz : kp * satz / 100;
+  const prov = netto * 1.19;
   document.getElementById("kpLbl").textContent = miete ? "Kaltmiete je Monat" : "Kaufpreis";
-  document.getElementById("mkLbl").textContent = miete ? "Makler, zwei Kaltmieten zzgl. MwSt." : "Makler, Verkäuferseite Hessen 2,975 %";
+  document.getElementById("pctLbl").textContent = miete ? "Makler, Anzahl Kaltmieten" : "Maklerprovision netto";
+  document.getElementById("pctEinheit").textContent = miete ? "Mieten" : "%";
+  document.getElementById("mkLbl").textContent = miete ? "Provision netto (" + String(satz).replace(".", ",") + " Kaltmieten)" : "Provision netto (" + String(satz).replace(".", ",") + " %)";
   document.getElementById("kpVal").textContent = euro(kp);
+  document.getElementById("mkNetto").textContent = euro(netto);
   document.getElementById("mkVal").textContent = euro(prov);
-  document.getElementById("saveVal").innerHTML = euro(Math.max(0, prov - c.preis)) + " bleiben bei dir<small>" + (miete ? "Festpreis statt zwei Kaltmieten, Mieter zahlen bei uns nie" : "Festpreis statt Provision, Käufer zahlen bei uns nie") + "</small>";
+  document.getElementById("saveVal").innerHTML = euro(Math.max(0, prov - c.preis)) + " bleiben bei dir<small>" + (miete ? "Festpreis statt Maklermieten, Mieter zahlen bei uns nie" : "Festpreis statt Provision, Käufer zahlen bei uns nie") + "</small>";
 }
 if (document.getElementById("sizes")) {
   document.getElementById("kp").addEventListener("input", makler);
+  document.getElementById("pct").addEventListener("input", makler);
   setSize(new URLSearchParams(location.search).get("modus") === "miete" ? (setModus("miete"), size.id) : "M");
 }
 

@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://www.fairkaufswerkstatt.de/og-image.jpg">
 <style>
 /* ============================================================
-   FAIRkaufswerkstatt – Seite „start“ (Quelle: Claude Code/fkw-neu/index.html, gebaut mit werkzeug/seiten_bauen.py am 2026-12-09)
+   FAIRkaufswerkstatt – Seite „start“ (Quelle: Claude Code/fkw-neu/index.html, gebaut mit werkzeug/seiten_bauen.py am 2026-12-10)
    Bildwelt: Werkbank · Werkzeuge · Extras, Koffer S / M / L
    v8 Feinschliff: Schrift, Gewichte und Grade wie v7 (Julija), eine Tinte,
    ein Akzent, Haarlinien statt Schatten, drei Radien, 8er-Raster.
@@ -61,6 +61,12 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 
 /* ---------- Typografie ---------- */
 .eyebrow{font-size:15px;font-weight:600;color:var(--tint);letter-spacing:0}
+.hero-seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.hero-seg button{border:0;background:transparent;font:inherit;font-size:15px;font-weight:600;color:var(--ink-2);padding:9px 18px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+.hero-seg button:hover{background:var(--paper)}
+.hero-seg button.on{background:var(--sage-soft);color:var(--sage-deep);box-shadow:inset 0 0 0 1px var(--sage-deep)}
+.hero-seg button:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+.hero-partner{margin-top:22px;font-size:14px;color:var(--ink-3)}
 .h2{font-size:clamp(34px,4.2vw,56px);line-height:1.08;letter-spacing:-.03em;font-weight:700;color:var(--ink);margin-top:10px;text-wrap:balance}
 .h2 .soft{color:var(--ink-3)}
 .sub{font-size:clamp(17px,1.6vw,21px);line-height:1.45;color:var(--ink-2);margin-top:16px;letter-spacing:-.012em;text-wrap:pretty}
@@ -98,6 +104,8 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 .nav-links{display:flex;gap:2px}
 .nav-links a{padding:8px 12px;border-radius:999px;font-size:15px;font-weight:500;color:var(--ink-2);transition:color .15s,background .15s}
 .nav-links a:hover{color:var(--ink);background:var(--ink-4)}
+.nav-links a.nav-login{margin-left:10px;color:var(--ink);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.nav-links a.nav-login span{font-weight:400}
 .nav-burger{display:none;width:40px;height:40px;border-radius:999px;align-items:center;justify-content:center;font-size:20px}
 @media(max-width:900px){.nav-links{display:none}.nav-burger{display:inline-flex}.nav .btn{display:none}.nav-in{padding:0 20px}
   .nav-in.open{height:auto;flex-wrap:wrap;padding:12px 20px 16px}
@@ -586,9 +594,9 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
   <div class="nav-in" id="navIn">
     <a class="logo" href="#top" aria-label="FAIRkaufswerkstatt – zum Seitenanfang"><b>FAIRkaufs</b>WERKSTATT</a>
     <nav class="nav-links" aria-label="Hauptnavigation">
-      <a href="/werkbank/">Werkbank</a><a href="#dashboard">Dashboard</a><a href="#ablauf">Ablauf</a><a href="/werkbank/?modus=miete">Vermietung</a><a href="#faq">Fragen</a>
+      <a href="/werkbank/">Werkbank</a><a href="#faq">Hilfe</a><a href="/kontakt/">Kontakt</a><a class="nav-login" href="https://portal.fairkaufswerkstatt.de/" rel="nofollow"><span aria-hidden="true">⟶</span> Login Dashboard</a>
     </nav>
-    <a class="btn btn-p btn-sm" href="/kontakt/">Erstgespräch</a>
+    <a class="btn btn-p btn-sm" href="/werkbank/">Werkbank starten</a>
     <button class="nav-burger" type="button" aria-label="Menü öffnen" onclick="document.getElementById('navIn').classList.toggle('open')">☰</button>
   </div>
 </header>
@@ -597,18 +605,19 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
 <section class="hero">
   <div class="wrap hero-g">
     <div>
-      <p class="eyebrow">Verkaufen ohne Makler, mit Werkzeug und Rückendeckung</p>
-      <h1>Verkauf deine Immobilie selbst. <span class="soft">Aber nicht alleine.</span></h1>
+      <div class="hero-seg" role="group" aria-label="Verkaufen oder vermieten"><button type="button" class="on" data-m="kauf" onclick="heroModus('kauf')">Verkaufen</button><button type="button" data-m="miete" onclick="heroModus('miete')">Vermieten</button></div>
+      <h1 id="heroH1"><span data-kauf="Verkauf" data-miete="Vermiete">Verkauf</span> deine Immobilie selbst. <span class="soft">Aber nicht alleine.</span></h1>
       <p class="lead">Inserate auf drei Portalen, ein Dashboard, das Anfragen, Termine und Unterlagen für dich erledigt, und Werkzeuge, die du dir selbst aussuchst. Zum Festpreis, ohne Provision.</p>
       <div class="hero-cta">
         <a class="btn btn-p" href="/werkbank/">Werkbank zusammenstellen</a>
         <a class="btn btn-s" href="/kontakt/">Kostenloses Erstgespräch</a>
       </div>
       <ul class="hero-facts">
-        <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Festpreis ab 199 €</li>
-        <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Keine Provision, auch nicht für Käufer</li>
+        <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span data-kauf="Festpreis ab 199 €" data-miete="Festpreis ab 129 €">Festpreis ab 199 €</span></li>
+        <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span data-kauf="Keine Provision, auch nicht für Käufer" data-miete="Keine Provision, auch nicht für Mieter">Keine Provision, auch nicht für Käufer</span></li>
         <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Dashboard am Handy und am Laptop</li>
       </ul>
+      <p class="hero-partner">Partner von ImmoScout24, Immowelt und Kleinanzeigen</p>
     </div>
 
     <div class="phone-wrap" aria-label="Beispielhafte Darstellung des Eigentümerdashboards">
@@ -1126,6 +1135,19 @@ function fahrplan(i){ document.querySelectorAll('.fp-item').forEach(b=>{ const o
   if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : stopp()), {threshold: .3}).observe(stage); else start();
   document.addEventListener('visibilitychange', () => document.hidden ? stopp() : start());
 })();
+</script>
+<script>
+function heroModus(m){
+  document.querySelectorAll(".hero-seg button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
+  document.querySelectorAll(".hero [data-kauf]").forEach(el => { el.textContent = el.dataset[m]; });
+  const a = document.querySelector(".hero-cta .btn-p");
+  if (a) {
+    if (!a.dataset.basis) a.dataset.basis = a.getAttribute("href");
+    const b = a.dataset.basis;
+    if (b.startsWith("#")) { a.setAttribute("href", b); if (m === "miete" && typeof setModus === "function" && document.getElementById("sizes")) setModus("miete"); }
+    else a.setAttribute("href", m === "miete" ? b + (b.includes("?") ? "&" : "?") + "modus=miete" : b);
+  }
+}
 </script>
 </body>
 </html>

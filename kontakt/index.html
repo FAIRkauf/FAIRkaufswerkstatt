@@ -709,8 +709,8 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
 /* ============================================================
    Werkbank-Konfigurator – Preise aus dem Konzept vom 04.12.2026
    ============================================================ */
-const BASIS_START = 199, BASIS_MONAT = 89;
-const basis3 = BASIS_START + 2 * BASIS_MONAT; // 377
+const BASIS_START = 199, BASIS_MONAT = 99.9;
+const basis3 = BASIS_START + 2 * BASIS_MONAT; // 398,80
 const KLASSE_MAX = {1: 49, 2: 99, 3: 149};
 const WERKZEUGE = [
   {id:"ps", p:199, t:"Preis und Strategie", u:"Bewertung, Marktanalyse, Startpreis und Spanne, 30 Minuten Gespräch"},
@@ -768,11 +768,11 @@ const V_GROESSEN = [
   {id:"V", k:"M", liste:["Mietpreis und Zielgruppe","Vermietermappe","Mietvertrag und Übergabe","Bildpflege eigener Fotos"], n:"Vermietet in zwei Monaten", d:["3 Werkzeuge nach Wahl","1 Extra aus Klasse 1 nach Wahl"], preis:349, nw:3, nx:1, kl:1, preset:{w:["mp","vm","mv"], x:["bild"]}, tag:"Festpreis"},
 ];
 const MODI = {
-  kauf:  {W: WERKZEUGE,   X: EXTRAS,   G: GROESSEN,   basis: basis3, start: BASIS_START,  monat: BASIS_MONAT,  laufzeit: "3 Monate", std: "M", fine: "Alle Preise inkl. 19 % MwSt. Die Werkbank läuft drei Monate, danach 89 € je Monat, jederzeit zum Monatsende beendbar. Amtsgebühren für Unterlagen werden durchgereicht."},
+  kauf:  {W: WERKZEUGE,   X: EXTRAS,   G: GROESSEN,   basis: basis3, start: BASIS_START,  monat: BASIS_MONAT,  laufzeit: "3 Monate", std: "M", fine: "Alle Preise inkl. 19 % MwSt. Die Werkbank läuft drei Monate, danach 99,90 € je Monat, jederzeit zum Monatsende beendbar. Amtsgebühren für Unterlagen werden durchgereicht."},
   miete: {W: V_WERKZEUGE, X: V_EXTRAS, G: V_GROESSEN, basis: vbasis2, start: VBASIS_START, monat: VBASIS_MONAT, laufzeit: "2 Monate", std: "V", fine: "Alle Preise inkl. 19 % MwSt. Die Werkbank läuft zwei Monate, danach 59 € je Monat, jederzeit zum Monatsende beendbar. Keine Rechtsprüfung, keine Übergabe vor Ort."},
 };
 let modus = "kauf", D = MODI.kauf;
-const euro = n => Math.round(n).toLocaleString("de-DE") + " €";
+const euro = n => (Math.abs(n - Math.round(n)) < 0.005 ? Math.round(n).toLocaleString("de-DE") : n.toLocaleString("de-DE", {minimumFractionDigits: 2, maximumFractionDigits: 2})) + " €";
 let size = GROESSEN[2], selW = [], selX = [], schritt = 1;
 function setModus(m){
   if (m === modus) return;
@@ -836,7 +836,7 @@ function render(){
       ${g.tag ? `<span class="chip ok tag">${g.tag}</span>` : ""}
       <span class="k">${g.k || "Basis"}</span>
       <div class="n">${g.n}</div><div class="d">${[].concat(g.d).map(z => `<span>${z}</span>`).join("")}</div>${g.liste ? `<ul class="inkl">${g.liste.map(t => `<li>${t}</li>`).join("")}</ul>` : ""}
-      <div class="p">${g.preis ? euro(g.preis) + ` <small>Festpreis,<span class="u"><br></span> Werkbank ${D.laufzeit} inkl.</small>` : euro(D.start) + ` <small>Start, dann<span class="u"><br></span> ${D.monat}&nbsp;€ mtl.</small>`}</div>
+      <div class="p">${g.preis ? euro(g.preis) + ` <small>Festpreis,<span class="u"><br></span> Werkbank ${D.laufzeit} inkl.</small>` : euro(D.start) + ` <small>Start, dann<span class="u"><br></span> ${euro(D.monat).replace(" €", "&nbsp;€")} mtl.</small>`}</div>
     </button>`).join("");
   // Werkzeuge: nach Wahl, die ersten nw inklusive
   document.getElementById("tools").innerHTML = D.W.map(w => {
@@ -868,7 +868,7 @@ function render(){
     <div class="g">Extras${size.preis ? ` · ${size.nx} ${size.nx === 1 ? "Platz" : "Plätze"}` : ""}</div>${slot(selX, size.nx, id => ex(id).t, c.inklX)}`;
   // Summe
   document.getElementById("sumLbl").textContent = size.preis ? `${size.kurz || "Koffer " + size.k} · Dein Preis, fest` : (size.k ? `Koffer ${size.k} · Start` : "Nur Werkbank · Start");
-  document.getElementById("sumPrice").innerHTML = euro(c.preis) + (size.preis ? "" : ` <small>Start, dann ${D.monat}&nbsp;€ mtl.</small>`);
+  document.getElementById("sumPrice").innerHTML = euro(c.preis) + (size.preis ? "" : ` <small>Start, dann ${euro(D.monat).replace(" €", "&nbsp;€")} mtl.</small>`);
   document.getElementById("sumFine").textContent = D.fine;
   const rows = [];
   if (size.preis) rows.push(`<li><span>Werkbank, ${D.laufzeit} (im Koffer)</span><b>inklusive</b></li>`);

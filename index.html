@@ -887,7 +887,7 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
     <div class="faq">
       <details><summary data-kauf="Ist es überhaupt erlaubt, ohne Makler zu verkaufen?" data-miete="Ist es überhaupt erlaubt, ohne Makler zu vermieten?">Ist es überhaupt erlaubt, ohne Makler zu verkaufen?</summary><div class="a" data-kauf="Ja. Es gibt keine Pflicht, eine Immobilie über einen Makler zu verkaufen. Verpflichtend ist nur die Beurkundung des Kaufvertrags beim Notar. Genau dafür gibt es das Werkzeug „Angebot und Notar“." data-miete="Ja. Es gibt keine Pflicht, eine Immobilie über einen Makler zu vermieten. Es gibt nicht einmal eine Beurkundungspflicht, ein sauberer schriftlicher Mietvertrag reicht. Genau dafür gibt es das Werkzeug „Mietvertrag und Übergabe“.">Ja. Es gibt keine Pflicht, eine Immobilie über einen Makler zu verkaufen. Verpflichtend ist nur die Beurkundung des Kaufvertrags beim Notar. Genau dafür gibt es das Werkzeug „Angebot und Notar“.</div></details>
       <details><summary>Was ist der Unterschied zwischen Werkbank, Werkzeugen und Extras?</summary><div class="a">Die Werkbank ist immer dabei: Inserate auf drei Portalen, Exposé, Dashboard, Wochenbericht. Werkzeuge sind die Dienstleistungen, die wir für dich erledigen, jedes nach Aufwand bepreist, 149 bis 249 €. Extras sind kleine Zusatzleistungen in drei Preisklassen. Der Koffer S, M oder L legt fest, wie viele Werkzeuge nach Wahl und wie viele Extras aus welcher Klasse zum Festpreis hineinpassen. Welche du nimmst, entscheidest du.</div></details>
-      <details><summary>Kommt zum Festpreis noch etwas dazu?</summary><div class="a">Nein. Jeder Preis steht fest, bevor du buchst, inklusive 19 % MwSt. Es gibt keine Provision, keine Erfolgsbeteiligung und <span data-kauf="keine Käuferprovision" data-miete="keine Mieterprovision">keine Käuferprovision</span>. Nur Amtsgebühren für Unterlagen, meist 20 bis 60 €, reichen wir durch, und nach den drei Monaten der Werkbank kostet jeder weitere Monat 89 €.</div></details>
+      <details><summary>Kommt zum Festpreis noch etwas dazu?</summary><div class="a">Nein. Jeder Preis steht fest, bevor du buchst, inklusive 19 % MwSt. Es gibt keine Provision, keine Erfolgsbeteiligung und <span data-kauf="keine Käuferprovision" data-miete="keine Mieterprovision">keine Käuferprovision</span>. Nur Amtsgebühren für Unterlagen, meist 20 bis 60 €, reichen wir durch, und nach den drei Monaten der Werkbank kostet jeder weitere Monat 99,90 €.</div></details>
       <details><summary>Wer kümmert sich um die Anfragen?</summary><div class="a">Das Dashboard. Jeder Interessent registriert sich, bekommt Exposé und Unterlagen automatisch, füllt die Selbstauskunft aus und fragt einen Termin an. Du siehst die Liste mit Status und entscheidest mit einem Klick, wen du einlädst. Niemand bei uns liest oder beantwortet deine Anfragen, und das ist der Grund, warum die Werkbank so wenig kostet.</div></details>
       <details><summary data-kauf="Prüft ihr den Kaufvertrag?" data-miete="Prüft ihr den Mietvertrag?">Prüft ihr den Kaufvertrag?</summary><div class="a" data-kauf="Nein. Wir prüfen Kaufangebote auf Plausibilität und Vollständigkeit, helfen beim Formulieren der Inhalte für den Notar und bereiten die Unterlagen für beide Seiten vor. Rechtlich prüfen darf und soll das nur der Notar oder ein Anwalt. Die Übergabe machst du selbst, mit dem Übergabeprotokoll aus dem Dashboard." data-miete="Nein, rechtlich prüfen darf und soll das nur ein Anwalt. Der Mietvertrag kommt aus einer geprüften Vorlage mit deinen Daten, dazu Hinweise zu Kaution, Staffel- und Indexmiete. Die Übergabe machst du selbst, mit dem Übergabeprotokoll aus dem Dashboard.">Nein. Wir prüfen Kaufangebote auf Plausibilität und Vollständigkeit, helfen beim Formulieren der Inhalte für den Notar und bereiten die Unterlagen für beide Seiten vor. Rechtlich prüfen darf und soll das nur der Notar oder ein Anwalt. Die Übergabe machst du selbst, mit dem Übergabeprotokoll aus dem Dashboard.</div></details>
       <details><summary data-kauf="Wie lange dauert ein Verkauf?" data-miete="Wie lange dauert eine Vermietung?">Wie lange dauert ein Verkauf?</summary><div class="a">Das hängt von Objekt, Preis und Lage ab, seriös lässt sich das nicht versprechen. Die Werkbank läuft drei Monate, danach Monat für Monat. Der Wochenbericht zeigt dir, ob es läuft oder ob wir am Preis oder am Inserat nachsteuern sollten.</div></details>
@@ -917,8 +917,8 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
 /* ============================================================
    Werkbank-Konfigurator – Preise aus dem Konzept vom 04.12.2026
    ============================================================ */
-const BASIS_START = 199, BASIS_MONAT = 89;
-const basis3 = BASIS_START + 2 * BASIS_MONAT; // 377
+const BASIS_START = 199, BASIS_MONAT = 99.9;
+const basis3 = BASIS_START + 2 * BASIS_MONAT; // 398,80
 const KLASSE_MAX = {1: 49, 2: 99, 3: 149};
 const WERKZEUGE = [
   {id:"ps", p:199, t:"Preis und Strategie", u:"Bewertung, Marktanalyse, Startpreis und Spanne, 30 Minuten Gespräch"},
@@ -976,11 +976,11 @@ const V_GROESSEN = [
   {id:"V", k:"M", liste:["Mietpreis und Zielgruppe","Vermietermappe","Mietvertrag und Übergabe","Bildpflege eigener Fotos"], n:"Vermietet in zwei Monaten", d:["3 Werkzeuge nach Wahl","1 Extra aus Klasse 1 nach Wahl"], preis:349, nw:3, nx:1, kl:1, preset:{w:["mp","vm","mv"], x:["bild"]}, tag:"Festpreis"},
 ];
 const MODI = {
-  kauf:  {W: WERKZEUGE,   X: EXTRAS,   G: GROESSEN,   basis: basis3, start: BASIS_START,  monat: BASIS_MONAT,  laufzeit: "3 Monate", std: "M", fine: "Alle Preise inkl. 19 % MwSt. Die Werkbank läuft drei Monate, danach 89 € je Monat, jederzeit zum Monatsende beendbar. Amtsgebühren für Unterlagen werden durchgereicht."},
+  kauf:  {W: WERKZEUGE,   X: EXTRAS,   G: GROESSEN,   basis: basis3, start: BASIS_START,  monat: BASIS_MONAT,  laufzeit: "3 Monate", std: "M", fine: "Alle Preise inkl. 19 % MwSt. Die Werkbank läuft drei Monate, danach 99,90 € je Monat, jederzeit zum Monatsende beendbar. Amtsgebühren für Unterlagen werden durchgereicht."},
   miete: {W: V_WERKZEUGE, X: V_EXTRAS, G: V_GROESSEN, basis: vbasis2, start: VBASIS_START, monat: VBASIS_MONAT, laufzeit: "2 Monate", std: "V", fine: "Alle Preise inkl. 19 % MwSt. Die Werkbank läuft zwei Monate, danach 59 € je Monat, jederzeit zum Monatsende beendbar. Keine Rechtsprüfung, keine Übergabe vor Ort."},
 };
 let modus = "kauf", D = MODI.kauf;
-const euro = n => Math.round(n).toLocaleString("de-DE") + " €";
+const euro = n => (Math.abs(n - Math.round(n)) < 0.005 ? Math.round(n).toLocaleString("de-DE") : n.toLocaleString("de-DE", {minimumFractionDigits: 2, maximumFractionDigits: 2})) + " €";
 let size = GROESSEN[2], selW = [], selX = [], schritt = 1;
 function setModus(m){
   if (m === modus) return;
@@ -1044,7 +1044,7 @@ function render(){
       ${g.tag ? `<span class="chip ok tag">${g.tag}</span>` : ""}
       <span class="k">${g.k || "Basis"}</span>
       <div class="n">${g.n}</div><div class="d">${[].concat(g.d).map(z => `<span>${z}</span>`).join("")}</div>${g.liste ? `<ul class="inkl">${g.liste.map(t => `<li>${t}</li>`).join("")}</ul>` : ""}
-      <div class="p">${g.preis ? euro(g.preis) + ` <small>Festpreis,<span class="u"><br></span> Werkbank ${D.laufzeit} inkl.</small>` : euro(D.start) + ` <small>Start, dann<span class="u"><br></span> ${D.monat}&nbsp;€ mtl.</small>`}</div>
+      <div class="p">${g.preis ? euro(g.preis) + ` <small>Festpreis,<span class="u"><br></span> Werkbank ${D.laufzeit} inkl.</small>` : euro(D.start) + ` <small>Start, dann<span class="u"><br></span> ${euro(D.monat).replace(" €", "&nbsp;€")} mtl.</small>`}</div>
     </button>`).join("");
   // Werkzeuge: nach Wahl, die ersten nw inklusive
   document.getElementById("tools").innerHTML = D.W.map(w => {
@@ -1076,7 +1076,7 @@ function render(){
     <div class="g">Extras${size.preis ? ` · ${size.nx} ${size.nx === 1 ? "Platz" : "Plätze"}` : ""}</div>${slot(selX, size.nx, id => ex(id).t, c.inklX)}`;
   // Summe
   document.getElementById("sumLbl").textContent = size.preis ? `${size.kurz || "Koffer " + size.k} · Dein Preis, fest` : (size.k ? `Koffer ${size.k} · Start` : "Nur Werkbank · Start");
-  document.getElementById("sumPrice").innerHTML = euro(c.preis) + (size.preis ? "" : ` <small>Start, dann ${D.monat}&nbsp;€ mtl.</small>`);
+  document.getElementById("sumPrice").innerHTML = euro(c.preis) + (size.preis ? "" : ` <small>Start, dann ${euro(D.monat).replace(" €", "&nbsp;€")} mtl.</small>`);
   document.getElementById("sumFine").textContent = D.fine;
   const rows = [];
   if (size.preis) rows.push(`<li><span>Werkbank, ${D.laufzeit} (im Koffer)</span><b>inklusive</b></li>`);

@@ -960,7 +960,7 @@ function fahrplan(i){ document.querySelectorAll('.fp-item').forEach(b=>{ const o
 <script>
 function heroModus(m){
   document.querySelectorAll(".hero-seg button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
-  document.querySelectorAll(".hero [data-kauf]").forEach(el => { el.textContent = el.dataset[m]; });
+  document.querySelectorAll("[data-kauf]").forEach(el => { el.textContent = el.dataset[m]; });
   const a = document.querySelector(".hero-cta .btn-p");
   if (a) {
     if (!a.dataset.basis) a.dataset.basis = a.getAttribute("href");
@@ -969,6 +969,7 @@ function heroModus(m){
     else a.setAttribute("href", m === "miete" ? b + (b.includes("?") ? "&" : "?") + "modus=miete" : b);
   }
 }
+if (document.querySelector(".hero-seg") && new URLSearchParams(location.search).get("modus") === "miete") heroModus("miete");
 </script>
 </body>
 </html>

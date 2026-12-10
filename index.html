@@ -406,14 +406,14 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 @media(max-width:760px){.about{grid-template-columns:1fr;padding:28px 0;gap:20px}.about img{max-width:180px}}
 
 /* ---------- FAQ ---------- */
-.faq{max-width:1040px;margin:0 auto}
-.faq details{border-top:1px solid var(--line)}
-.faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 4px;font-size:19px;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--rl);box-shadow:0 1px 0 rgba(29,37,36,.03),0 12px 30px -24px rgba(29,37,36,.25)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:26px 28px;font-size:19px;font-weight:600;letter-spacing:-.015em;color:var(--ink);line-height:1.3}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-weight:300;color:var(--ink-3);font-size:24px;line-height:1;flex:none}
+.faq summary::after{content:"+";font-weight:300;color:var(--ink-3);font-size:24px;line-height:1;flex:none;margin-top:1px}
 .faq details[open] summary::after{content:"–"}
-.faq .a{padding:0 4px 22px;color:var(--ink-2);font-size:16px;max-width:860px}
+.faq .a{padding:0 28px 26px;color:var(--ink-2);font-size:16px}
+@media(max-width:760px){.faq{grid-template-columns:1fr;gap:10px}.faq summary{padding:18px 18px;font-size:17px}.faq .a{padding:0 18px 18px}}
 
 /* ---------- Partner ---------- */
 .partners{display:flex;justify-content:center;align-items:center;gap:56px;flex-wrap:wrap;margin-top:56px}
@@ -863,14 +863,14 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
 <section class="s" id="faq">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Häufige Fragen</p>
-      <h2 class="h2">Was Eigentümer uns vorher fragen.</h2>
+      <p class="eyebrow">Hilfe</p>
+      <h2 class="h2">Die sechs häufigsten Fragen.</h2>
+      <p class="sub">Was Eigentümer uns vorher fragen. Alles Weitere klären wir im Erstgespräch.</p>
     </div>
     <div class="faq">
       <details><summary>Ist es überhaupt erlaubt, ohne Makler zu verkaufen?</summary><div class="a">Ja. Es gibt keine Pflicht, eine Immobilie über einen Makler zu verkaufen. Verpflichtend ist nur die Beurkundung des Kaufvertrags beim Notar. Genau dafür gibt es das Werkzeug „Angebot und Notar“. Für die Vermietung gilt dasselbe, dort gibt es nicht einmal eine Beurkundungspflicht.</div></details>
       <details><summary>Was ist der Unterschied zwischen Werkbank, Werkzeugen und Extras?</summary><div class="a">Die Werkbank ist immer dabei: Inserate auf drei Portalen, Exposé, Dashboard, Wochenbericht. Werkzeuge sind die Dienstleistungen, die wir für dich erledigen, jedes nach Aufwand bepreist, 149 bis 249 €. Extras sind kleine Zusatzleistungen in drei Preisklassen. Der Koffer S, M oder L legt fest, wie viele Werkzeuge nach Wahl und wie viele Extras aus welcher Klasse zum Festpreis hineinpassen. Welche du nimmst, entscheidest du.</div></details>
       <details><summary>Kommt zum Festpreis noch etwas dazu?</summary><div class="a">Nein. Jeder Preis steht fest, bevor du buchst, inklusive 19 % MwSt. Es gibt keine Provision, keine Erfolgsbeteiligung und keine Käuferprovision. Nur Amtsgebühren für Unterlagen, meist 20 bis 60 €, reichen wir durch, und nach den drei Monaten der Werkbank kostet jeder weitere Monat 89 €.</div></details>
-      <details><summary>Muss ich die Besichtigungen wirklich selbst machen?</summary><div class="a">Ja, und das ist Absicht. Niemand erzählt deine Immobilie so wie du. Das Dashboard nimmt dir alles drumherum ab: Einladung, Erinnerung, Gästeliste, Absagen, Feedbackbogen. Wer sich vorbereiten will, nimmt den Workshop Besichtigung und Verhandlung dazu.</div></details>
       <details><summary>Wer kümmert sich um die Anfragen?</summary><div class="a">Das Dashboard. Jeder Interessent registriert sich, bekommt Exposé und Unterlagen automatisch, füllt die Selbstauskunft aus und fragt einen Termin an. Du siehst die Liste mit Status und entscheidest mit einem Klick, wen du einlädst. Niemand bei uns liest oder beantwortet deine Anfragen, und das ist der Grund, warum die Werkbank so wenig kostet.</div></details>
       <details><summary>Prüft ihr den Kaufvertrag?</summary><div class="a">Nein. Wir prüfen Kaufangebote auf Plausibilität und Vollständigkeit, helfen beim Formulieren der Inhalte für den Notar und bereiten die Unterlagen für beide Seiten vor. Rechtlich prüfen darf und soll das nur der Notar oder ein Anwalt. Die Übergabe machst du selbst, mit dem Übergabeprotokoll aus dem Dashboard.</div></details>
       <details><summary>Wie lange dauert ein Verkauf?</summary><div class="a">Das hängt von Objekt, Preis und Lage ab, seriös lässt sich das nicht versprechen. Die Werkbank läuft drei Monate, danach Monat für Monat. Der Wochenbericht zeigt dir, ob es läuft oder ob wir am Preis oder am Inserat nachsteuern sollten.</div></details>

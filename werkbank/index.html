@@ -290,6 +290,8 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 .calc .save small{display:block;font-size:13px;font-weight:400;color:var(--ink-2);letter-spacing:0;margin-top:3px}
 .sum .btn{width:100%;margin-top:16px}
 .sum .fine{font-size:12px;color:var(--ink-3);margin-top:12px;line-height:1.45}
+.sum .sum-alt{font-size:13px;color:var(--ink-2);margin-top:12px;line-height:1.45;text-align:center}
+.sum .sum-alt a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 @media(max-width:980px){.wb{grid-template-columns:1fr}.wb-sizes{grid-template-columns:repeat(2,minmax(0,1fr))}.sum{position:static}.step{flex:none}}
 @media(max-width:560px){.tools{grid-template-columns:1fr}.wb-sizes{grid-template-columns:1fr}.step,.sum{padding:22px 18px 24px}.step-h{flex-wrap:wrap}.step-h .cnt{margin-left:52px;text-align:left;padding-top:0}.step-h .cnt .dots{justify-content:flex-start}.size{padding:16px}.size .n{margin-top:10px}.wiz{grid-template-columns:1fr;gap:8px}.wiz button{padding:10px 14px}.modus{display:grid;width:100%}.wb-sizes.zwei{grid-template-columns:1fr}.wiz-nav{flex-direction:column-reverse}.wiz-nav .btn{width:100%}}
 
@@ -645,7 +647,7 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
         <div class="step" id="step3" hidden>
           <div class="step-h"><span class="num">3</span><div><h3>Leg Extras in die Schublade</h3><p class="sub2">Drei Preisklassen. Welche Klassen offen sind, hängt vom Koffer ab.</p></div><span class="cnt" id="cntExtras"></span></div>
           <div id="extras"></div>
-          <div class="wiz-nav"><button type="button" class="btn btn-s" onclick="zeige(2)">Zurück zu den Werkzeugen</button><a class="btn btn-p" href="/kontakt/">Diese Werkbank besprechen</a></div>
+          <div class="wiz-nav"><button type="button" class="btn btn-s" onclick="zeige(2)">Zurück zu den Werkzeugen</button><a class="btn btn-p zur-buchung" href="https://portal.fairkaufswerkstatt.de/#registrieren" rel="nofollow">Weiter zur Buchung</a></div>
         </div>
       </div>
         <aside class="wb-right">
@@ -655,7 +657,8 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
             <div class="koffer" id="koffer"></div>
             <ul class="sum-rows" id="sumRows"></ul>
             <div class="sum-adv" id="sumAdv"><span>Gegenüber Einzelbuchung</span><b id="advVal">–18 %</b></div>
-            <a class="btn btn-p" href="/kontakt/" id="sumCta">Diese Werkbank besprechen</a>
+            <a class="btn btn-p zur-buchung" href="https://portal.fairkaufswerkstatt.de/#registrieren" id="sumCta" rel="nofollow">Weiter zur Buchung</a>
+            <p class="sum-alt">Du legst dein kostenloses Konto im Eigentümerdashboard an und buchst dort. Lieber erst reden? <a href="/kontakt/">Kostenloses Erstgespräch</a></p>
             <p class="fine" id="sumFine">Alle Preise inkl. 19 % MwSt. Die Werkbank läuft drei Monate, danach 99,90 € je Monat, jederzeit zum Monatsende beendbar. Amtsgebühren für Unterlagen werden durchgereicht.</p>
           </div>
         </aside>
@@ -896,6 +899,10 @@ function render(){
   else adv.style.display = "none";
   const fwb = `${modus === "miete" ? "Vermietung · " : ""}${size.k ? (size.kurz || "Koffer " + size.k) + " · " : ""}${size.n} · ${euro(c.preis)} · Werkzeuge: ${selW.map(id => wz(id).t).join(", ") || "keine"} · Extras: ${selX.map(id => ex(id).t).join(", ") || "keine"}`;
   { const f = document.getElementById("fWerkbank"); if (f) f.value = fwb; try { localStorage.setItem("fkwWerkbank", fwb); } catch (e) {} }
+  // Weiter zur Buchung: Registrierung im Eigentümerdashboard, die Auswahl reist im Link mit (das Dashboard legt sie beim Buchen vor)
+  const zurBuchung = "https://portal.fairkaufswerkstatt.de/#registrieren&art=" + modus + "&paket=" + size.id
+    + (selW.length ? "&w=" + selW.join(",") : "") + (selX.length ? "&x=" + selX.join(",") : "");
+  document.querySelectorAll(".zur-buchung").forEach(a => { a.href = zurBuchung; });
   const opt = document.getElementById("fKoffer"); const such = modus === "miete" ? (size.preis ? "Koffer M Vermietung" : "Koffer S Vermietung") : (size.preis ? size.k + " ·" : "Nur Werkbank");
   if (opt) for (const o of opt.options) if (o.text.startsWith(such)) opt.value = o.value;
   const vor = document.getElementById("fVor"); if (vor) vor.value = modus === "miete" ? "Vermieten" : "Verkaufen";

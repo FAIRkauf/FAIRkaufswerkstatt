@@ -77,244 +77,248 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 .fakten li{display:flex;align-items:center;gap:8px}
 .fakten .sym{color:var(--tint)}
 
-/* ---------- Nachgebaute Dashboard-Elemente ---------- */
+/* ---------- Nachgebaute Dashboard-Elemente (Julija 11.12.: „im Verhältnis zum Text viel zu groß … stimmiger“ → knapp) ---------- */
 .el{position:relative;text-align:left}
-.karte{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--schatten);overflow:hidden}
+.karte{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--schatten);overflow:hidden}
 .karte.salbei{background:var(--sage-soft);border-color:transparent}
-.innen{padding:30px 32px 32px;transform-origin:50% 50%}
-.zweit{position:relative;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--schatten-2);padding:22px 24px 24px;margin:-44px 0 0 auto;width:min(82%,440px)}
-.zweit.breit{width:88%;padding:18px 20px 18px}
+.innen{padding:22px 22px 24px;transform-origin:50% 50%}
+.zweit{position:relative;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--schatten-2);padding:16px 18px 18px;margin:-40px 0 0 auto;width:min(86%,420px)}
+.zweit.breit{width:90%}
 .zweit.links{margin-left:0;margin-right:auto}
-.karte:has(+ .zweit) > .innen{padding-bottom:72px}
-.k-kopf{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.k-klein{font-size:14px;color:var(--ink-3)}
-.k-titel{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-top:2px}
-.k-tint{font-size:14px;font-weight:500;color:var(--tint)}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--paper-2);font-size:13px;font-weight:500;color:var(--ink-2);white-space:nowrap;line-height:1.3}
+.karte:has(+ .zweit) > .innen{padding-bottom:58px}
+.k-kopf{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.k-klein{font-size:12px;color:var(--ink-3)}
+.k-titel{font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-top:1px}
+.k-tint{font-size:13px;font-weight:500;color:var(--tint)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:var(--paper-2);font-size:11.5px;font-weight:500;color:var(--ink-2);white-space:nowrap;line-height:1.3}
 .chip.ok{background:var(--sage-soft);color:var(--sage-deep)}
 .karte.salbei .chip.ok{background:#fff}
 .karte.salbei .box .chip.ok{background:var(--sage-soft)}
 .chip.gelb{background:var(--butter);color:var(--ink)}
-.chip .sym{font-size:13px}
-.balken{height:8px;border-radius:99px;background:var(--paper-2);overflow:hidden}
+.chip .sym{font-size:12px}
+.balken{height:6px;border-radius:99px;background:var(--paper-2);overflow:hidden}
 .balken i{display:block;height:100%;width:var(--w);background:var(--sage-deep);border-radius:inherit;transform-origin:left center}
 .balken.salbei i{background:var(--sage)}
-.m-btn{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:500;white-space:nowrap}
+.m-btn{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap}
 .m-btn.dunkel{background:var(--sage-deep);color:#fff}
 .m-btn.hell{background:#fff;color:var(--ink)}
-.m-btn.klein{height:34px;padding:0 14px;font-size:14px}
-.plus{color:var(--tint);font-weight:600;font-size:14px;white-space:nowrap}
+.m-btn.klein{height:28px;padding:0 12px;font-size:12px}
+.m-btn.rand{height:28px;padding:0 11px;font-size:12px;background:#fff;border:1px solid var(--line-2);color:var(--ink)}
+.plus{color:var(--tint);font-weight:600;font-size:12.5px;white-space:nowrap}
 .zahl-gross{font-family:var(--display);font-weight:600;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.zweit-titel{font-size:14px;font-weight:600;margin-bottom:8px}
+.zweit-sub{font-size:11.5px;color:var(--ink-2);margin-top:-6px;line-height:1.4}
 
 /* Bühne: Begrüßung mit Ring und Kacheln */
-.held{max-width:1080px;margin:64px auto 0}
+.held{max-width:960px;margin:60px auto 0}
 .held .innen{padding:0}
-.held-gruss{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;background:var(--sage-soft);padding:40px 44px}
-.held-hallo{font-family:var(--display);font-size:clamp(24px,2.7vw,36px);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-top:8px}
-.held-satz{font-size:17px;line-height:1.55;color:var(--ink-2);margin-top:12px;max-width:520px}
-.held-knoepfe{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.ring{position:relative;width:210px;height:210px;flex:none}
+.held-gruss{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;background:var(--sage-soft);padding:32px 36px}
+.held-hallo{font-family:var(--display);font-size:clamp(22px,2.3vw,30px);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-top:6px}
+.held-satz{font-size:15.5px;line-height:1.55;color:var(--ink-2);margin-top:10px;max-width:480px}
+.held-knoepfe{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.ring{position:relative;width:168px;height:168px;flex:none}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:11}
 .ring .spur{stroke:#fff}
 .ring .bogen{stroke:var(--sage-deep);stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:94.75}
 .ring-mitte{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ring-mitte b{font-size:58px}
-.ring-mitte b small{font-size:22px;margin-left:2px;letter-spacing:0;font-weight:500}
-.ring-mitte > span{font-size:14px;color:var(--ink-2);margin-top:6px}
-.held-kacheln{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:22px}
-.kachel{border:1px solid var(--line);border-radius:16px;padding:20px 20px 22px}
+.ring-mitte b{font-size:46px}
+.ring-mitte b small{font-size:18px;margin-left:2px;letter-spacing:0;font-weight:500}
+.ring-mitte > span{font-size:12.5px;color:var(--ink-2);margin-top:5px}
+.held-kacheln{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:18px}
+.kachel{border:1px solid var(--line);border-radius:14px;padding:15px 16px 16px}
 .kachel.fertig{background:var(--sage-soft);border-color:transparent}
-.kachel p{font-size:16px;font-weight:500}
-.kachel-zeile{display:flex;align-items:center;gap:10px;margin-top:14px}
+.kachel p{font-size:14.5px;font-weight:500}
+.kachel-zeile{display:flex;align-items:center;gap:10px;margin-top:12px}
 .kachel-zeile .balken{flex:1}
-.kachel-zeile b{font-size:14px;font-weight:500;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
-.kachel span{display:block;font-size:14px;color:var(--ink-2);margin-top:10px;line-height:1.4}
-.schwebe{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--schatten-2);padding:12px 18px 12px 12px}
-.schwebe .rund{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--butter);font-size:18px;flex:none}
-.schwebe .rund.ok{background:var(--sage-soft);color:var(--sage-deep)}
-.schwebe b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
-.schwebe div span{display:block;font-size:13px;color:var(--ink-2)}
-.s-foto{right:-34px;top:-28px}
-.s-datei{left:-38px;bottom:-28px}
-.held{margin-bottom:28px}
+.kachel-zeile b{font-size:13px;font-weight:500;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kachel span{display:block;font-size:13px;color:var(--ink-2);margin-top:8px;line-height:1.4}
+.schwebe{position:absolute;z-index:3;display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--schatten-2);padding:10px 16px 10px 10px}
+.schwebe .rund{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--butter);font-size:16px;flex:none}
+.schwebe b{display:block;font-size:14px;font-weight:600;letter-spacing:-.01em}
+.schwebe div span{display:block;font-size:12.5px;color:var(--ink-2)}
+.s-foto{right:-30px;top:-24px}
 
-/* 01 Fahrplan */
-.fp-balken{margin-top:20px}
-.fp{display:grid;gap:8px;margin-top:20px}
-.fp li{display:flex;gap:14px;align-items:flex-start;padding:12px 16px;border:1px solid var(--line);border-radius:14px}
-.fp li.dran{background:var(--sage-soft);border-color:var(--sage-deep)}
-.fp-nr{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;flex:none;font-size:14px;font-weight:500;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+/* 01 Fahrplan + Termine */
+.fp-balken{margin-top:14px}
+.fp{display:grid;margin-top:8px}
+.fp li{display:flex;gap:10px;align-items:flex-start;padding:6px 6px;border-bottom:1px solid var(--line)}
+.fp li:last-child{border-bottom:0}
+.fp li.dran{background:var(--sage-soft);border-radius:9px;border-bottom-color:transparent;padding:6px 10px;margin:1px 0}
+.fp-nr{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;flex:none;font-size:11px;font-weight:500;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
 .fp li.fertig .fp-nr{background:var(--sage);border-color:var(--sage);color:#fff}
 .fp li.dran .fp-nr{background:var(--butter);border-color:var(--butter);color:var(--ink)}
-.fp b{display:block;font-size:16px;font-weight:500;line-height:1.3}
-.fp li > div > span{display:block;font-size:13px;color:var(--ink-2);margin-top:2px}
+.fp b{font-size:13.5px;font-weight:500;line-height:22px}
+.fp li > div > span{font-size:12px;color:var(--ink-2);margin-left:5px}
+.fp li > div > span::before{content:"· "}
 .fp li.spaeter{opacity:.6}
-.fp-mehr{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
-.fp-mehr p{font-size:15px}
-.s-hilfe{position:relative;display:flex;align-items:center;gap:14px}
-.avatar{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--sage-deep);color:#fff;font-weight:600;font-size:17px;flex:none}
-.s-hilfe b{display:block;font-size:16px;font-weight:600}
-.s-hilfe div span{display:block;font-size:14px;color:var(--ink-2)}
-.s-hilfe .m-btn{margin-left:auto}
+.fp-mehr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 3px}
+.fp-mehr p{font-size:12px;color:var(--ink-2)}
+.zweit-kopf{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.zweit-kopf .zweit-titel{margin:0}
+.termine .zweit-sub{margin-top:3px}
+.zweit-knoepfe{display:flex;gap:5px;flex:none}
+.zu-buchen{border:1px solid var(--sage);border-radius:10px;padding:7px 11px 8px;margin-top:10px}
+.zu-buchen > p{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding-bottom:4px;border-bottom:1px solid var(--line);margin-bottom:5px}
+.zu-buchen > div{display:flex;justify-content:space-between;align-items:baseline;gap:2px 12px;flex-wrap:wrap}
+.zu-buchen b{font-size:12.5px;font-weight:500}
+.zu-buchen small{font-size:11px;color:var(--ink-2);margin-left:6px}
+.zu-buchen em{font-style:normal;font-size:11px;color:var(--ink-2)}
+.monat{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-top:10px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.termin{display:grid;grid-template-columns:24px 38px minmax(0,1fr) auto;gap:0 9px;align-items:start;padding:7px 0;border-bottom:1px solid var(--line)}
+.termin:last-child{border-bottom:0;padding-bottom:0}
+.t-tag b{display:block;font-size:16px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.t-tag span{display:block;font-size:10px;color:var(--ink-2);margin-top:2px}
+.t-zeit{font-size:11.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.t-was b{display:block;font-size:12.5px;font-weight:500;line-height:1.3}
+.t-was > span{display:block;font-size:11px;color:var(--ink-2)}
+.t-was p{display:flex;align-items:center;gap:7px;margin-top:4px;font-size:11px}
+.t-was .chip{padding:1px 7px;font-size:10.5px}
+.t-was .link{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.termin.vorbei .t-was b,.termin.vorbei .t-tag b{color:var(--ink-2);font-weight:400}
+.t-art{font-size:10.5px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t-art.beratung{background:#f6ecc4;color:#6b5a17}
+.t-art.foto{background:#fff;color:var(--sage-deep);border:1px solid var(--sage)}
 
-/* 02 Preis – kompakt wie im Dashboard: Kurz gesagt, Nachfrage, Wunschpreis, Strategie A–E, Vergleich */
-.kurz{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px 16px;margin-top:14px}
-.kurz .rund{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--butter);font-size:17px;flex:none}
-.kurz p{font-size:14.5px;line-height:1.55}
-.kurz p:first-child{font-size:12.5px;color:var(--tint);font-weight:500;margin-bottom:1px}
-.kurz em{font-style:normal;color:var(--tint)}
-.preis-zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
-.box{background:#fff;border-radius:14px;padding:12px 16px 13px}
-.box-titel{font-size:12.5px;color:var(--ink-2)}
+/* 02 Preis: Nachfrage, Wunschpreis, Strategie A–E, Vergleich */
+.preis-zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.box{background:#fff;border-radius:12px;padding:10px 13px 11px}
+.box-titel{font-size:11.5px;color:var(--ink-2)}
 .box-titel.info{text-decoration:underline dotted;text-underline-offset:3px}
-.box-zeile{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
-.box-zeile b{font-size:17px;font-weight:500;font-variant-numeric:tabular-nums}
+.box-zeile{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:3px}
+.box-zeile b{font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
 .box-zeile b.wunsch{color:#76601a}
-.box p:not(.box-titel){font-size:12px;line-height:1.45;color:var(--ink-2);margin-top:5px}
+.box p:not(.box-titel){font-size:11px;line-height:1.4;color:var(--ink-2);margin-top:4px}
 .box .link{text-decoration:underline;text-underline-offset:3px}
-.stufen5{display:flex;gap:4px}
-.stufen5 i{width:18px;height:6px;border-radius:99px;background:#dedad0;transform-origin:left center}
+.stufen5{display:flex;gap:3px}
+.stufen5 i{width:15px;height:5px;border-radius:99px;background:#dedad0;transform-origin:left center}
 .stufen5 i.an{background:var(--butter-2)}
-.strategie{background:#fff;border-radius:14px;padding:14px 16px 14px;margin-top:8px}
-.strategie-titel{font-size:14.5px;font-weight:600}
-.strategie-sub{font-size:12px;color:var(--ink-2);margin-top:1px}
-.leiter{position:relative;height:50px;margin-top:8px}
-.leiter-spur{position:absolute;left:0;right:0;top:12px;height:6px;border-radius:99px;display:flex;overflow:hidden}
+.strategie{background:#fff;border-radius:12px;padding:12px 13px 12px;margin-top:8px}
+.strategie-titel{font-size:13px;font-weight:600}
+.leiter{position:relative;height:44px;margin-top:6px}
+.leiter-spur{position:absolute;left:0;right:0;top:11px;height:5px;border-radius:99px;display:flex;overflow:hidden}
 .leiter-spur i{display:block;height:100%}
 .leiter-spur i:nth-child(1){flex:27;background:var(--sage-soft)}
 .leiter-spur i:nth-child(2){flex:28.8;background:var(--paper-2)}
 .leiter-spur i:nth-child(3){flex:44.2;background:#f6e4e2}
-.stufe-p{position:absolute;top:3px;width:24px;height:24px;margin-left:-12px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;font-size:11.5px;font-weight:500;display:inline-flex;align-items:center;justify-content:center}
+.stufe-p{position:absolute;top:3px;width:21px;height:21px;margin-left:-10.5px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;font-size:10.5px;font-weight:500;display:inline-flex;align-items:center;justify-content:center}
 .stufe-p.gewaehlt{background:var(--ink);color:#fff}
-.mw{position:absolute;left:27%;top:27px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--ink-2)}
-.mw::before{content:"";width:2px;height:8px;background:var(--ink);margin-bottom:2px}
-.leiter-text{display:flex;justify-content:space-between;gap:12px;font-size:11px;margin-top:2px}
-.leiter-text span:first-child{color:var(--tint)}
+.mw{position:absolute;left:27%;top:24px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:10px;color:var(--ink-2)}
+.mw::before{content:"";width:2px;height:7px;background:var(--ink);margin-bottom:1px}
+.leiter-text{display:flex;justify-content:space-between;gap:10px;font-size:10px;margin-top:1px}
+.leiter-text span:first-child{color:var(--tint);white-space:nowrap}
 .leiter-text span:last-child{color:#a2463f;text-align:right}
-.strats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:10px}
-.strat{border:1px solid var(--line);border-radius:11px;padding:8px 9px 9px;font-size:12px;line-height:1.35}
+.strats{display:grid;gap:3px;margin-top:8px}
+.strat-kopfzeile,.strat{display:grid;grid-template-columns:16px minmax(0,1.8fr) minmax(0,1fr) minmax(0,1fr);gap:0 8px;align-items:center}
+.strat-kopfzeile{font-size:9.5px;color:var(--ink-3);padding:0 9px 1px}
+.strat{border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:11.5px;font-variant-numeric:tabular-nums}
 .strat.gewaehlt{background:var(--sage-soft);border-color:var(--ink)}
-.strat-kopf{display:flex;align-items:center;gap:5px;font-weight:500;min-height:18px}
-.strat-kopf .chip{padding:1px 7px;font-size:10.5px}
-.strat b{display:block;font-size:14px;font-weight:600;letter-spacing:-.01em;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.strat .pct{display:block;color:var(--ink-2);font-size:11.5px}
-.strat dl{margin:5px 0 0;padding-top:5px;border-top:1px solid var(--line)}
-.strat dt{font-size:10.5px;color:var(--ink-3)}
-.strat dd{margin:0 0 2px;font-size:11.5px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.015em}
-.strat dd:last-child{margin-bottom:0}
-.strat dd.gut{color:var(--tint)}
-.strat dd.knapp{color:#a2463f}
-.vergleich{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
-.vergleich li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 8px;background:var(--paper);border-radius:12px;padding:10px 10px 10px}
-.v-ico{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#fff;color:var(--tint);font-size:16px;flex:none}
-.vergleich div{display:contents}
-.vergleich b{font-size:13px;font-weight:500;line-height:1.25}
-.vergleich div span{grid-column:1/-1;font-size:11.5px;color:var(--ink-2);margin-top:-2px}
-.v-rechts{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:6px}
-.v-rechts em{font-style:normal;font-size:13.5px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
-.v-rechts .chip{padding:1px 8px;font-size:11px}
-.zweit-sub{font-size:12px;color:var(--ink-2);margin-top:-8px}
-.v-fuss{font-size:11.5px;color:var(--ink-3);margin-top:10px;line-height:1.4}
-.zweit-titel{font-size:15px;font-weight:600;margin-bottom:10px}
+.s-bu{font-weight:600}
+.s-preis{white-space:nowrap}
+.s-preis b{font-size:12.5px;font-weight:600}
+.s-preis i{font-style:normal;color:var(--ink-2);font-size:11px;margin-left:4px}
+.s-preis .chip{margin-left:5px;padding:0 6px;font-size:9.5px}
+.s-erg{font-weight:500}
+.s-erg.gut{color:var(--tint)}
+.s-erg.knapp{color:#a2463f}
+.vergleich{display:grid;gap:4px;margin-top:8px}
+.vergleich li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 9px;background:var(--paper);border-radius:9px;padding:6px 10px}
+.v-ico{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;background:#fff;color:var(--tint);font-size:14px;flex:none}
+.vergleich b{display:block;font-size:12.5px;font-weight:500}
+.vergleich div span{display:block;font-size:11px;color:var(--ink-2)}
+.v-rechts{display:flex;align-items:center;gap:7px}
+.v-rechts em{font-style:normal;font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.v-rechts .chip{padding:1px 7px;font-size:10.5px}
+.v-fuss{font-size:10.5px;color:var(--ink-3);margin-top:7px;line-height:1.4}
 
 /* 03 Unterlagen */
-.ul-zahl{display:flex;align-items:baseline;gap:12px;margin-top:14px}
-.ul-zahl b{font-size:52px}
-.ul-zahl > span{font-size:17px;color:var(--ink-2)}
-.ul-balken{margin-top:16px}
-.dok{margin-top:18px}
-.dok li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.ul-zahl{display:flex;align-items:baseline;gap:10px;margin-top:10px}
+.ul-zahl b{font-size:36px}
+.ul-zahl > span{font-size:14px;color:var(--ink-2)}
+.ul-balken{margin-top:10px}
+.dok{margin-top:8px}
+.dok li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
 .dok li:first-child{border-top:0}
-.dok b{display:block;font-size:15px;font-weight:500}
-.dok small{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--tint);margin-top:2px}
-.geschwaerzt{display:grid;gap:9px;margin-top:4px;font-size:14px;color:var(--ink-2)}
-.geschwaerzt div{display:flex;align-items:center;gap:10px}
-.geschwaerzt i{display:inline-block;height:13px;border-radius:3px;background:var(--ink)}
-.schutz{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-.schutz .sym{color:var(--tint);font-size:15px}
+.dok b{display:block;font-size:12.5px;font-weight:500}
+.dok small{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--tint);margin-top:1px}
+.dok .chip{padding:2px 9px;font-size:10.5px}
+.geschwaerzt{display:grid;gap:6px;margin-top:2px;font-size:12px;color:var(--ink-2)}
+.geschwaerzt div{display:flex;align-items:center;gap:9px}
+.geschwaerzt i{display:inline-block;height:11px;border-radius:3px;background:var(--ink)}
+.schutz{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink-2);margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+.schutz .sym{color:var(--tint);font-size:13px}
 
 /* 04 Klickzahlen */
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
-.kpi{background:var(--paper);border-radius:16px;padding:16px 18px 18px}
-.kpi > span{display:block;font-size:14px;color:var(--ink-2)}
-.kpi b{display:block;font-size:clamp(28px,2.6vw,36px);margin-top:6px}
-.kpi p{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--ink-3)}
-.diagramm-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:26px}
-.diagramm-kopf b{font-size:15px;font-weight:600}
-.legende{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
-.legende i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
-.saeulen{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;align-items:end;height:220px;margin-top:16px;padding-top:24px;border-bottom:1px solid var(--line)}
-.saeule{position:relative;display:flex;flex-direction:column-reverse;gap:2px;height:var(--h);transform-origin:bottom center}
-.saeule i{display:block;border-radius:3px}
-.saeule i:last-child{border-radius:7px 7px 3px 3px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.kpi{background:var(--paper);border-radius:12px;padding:11px 13px 12px}
+.kpi > span{display:block;font-size:11.5px;color:var(--ink-2)}
+.kpi b{display:block;font-size:clamp(20px,1.9vw,26px);margin-top:4px}
+.kpi p{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:5px;font-size:10.5px;color:var(--ink-3)}
+.diagramm-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:16px}
+.diagramm-kopf b{font-size:12.5px;font-weight:600}
+.legende{display:flex;gap:11px;flex-wrap:wrap;font-size:11px;color:var(--ink-2)}
+.legende i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}
+.saeulen{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:end;height:140px;margin-top:8px;padding-top:18px;border-bottom:1px solid var(--line)}
+.saeule{position:relative;display:flex;flex-direction:column-reverse;gap:1.5px;height:var(--h);transform-origin:bottom center}
+.saeule i{display:block;border-radius:2px}
+.saeule i:last-child{border-radius:5px 5px 2px 2px}
 .saeule .is{background:var(--is24)}.saeule .iw{background:var(--iw)}.saeule .ka{background:var(--ka)}
-.saeule em{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-6px);font-style:normal;font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.saeule em{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-4px);font-style:normal;font-size:10px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .saeule.jetzt em{color:var(--ink);font-weight:600}
-.achse{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-top:8px;font-size:12px;color:var(--ink-3);text-align:center;font-variant-numeric:tabular-nums}
+.achse{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:5px;font-size:10px;color:var(--ink-3);text-align:center;font-variant-numeric:tabular-nums}
 .achse span:last-child{color:var(--ink);font-weight:500}
-.portale{display:grid;gap:14px}
-.portal-kopf{display:flex;justify-content:space-between;gap:12px;font-size:14px}
-.portal-kopf span:first-child{display:flex;align-items:center;gap:8px;font-weight:500}
-.portal-kopf i{display:inline-block;width:9px;height:9px;border-radius:50%}
+.portale{display:grid;gap:9px}
+.portal-kopf{display:flex;justify-content:space-between;gap:10px;font-size:12px}
+.portal-kopf span:first-child{display:flex;align-items:center;gap:7px;font-weight:500}
+.portal-kopf i{display:inline-block;width:8px;height:8px;border-radius:50%}
 .portal-kopf span:last-child{color:var(--ink-2);font-variant-numeric:tabular-nums}
-.portal .balken{height:9px;margin-top:7px}
+.portal .balken{height:6px;margin-top:5px}
 
-/* 05 Interessenten – Weg als Balken, Liste mit aufgeklapptem Interessenten, Bewertung der Besichtigten */
-.trichter{display:grid;gap:9px;margin-top:16px}
-.tr-zeile{display:grid;grid-template-columns:minmax(0,212px) minmax(0,1fr);gap:2px 14px;align-items:center}
-.tr-zeile > span{font-size:12.5px}
-.tr-balken{display:flex;align-items:center;gap:8px}
-.tr-balken i{display:block;height:14px;border-radius:5px;width:calc(var(--w) - 28px);min-width:26px;transform-origin:left center}
-.tr-balken b{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
-.tr-balken small{font-size:11.5px;color:var(--ink-3);margin-left:6px;line-height:1.3}
-.tr-zeile small{grid-column:2;font-size:11.5px;color:var(--ink-3);line-height:1.3}
-.leute{margin-top:16px}
-.leute li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+/* 05 Interessenten: Liste mit aufgeklapptem Interessenten, Bewertung der Besichtigten */
+.leute{margin-top:12px}
+.leute li{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
 .leute li:first-child{border-top:0}
-.leute li.offen{display:block;background:var(--paper);border:0;border-radius:14px;padding:12px 14px 14px;margin-bottom:4px}
+.leute li.offen{display:block;background:var(--paper);border:0;border-radius:12px;padding:10px 12px 11px;margin-bottom:3px}
 .leute li.offen + li{border-top:0}
-.l-kopf{display:flex;align-items:center;gap:12px}
-.leute .punkt{width:32px;height:32px;border-radius:50%;background:var(--paper-2);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--ink-2);flex:none}
+.l-kopf{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.leute .punkt{width:26px;height:26px;border-radius:50%;background:var(--paper-2);display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:500;color:var(--ink-2);flex:none}
 .leute li.offen .punkt{background:var(--sage-soft);color:var(--sage-deep)}
 .leute .l-text{flex:1;min-width:0}
-.leute b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14.5px;font-weight:500}
-.leute b .chip{padding:1px 8px;font-size:11px;border:1px solid var(--sage)}
-.leute small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);margin-top:1px}
+.leute b{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;font-weight:500}
+.leute b .chip{padding:0 7px;font-size:10px;border:1px solid var(--sage)}
+.leute small{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-2);margin-top:1px}
 .leute small .sym{color:var(--tint)}
-.schalter{display:inline-flex;background:var(--paper-2);border-radius:999px;padding:3px;font-size:12px;white-space:nowrap;flex:none}
-.schalter span{padding:5px 11px;border-radius:999px;color:var(--ink-2)}
+.leute li > .chip{padding:2px 9px;font-size:10.5px}
+.schalter{display:inline-flex;background:var(--paper-2);border-radius:999px;padding:2px;font-size:10.5px;white-space:nowrap;flex:none}
+.schalter span{padding:4px 9px;border-radius:999px;color:var(--ink-2)}
 .schalter span.an{background:var(--sage);color:#fff;font-weight:500}
-.weg6{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:14px}
-.weg6::before,.weg6::after{content:"";position:absolute;top:4px;height:2px;left:8.33%;border-radius:2px}
+.weg6{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:11px}
+.weg6::before,.weg6::after{content:"";position:absolute;top:3.5px;height:2px;left:8.33%;border-radius:2px}
 .weg6::before{right:8.33%;background:#dcd8cf}
 .weg6::after{width:33.33%;background:var(--sage-deep);transform-origin:left center}
-.weg6 > span{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;font-size:11px;line-height:1.25;color:var(--ink-2);text-align:center;hyphens:manual}
-.weg6 > span::before{content:"";width:10px;height:10px;border-radius:50%;background:#fff;border:1.5px solid #cfcac0;box-sizing:border-box;margin-bottom:6px}
+.weg6 > span{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;font-size:10px;line-height:1.25;color:var(--ink-2);text-align:center;hyphens:manual}
+.weg6 > span::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff;border:1.5px solid #cfcac0;box-sizing:border-box;margin-bottom:5px}
 .weg6 > span.ja::before{background:var(--sage-deep);border-color:var(--sage-deep)}
 .weg6 > span.jetzt{color:var(--ink);font-weight:500}
-.weg6 > span.jetzt::before{width:20px;height:20px;margin:-5px 0 1px;border:3.5px solid var(--sage-deep)}
+.weg6 > span.jetzt::before{width:17px;height:17px;margin:-4px 0 1px;border:3px solid var(--sage-deep)}
 .weg6 .l-kurz{display:none}
-.l-status{font-size:13px;margin-top:10px}
+.l-status{font-size:11.5px;margin-top:7px}
 .l-status span{color:var(--ink-2)}
-.l-bewertung{background:var(--sage-soft);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:12.5px;color:var(--ink-2)}
-.l-bewertung p + p{margin-top:5px}
-.l-bewertung .chip{background:#fff;padding:2px 9px;font-size:11.5px}
-.sterne{color:#efbf3a;letter-spacing:1.5px;font-size:14px;margin-right:6px}
+.l-bewertung{display:flex;align-items:center;flex-wrap:wrap;gap:5px 9px;background:var(--sage-soft);border-radius:10px;padding:7px 10px;margin-top:8px;font-size:11px;color:var(--ink-2)}
+.l-bewertung .chip{background:#fff;padding:1px 8px;font-size:10.5px}
+.l-noten{color:var(--ink)}
+.sterne{color:#efbf3a;letter-spacing:1px;font-size:12.5px}
 .sterne i{font-style:normal;color:#d9d5cb}
-.l-noten{color:var(--ink);display:flex;gap:16px}
-.l-chips{display:flex;gap:6px;flex-wrap:wrap}
-.urteil{display:flex;align-items:baseline;gap:8px;margin-top:12px}
-.urteil .sterne{font-size:18px}
-.urteil b{font-size:24px;font-weight:500;font-variant-numeric:tabular-nums}
-.urteil span:last-child{font-size:13px;color:var(--ink-2)}
-.noten{display:grid;gap:8px;margin-top:10px}
-.note{display:grid;grid-template-columns:80px minmax(0,1fr) 14px;align-items:center;gap:12px;font-size:13px}
-.note .balken{height:7px}
+.urteil{display:flex;align-items:baseline;gap:7px;margin-top:8px}
+.urteil .sterne{font-size:15px}
+.urteil b{font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}
+.urteil span:last-child{font-size:12px;color:var(--ink-2)}
+.noten{display:grid;gap:6px;margin-top:8px}
+.note{display:grid;grid-template-columns:64px minmax(0,1fr) 12px;align-items:center;gap:10px;font-size:12px}
 .note b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
-.gefallen{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px;font-size:12.5px}
+.gefallen{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:10px;font-size:11.5px}
 .gefallen > span:first-child{color:var(--tint);margin-right:2px}
-.gefallen .chip{padding:3px 10px;font-size:11.5px;background:var(--sage-soft);color:var(--sage-deep)}
+.gefallen .chip{padding:2px 9px;font-size:10.5px;background:var(--sage-soft);color:var(--sage-deep)}
 
 /* Zahlen – Variante A: nur Luft */
 .zahlen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:112px;text-align:left}
@@ -328,8 +332,7 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 .sub{font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--ink-2);margin-top:18px;text-wrap:pretty}
 .sub-2{font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--ink);font-weight:500;margin-top:14px}
 
-.zeile{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:center;padding-top:128px}
-.zeile.um{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.zeile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:center;max-width:1060px;margin:0 auto;padding-top:120px}
 .zeile.um .text{order:2}
 .nr{font-size:13px;font-weight:600;color:var(--tint);text-transform:uppercase;letter-spacing:.09em;font-variant-numeric:tabular-nums}
 .zeile .text h3{font-size:clamp(27px,2.6vw,36px);line-height:1.12;letter-spacing:-.03em;font-weight:700;margin-top:14px;text-wrap:balance}
@@ -386,8 +389,8 @@ html.js:not(.ruhig) [data-wisch="unten"]{clip-path:inset(100% 0 0 0 round 22px)}
 html.js:not(.ruhig) [data-wisch="oben"]{clip-path:inset(0 0 100% 0 round 22px)}
 html.js:not(.ruhig) [data-wisch] > .innen{transform:scale(1.06)}
 /* Diagramme wachsen, sobald das Element im Blick ist */
-html.js:not(.ruhig) .el .balken i,html.js:not(.ruhig) .el .stufen5 i,html.js:not(.ruhig) .el .tr-balken i,html.js:not(.ruhig) .el .weg6::after{transition:transform 1.2s var(--sanft) .45s}
-html.js:not(.ruhig) .el:not(.da) .balken i,html.js:not(.ruhig) .el:not(.da) .stufen5 i,html.js:not(.ruhig) .el:not(.da) .tr-balken i,html.js:not(.ruhig) .el:not(.da) .weg6::after{transform:scaleX(0)}
+html.js:not(.ruhig) .el .balken i,html.js:not(.ruhig) .el .stufen5 i,html.js:not(.ruhig) .el .weg6::after{transition:transform 1.2s var(--sanft) .45s}
+html.js:not(.ruhig) .el:not(.da) .balken i,html.js:not(.ruhig) .el:not(.da) .stufen5 i,html.js:not(.ruhig) .el:not(.da) .weg6::after{transform:scaleX(0)}
 html.js:not(.ruhig) .el .saeule{transition:transform 1s var(--sanft);transition-delay:calc(.35s + var(--j) * 80ms)}
 html.js:not(.ruhig) .el:not(.da) .saeule{transform:scaleY(0)}
 html.js:not(.ruhig) .el .saeule em{transition:opacity .6s ease;transition-delay:calc(.9s + var(--j) * 80ms)}
@@ -401,7 +404,6 @@ html.js:not(.ruhig) .el:not(.da) .ring .bogen{stroke-dashoffset:326.73}
 html.js:not(.ruhig) .el .zweit,html.js:not(.ruhig) .el .schwebe{transition:opacity .9s var(--sanft),transform .9s var(--sanft);transition-delay:.7s}
 html.js:not(.ruhig) .el:not(.da) .zweit{opacity:0;transform:translateY(36px)}
 html.js:not(.ruhig) .el:not(.da) .schwebe{opacity:0;transform:translateY(24px) scale(.96)}
-html.js:not(.ruhig) .el .s-datei{transition-delay:1.15s}
 html.js:not(.ruhig) .held .karte{animation:auftritt 1.3s var(--sanft) .25s both}
 html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s both}
 @keyframes auftritt{from{clip-path:inset(100% 0 0 0 round 22px)}to{clip-path:inset(0 0 0 0 round 22px)}}
@@ -409,11 +411,10 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
 
 @media (max-width:1180px){
   .s-foto{right:16px}
-  .s-datei{left:16px}
 }
 @media (max-width:980px){
   .nav-links{display:none}
-  .zeile,.zeile.um{grid-template-columns:1fr;gap:40px;padding-top:104px}
+  .zeile{grid-template-columns:1fr;gap:40px;padding-top:104px;max-width:560px}
   .zeile.um .text{order:0}
   .extras{grid-template-columns:repeat(2,minmax(0,1fr))}
   .zahlen{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
@@ -427,72 +428,45 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
   .buehne{padding-top:56px}
   .btn{white-space:normal;height:auto;min-height:48px;padding:12px 22px;line-height:1.25;text-align:center}
   .held{margin-top:44px}
-  .held-gruss{grid-template-columns:1fr;gap:22px;padding:26px 22px 28px}
-  .ring{width:150px;height:150px;order:-1}
-  .ring-mitte b{font-size:42px}
-  .ring-mitte b small{font-size:17px}
-  .ring-mitte > span{font-size:12.5px;margin-top:4px}
-  .held-satz{font-size:16px}
-  .held-kacheln{gap:10px;padding:14px}
-  .kachel{padding:16px 14px 16px}
-  .kachel p{font-size:15px}
-  .kachel span{font-size:13px}
-  .schwebe{padding:10px 14px 10px 10px;gap:10px}
-  .schwebe .rund{width:32px;height:32px;font-size:16px}
-  .schwebe b{font-size:14px}
+  .held-gruss{grid-template-columns:1fr;gap:18px;padding:24px 20px 24px}
+  .ring{width:136px;height:136px;order:-1}
+  .ring-mitte b{font-size:38px}
+  .ring-mitte b small{font-size:15px}
+  .ring-mitte > span{font-size:11.5px;margin-top:3px}
+  .held-satz{font-size:15px}
+  .held-kacheln{gap:8px;padding:12px}
+  .kachel{padding:13px 12px 13px}
+  .kachel p{font-size:14px}
+  .kachel span{font-size:12px}
+  .schwebe{padding:9px 13px 9px 9px;gap:9px}
+  .schwebe .rund{width:30px;height:30px;font-size:15px}
+  .schwebe b{font-size:13px}
   .s-foto{right:10px}
-  .s-datei{left:10px}
-  .innen{padding:22px 18px 24px}
-  .k-titel{font-size:19px}
-  .k-kopf{flex-direction:column;gap:10px}
-  .zweit{width:auto;margin:-28px 12px 0 12px;padding:18px 18px 20px}
-  .zweit.links{margin:-28px 12px 0 12px}
-  .karte:has(+ .zweit) > .innen{padding-bottom:48px}
-  .fp li{padding:10px 12px;gap:12px}
-  .fp-nr{width:28px;height:28px;font-size:13px}
-  .fp b{font-size:15px}
-  .s-hilfe{flex-wrap:wrap}
-  .s-hilfe .m-btn{margin-left:58px}
+  .innen{padding:18px 16px 20px}
+  .k-kopf{flex-direction:column;gap:8px}
+  .zweit,.zweit.breit{width:auto;margin:-26px 10px 0 10px;padding:14px 14px 16px}
+  .zweit.links{margin:-26px 10px 0 10px}
+  .karte:has(+ .zweit) > .innen{padding-bottom:44px}
+  .zweit-kopf{flex-direction:column;align-items:flex-start;gap:8px}
+  .zu-buchen small{display:block;margin-left:0}
+  .l-kopf .l-text{flex-basis:calc(100% - 36px)}
+  .termin{grid-template-columns:22px 34px minmax(0,1fr)}
+  .t-art{grid-column:3;justify-self:start;margin-top:5px}
   .preis-zwei{grid-template-columns:1fr}
-  .zweit.breit{width:auto}
-  .vergleich{grid-template-columns:1fr}
-  .vergleich li{grid-template-columns:auto minmax(0,1fr) auto;gap:0 10px;padding:9px 12px}
-  .vergleich div{display:block}
-  .vergleich b,.vergleich div span{display:block}
-  .vergleich div span{margin-top:1px}
-  .v-rechts{grid-column:auto;flex-direction:column;align-items:flex-end;gap:3px}
-  .leiter-text{font-size:10.5px}
-  .strats{grid-template-columns:1fr;gap:5px}
-  .strat{display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;gap:0 8px;padding:8px 12px}
-  .strat b{margin:0;font-size:14px}
-  .strat .pct{font-size:12px}
-  .strat-kopf{min-height:0}
-  .strat-kopf .chip{display:none}
-  .strat dl{grid-column:2/-1;display:flex;gap:6px;margin:2px 0 0;padding:0;border:0}
-  .strat dt{display:none}
-  .strat dd{margin:0;font-size:12px;font-weight:400;color:var(--ink-2)}
-  .strat dd:last-child::before{content:"· ";color:var(--ink-3)}
-  .strat dd.gut,.strat dd.knapp{font-weight:500}
-  .ul-zahl b{font-size:42px}
-  .kpis{gap:8px}
-  .kpi{padding:12px 12px 14px}
-  .kpi > span{font-size:12.5px}
-  .kpi b{font-size:22px}
-  .kpi p{font-size:11.5px;gap:4px}
+  .leiter-text span:last-child{max-width:60%}
+  .strat-kopfzeile{display:none}
+  .strat,.strat-kopfzeile{grid-template-columns:14px minmax(0,1fr) auto;row-gap:1px}
+  .s-dauer{grid-column:2}
+  .s-erg{grid-column:3;grid-row:2}
+  .s-dauer,.s-erg{font-size:11px}
   .kpi p .vw{display:none}
-  .saeulen{gap:6px;height:180px}
-  .achse{gap:6px;font-size:10px}
+  .saeulen{gap:5px;height:130px}
+  .achse{gap:5px;font-size:9px}
   .saeule em{display:none}
   .saeule.jetzt em{display:block}
-  .tr-zeile{grid-template-columns:1fr}
-  .tr-zeile > small{grid-column:1}
-  .tr-balken small{display:none}
-  .l-kopf{flex-wrap:wrap}
-  .schalter{margin-left:44px}
-  .weg6 > span{font-size:9.5px}
+  .schalter{margin-left:36px}
+  .weg6 > span{font-size:9px}
   .weg6 .l-lang{display:none}
-  .weg6 .l-kurz{display:none}
-  .note{grid-template-columns:68px minmax(0,1fr) 14px}
   .zahlen{gap:32px 20px;margin-top:88px}
   .zahl span{font-size:14px}
   .s{padding-top:100px}
@@ -537,7 +511,7 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
       <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Überall für dich verfügbar</li>
     </ul>
 
-    <figure class="el held" role="img" aria-label="Beispiel aus dem Eigentümerdashboard: Begrüßung, Ring „71 % vermarktungsfit“ und der Stand zu Daten, Immobilie, Unterlagen und Fotos">
+    <figure class="el held" role="img" aria-label="Beispiel aus dem Eigentümerdashboard: Begrüßung, Ring „71 % vermarktungsfit“, der Stand zu Daten, Immobilie, Unterlagen und Fotos und der bestätigte Fototermin">
       <div class="karte">
         <div class="innen">
           <div class="held-gruss">
@@ -561,7 +535,6 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
         </div>
       </div>
       <div class="schwebe s-foto"><span class="rund"><svg class="sym" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><b>Fototermin bestätigt</b><span>Di, 15.12., 14:30 Uhr</span></div></div>
-      <div class="schwebe s-datei"><span class="rund ok"><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Grundbuchauszug</b><span>automatisch zugeordnet</span></div></div>
     </figure>
 
     <div class="zahlen" data-reihe>
@@ -593,7 +566,7 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
           <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Persönliche Unterstützung nur einen Klick entfernt</li>
         </ul>
       </div>
-      <figure class="el" role="img" aria-label="Beispiel: Fahrplan „So geht es weiter“ mit sieben Schritten, zwei erledigt, Unterlagen und Fotos sind dran, darunter der Knopf für einen Termin mit der Ansprechpartnerin">
+      <figure class="el" role="img" aria-label="Beispiel: Fahrplan „So geht es weiter“ mit sieben Schritten, zwei erledigt, Unterlagen und Fotos sind dran; darunter „Termine &amp; nächste Schritte“ mit Beratung, Fototermin und dem Resonanzgespräch, das im Paket enthalten ist">
         <div class="karte" data-wisch="rechts">
           <div class="innen">
             <div class="k-kopf"><div><p class="k-klein">Dein Fahrplan</p><p class="k-titel">So geht es weiter</p></div><span class="chip ok">2 von 7 erledigt</span></div>
@@ -609,7 +582,15 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
             </ol>
           </div>
         </div>
-        <div class="zweit links s-hilfe"><span class="avatar">J</span><div><b>Fragen zu deinem Verkauf?</b><span>Deine Ansprechpartnerin Julija</span></div><span class="m-btn dunkel klein">Termin buchen</span></div>
+        <div class="zweit breit links termine">
+          <div class="zweit-kopf"><p class="zweit-titel">Termine &amp; nächste Schritte</p><div class="zweit-knoepfe"><span class="m-btn rand">Termin anfragen</span><span class="m-btn rand">Alle Termine</span></div></div>
+          <p class="zweit-sub">Dein Kalender für alles: Besichtigungen, Beratungen, Fototermin, Berichte und Laufzeiten.</p>
+          <div class="zu-buchen"><p>Noch zu buchen – im Paket enthalten</p><div><span><b>Resonanzgespräch nach 4 Wochen</b><small>Telefon oder Video · 45 Min.</small></span><em>legen wir beim Online-Gang automatisch 4 Wochen später an</em></div></div>
+          <p class="monat">Dezember 2026</p>
+          <div class="termin vorbei"><span class="t-tag"><b>3</b><span>Do.</span></span><span class="t-zeit">10:00</span><div class="t-was"><b>90 Min. individuelle Beratung</b><span>Videokonferenz · 90 Min.</span><p><span class="chip ok">stattgefunden</span><span class="link">Feedback geben</span></p></div><span class="t-art beratung">Beratung</span></div>
+          <div class="termin"><span class="t-tag"><b>15</b><span>Di.</span></span><span class="t-zeit">14:30</span><div class="t-was"><b>Fototermin</b><span>bei dir vor Ort · bestätigt</span></div><span class="t-art foto">Fotos</span></div>
+          <div class="termin"><span class="t-tag"><b>17</b><span>Do.</span></span><span class="t-zeit">10:00</span><div class="t-was"><b>Beratungstermin vor Vermarktungsbeginn</b><span>Videokonferenz · 60 Min.</span></div><span class="t-art beratung">Beratung</span></div>
+        </div>
       </figure>
     </div>
 
@@ -624,18 +605,16 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
           <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Eine ehrliche Einschätzung deines Wunschpreises</li>
         </ul>
       </div>
-      <figure class="el" role="img" aria-label="Beispiel: Preisempfehlung – Marktwert ca. 455.000 €, Start mit 473.000 €, realistisch 446–460 Tsd. € in etwa 10–16 Wochen –, Nachfrage durchschnittlich, Wunschpreis 480.000 €, Preisstrategien A bis E mit Dauer und erwartetem Ergebnis und drei Vergleichsangebote aus der Umgebung">
+      <figure class="el" role="img" aria-label="Beispiel: Preisempfehlung – Nachfrage durchschnittlich, Wunschpreis 480.000 €, Preisstrategien A bis E mit Dauer und erwartetem Ergebnis und drei Vergleichsangebote aus der Umgebung">
         <div class="karte salbei" data-wisch="unten">
           <div class="innen">
             <div class="k-kopf"><div><p class="k-klein">Preis &amp; Bewertung</p><p class="k-titel">Unsere Preisempfehlung</p></div><span class="m-btn dunkel klein">Bewertungsdokument als PDF</span></div>
-            <div class="kurz"><span class="rund"><svg class="sym" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><div><p>Kurz gesagt</p><p>Deine Immobilie ist ca. 455.000 € wert.<br>Wir empfehlen, mit 473.000 € zu starten.<br>Realistisch erzielst du <em>446–460 Tsd. €</em> in etwa 10–16 Wochen.</p></div></div>
             <div class="preis-zwei">
               <div class="box"><p class="box-titel info">Nachfrage in deiner Lage</p><div class="box-zeile"><b>durchschnittlich</b><span class="stufen5"><i class="an"></i><i class="an"></i><i class="an"></i><i></i><i></i></span></div><p>Normale Nachfrage – Anfragen kommen in üblichem Tempo.</p></div>
               <div class="box"><p class="box-titel">Dein gespeicherter Wunschpreis</p><div class="box-zeile"><b class="wunsch">480.000 €</b><span class="chip ok">5 % über Marktwert</span></div><p class="link">→ Wunschpreis prüfen</p></div>
             </div>
             <div class="strategie">
               <p class="strategie-titel">Preisstrategie: wie der Startpreis wirkt</p>
-              <p class="strategie-sub">Je höher du startest, desto länger dauert es meist – und desto mehr wird verhandelt.</p>
               <div class="leiter" aria-hidden="true">
                 <div class="leiter-spur"><i></i><i></i><i></i></div>
                 <span class="stufe-p" style="left:9%;--j:0">A</span><span class="stufe-p" style="left:27%;--j:1">B</span><span class="stufe-p gewaehlt" style="left:41.4%;--j:2">C</span><span class="stufe-p" style="left:55.8%;--j:3">D</span><span class="stufe-p" style="left:81%;--j:4">E</span>
@@ -643,11 +622,12 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
               </div>
               <div class="leiter-text"><span>← schneller verkauft</span><span>höherer Startpreis, längere Vermarktung, mehr Nachlass-Risiko →</span></div>
               <div class="strats">
-              <div class="strat" style="--j:0"><p class="strat-kopf">A</p><b>432.000 €</b><span class="pct">−5 %</span><dl><dt>Dauer</dt><dd>3–8 Wochen</dd><dt>Ergebnis</dt><dd class="gut">446–469 Tsd. €</dd></dl></div>
-              <div class="strat" style="--j:1"><p class="strat-kopf">B</p><b>455.000 €</b><span class="pct">0 %</span><dl><dt>Dauer</dt><dd>6–12 Wochen</dd><dt>Ergebnis</dt><dd class="gut">450–464 Tsd. €</dd></dl></div>
-              <div class="strat gewaehlt" style="--j:2"><p class="strat-kopf">C <span class="chip gelb">Empfehlung</span></p><b>473.000 €</b><span class="pct">+4 %</span><dl><dt>Dauer</dt><dd>10–16 Wochen</dd><dt>Ergebnis</dt><dd class="gut">446–460 Tsd. €</dd></dl></div>
-              <div class="strat" style="--j:3"><p class="strat-kopf">D</p><b>491.000 €</b><span class="pct">+8 %</span><dl><dt>Dauer</dt><dd>16–26 Wochen</dd><dt>Ergebnis</dt><dd class="knapp">437–455 Tsd. €</dd></dl></div>
-              <div class="strat" style="--j:4"><p class="strat-kopf">E</p><b>523.000 €</b><span class="pct">+15 %</span><dl><dt>Dauer</dt><dd>26–40 Wochen</dd><dt>Ergebnis</dt><dd class="knapp">418–441 Tsd. €</dd></dl></div>
+                <div class="strat-kopfzeile"><span></span><span>Startpreis</span><span>Dauer</span><span>Ergebnis</span></div>
+                <div class="strat" style="--j:0"><span class="s-bu">A</span><span class="s-preis"><b>432.000 €</b><i>−5 %</i></span><span class="s-dauer">3–8 Wochen</span><span class="s-erg gut">446–469 Tsd. €</span></div>
+                <div class="strat" style="--j:1"><span class="s-bu">B</span><span class="s-preis"><b>455.000 €</b><i>0 %</i></span><span class="s-dauer">6–12 Wochen</span><span class="s-erg gut">450–464 Tsd. €</span></div>
+                <div class="strat gewaehlt" style="--j:2"><span class="s-bu">C</span><span class="s-preis"><b>473.000 €</b><i>+4 %</i> <span class="chip gelb">Empfehlung</span></span><span class="s-dauer">10–16 Wochen</span><span class="s-erg gut">446–460 Tsd. €</span></div>
+                <div class="strat" style="--j:3"><span class="s-bu">D</span><span class="s-preis"><b>491.000 €</b><i>+8 %</i></span><span class="s-dauer">16–26 Wochen</span><span class="s-erg knapp">437–455 Tsd. €</span></div>
+                <div class="strat" style="--j:4"><span class="s-bu">E</span><span class="s-preis"><b>523.000 €</b><i>+15 %</i></span><span class="s-dauer">26–40 Wochen</span><span class="s-erg knapp">418–441 Tsd. €</span></div>
               </div>
             </div>
           </div>
@@ -762,26 +742,16 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
           <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Wertvolles Feedback nach jeder Besichtigung</li>
         </ul>
       </div>
-      <figure class="el" role="img" aria-label="Beispiel: Weg der Interessenten – 42 Anfragen, 4 mit Besichtigungstermin, 4 besichtigt, 3 interessiert –, Interessent 1 aufgeklappt mit Check-in per QR-Code, Fortschritt bis zum Notartermin und eigener Bewertung, darunter weitere Interessenten mit Status und die Bewertung aller Besichtigten: 4 von 5 Sternen">
+      <figure class="el" role="img" aria-label="Beispiel: Interessenten – Interessent 1 aufgeklappt mit Check-in per QR-Code, Fortschritt bis zum Notartermin und eigener Bewertung, darunter weitere Interessenten mit Status und die Bewertung aller Besichtigten: 4 von 5 Sternen">
         <div class="karte" data-wisch="rechts">
           <div class="innen">
-            <div class="k-kopf"><div><p class="k-klein">Interessenten</p><p class="k-titel">Vom ersten Kontakt zum Interesse</p></div><span class="chip">+5 seit letzter Woche</span></div>
-            <div class="trichter">
-              <div class="tr-zeile"><span>Anfragen</span><div class="tr-balken"><i style="--w:100%;background:#dfe8e6"></i><b>42</b></div><small>10 % der Anfragen führen zu einem Besichtigungstermin</small></div>
-              <div class="tr-zeile"><span>mit Besichtigungstermin</span><div class="tr-balken"><i style="--w:9.5%;background:var(--sage)"></i><b>4</b><small>100 % davon waren schon bei der Besichtigung</small></div></div>
-              <div class="tr-zeile"><span>besichtigt (per QR-Code eingecheckt)</span><div class="tr-balken"><i style="--w:9.5%;background:#5b6866"></i><b>4</b><small>75 % der Besichtigten sind interessiert</small></div></div>
-              <div class="tr-zeile"><span>interessiert</span><div class="tr-balken"><i style="--w:7.1%;background:var(--sage-deep)"></i><b>3</b></div></div>
-            </div>
+            <div class="k-kopf"><div><p class="k-klein">Interessenten</p><p class="k-titel">Wer sich für deine Immobilie interessiert</p></div><span class="chip">+5 seit letzter Woche</span></div>
             <ul class="leute">
               <li class="offen">
                 <div class="l-kopf"><span class="punkt">1</span><div class="l-text"><b>Interessent 1 <span class="chip ok">Eingecheckt</span></b><small><svg class="sym" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2M20 14v6h-4M14 18v2"/></svg>Besichtigt am 05.12., eingecheckt 14:02 Uhr</small></div><span class="schalter"><span class="an">Interessiert</span><span>Nicht interessiert</span></span></div>
                 <div class="weg6"><span class="ja">Anfrage</span><span class="ja">Besichtigt</span><span class="jetzt">Interesse</span><span>Angebot</span><span><span class="l-lang">Finanzierungs&shy;bestätigung</span><span class="l-kurz">Finanzierung</span></span><span>Notartermin</span></div>
                 <p class="l-status">Interessiert nach der Besichtigung <span>· als Nächstes: Kaufangebot</span></p>
-                <div class="l-bewertung">
-                  <p><span class="sterne">★★★★★</span>eigene Bewertung nach der Besichtigung</p>
-                  <p class="l-noten"><span>Grundriss 4/5</span><span>Lage 5/5</span></p>
-                  <p class="l-chips"><span class="chip">Guter Grundriss</span><span class="chip">Ruhige Lage</span></p>
-                </div>
+                <div class="l-bewertung"><span>Eigene Bewertung</span><span class="sterne">★★★★★</span><span class="l-noten">Grundriss 4/5 · Lage 5/5</span><span class="chip">Guter Grundriss</span><span class="chip">Ruhige Lage</span></div>
               </li>
               <li><span class="punkt">2</span><div class="l-text"><b>Interessent 2</b><small>Möchte ein Angebot abgeben</small></div><span class="chip ok">Interessiert</span></li>
               <li><span class="punkt">3</span><div class="l-text"><b>Interessent 3</b><small>Rückmeldung nach der Besichtigung liegt vor</small></div><span class="chip">Nicht interessiert</span></li>

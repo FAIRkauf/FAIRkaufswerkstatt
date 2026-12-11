@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://www.fairkaufswerkstatt.de/og-image.jpg">
 <style>
 /* ============================================================
-   FAIRkaufswerkstatt – Seite „werkbank“ (Quelle: Claude Code/fkw-neu/index.html, gebaut mit werkzeug/seiten_bauen.py am 2026-12-10)
+   FAIRkaufswerkstatt – Seite „werkbank“ (Quelle: Claude Code/fkw-neu/index.html, gebaut mit werkzeug/seiten_bauen.py am 2026-12-11)
    Bildwelt: Werkbank · Werkzeuge · Extras, Koffer S / M / L
    v8 Feinschliff: Schrift, Gewichte und Grade wie v7 (Julija), eine Tinte,
    ein Akzent, Haarlinien statt Schatten, drei Radien, 8er-Raster.
@@ -640,7 +640,7 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
           <div class="wiz-nav"><button type="button" class="btn btn-p" onclick="zeige(2)">Weiter zu den Werkzeugen</button></div>
         </div>
         <div class="step" id="step2" hidden>
-          <div class="step-h"><span class="num">2</span><div><h3>Häng deine Werkzeuge an die Wand</h3><p class="sub2">Einzeln 149 bis 249 €. Was in den Koffer passt, ist inklusive, alles darüber kommt zum Einzelpreis dazu.</p></div><span class="cnt" id="cntTools"></span></div>
+          <div class="step-h"><span class="num">2</span><div><h3>Häng deine Werkzeuge an die Wand</h3><p class="sub2"><span id="wzSpanne">Einzeln 149,00 bis 249,00 €.</span> Was in den Koffer passt, ist inklusive, alles darüber kommt zum Einzelpreis dazu.</p></div><span class="cnt" id="cntTools"></span></div>
           <div class="tools" id="tools"></div>
           <div class="wiz-nav"><button type="button" class="btn btn-s" onclick="zeige(1)">Zurück zum Koffer</button><button type="button" class="btn btn-p" onclick="zeige(3)">Weiter zu den Extras</button></div>
         </div>
@@ -653,7 +653,7 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
         <aside class="wb-right">
           <div class="sum">
             <div class="lbl" id="sumLbl">Dein Preis, fest</div>
-            <div class="big" id="sumPrice">498 €</div>
+            <div class="big" id="sumPrice">498,00 €</div>
             <div class="koffer" id="koffer"></div>
             <ul class="sum-rows" id="sumRows"></ul>
             <div class="sum-adv" id="sumAdv"><span>Gegenüber Einzelbuchung</span><b id="advVal">–18 %</b></div>
@@ -687,7 +687,7 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">In jeder Werkbank drin</p>
-      <h2 class="h2">Das bekommst du immer. <span class="soft">Ab 199 €.</span></h2>
+      <h2 class="h2">Das bekommst du immer. <span class="soft">Ab 199,00 €.</span></h2>
     </div>
     <div class="feat">
       <div class="f"><div class="ico"><svg class="sym" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg></div><h3>Drei Portale</h3><p>Platzierung auf ImmoScout24, Immowelt und Kleinanzeigen. Adresse auf Wunsch verborgen, provisionsfrei für Käufer.</p></div>
@@ -780,10 +780,12 @@ const V_GROESSEN = [
 ];
 const MODI = {
   kauf:  {W: WERKZEUGE,   X: EXTRAS,   G: GROESSEN,   basis: basis3, start: BASIS_START,  monat: BASIS_MONAT,  laufzeit: "3 Monate", std: "M", fine: "Alle Preise inkl. 19 % MwSt. Die Werkbank läuft drei Monate, danach 99,90 € je Monat, jederzeit zum Monatsende beendbar. Amtsgebühren für Unterlagen werden durchgereicht."},
-  miete: {W: V_WERKZEUGE, X: V_EXTRAS, G: V_GROESSEN, basis: vbasis2, start: VBASIS_START, monat: VBASIS_MONAT, laufzeit: "2 Monate", std: "V", fine: "Alle Preise inkl. 19 % MwSt. Die Werkbank läuft zwei Monate, danach 59 € je Monat, jederzeit zum Monatsende beendbar. Keine Rechtsprüfung, keine Übergabe vor Ort."},
+  miete: {W: V_WERKZEUGE, X: V_EXTRAS, G: V_GROESSEN, basis: vbasis2, start: VBASIS_START, monat: VBASIS_MONAT, laufzeit: "2 Monate", std: "V", fine: "Alle Preise inkl. 19 % MwSt. Die Werkbank läuft zwei Monate, danach 59,00 € je Monat, jederzeit zum Monatsende beendbar. Keine Rechtsprüfung, keine Übergabe vor Ort."},
 };
 let modus = "kauf", D = MODI.kauf;
-const euro = n => (Math.abs(n - Math.round(n)) < 0.005 ? Math.round(n).toLocaleString("de-DE") : n.toLocaleString("de-DE", {minimumFractionDigits: 2, maximumFractionDigits: 2})) + " €";
+// Julija 11.12.2026: Preise der Werkstatt immer mit Cent wie im Dashboard („199,00 €“); Rechenbeispiele (Kaufpreis, Provision) in ganzen Euro
+const euro = n => n.toLocaleString("de-DE", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " €";
+const euroRund = n => Math.round(n).toLocaleString("de-DE") + " €";
 let size = GROESSEN[2], selW = [], selX = [], schritt = 1;
 function setModus(m){
   if (m === modus) return;
@@ -839,6 +841,7 @@ function calc(){
 function render(){
   if (!document.getElementById("sizes")) return;
   const c = calc();
+  { const sp = document.getElementById("wzSpanne"), ps = MODI[modus].W.map(w => w.p); if (sp) sp.textContent = `Einzeln ${euro(Math.min(...ps)).replace(" €", "")} bis ${euro(Math.max(...ps))}.`; }
   // Größen
   const sizes = document.getElementById("sizes");
   sizes.classList.toggle("zwei", D.G.length === 2);
@@ -861,7 +864,7 @@ function render(){
   // Extras nach Klassen: nur Klassen bis kl wählbar, die ersten nx inklusive
   document.getElementById("extras").innerHTML = [1, 2, 3].map(k => {
     const gesperrt = size.preis && k > size.kl && modus === "kauf", einzeln = size.preis && k > size.kl && modus === "miete";
-    return `<div class="xgroup"><div class="g">Klasse ${k} · bis ${KLASSE_MAX[k]} €${gesperrt ? ` <span class="lock">· ${KOFFER_MIT[size.kl]}</span>` : ""}${einzeln ? ` <span class="lock">· einzeln dazu</span>` : ""}</div>
+    return `<div class="xgroup"><div class="g">Klasse ${k} · bis ${euro(KLASSE_MAX[k])}${gesperrt ? ` <span class="lock">· ${KOFFER_MIT[size.kl]}</span>` : ""}${einzeln ? ` <span class="lock">· einzeln dazu</span>` : ""}</div>
       <div class="extras">${D.X.filter(e => e.k === k).map(e => {
         const on = selX.includes(e.id), inkl = c.inklX.includes(e.id);
         return `<button type="button" class="extra ${on ? "on" : ""}" aria-pressed="${on}" ${gesperrt ? "disabled" : ""} onclick="toggle(selX,'${e.id}')"><span class="box">${on ? "✓" : ""}</span><span class="t">${e.t}</span><span class="pr">${on ? (inkl ? "inklusive" : "+ " + euro(e.p)) : euro(e.p)}</span></button>`;
@@ -924,10 +927,10 @@ function makler(){
   document.getElementById("pctLbl").textContent = miete ? "Makler, Anzahl Kaltmieten" : "Maklerprovision netto";
   document.getElementById("pctEinheit").textContent = miete ? "Mieten" : "%";
   document.getElementById("mkLbl").textContent = miete ? "Provision netto (" + String(satz).replace(".", ",") + " Kaltmieten)" : "Provision netto (" + String(satz).replace(".", ",") + " %)";
-  document.getElementById("kpVal").textContent = euro(kp);
-  document.getElementById("mkNetto").textContent = euro(netto);
-  document.getElementById("mkVal").textContent = euro(prov);
-  document.getElementById("saveVal").innerHTML = euro(Math.max(0, prov - c.preis)) + " bleiben bei dir<small>" + (miete ? "Festpreis statt Maklermieten, Mieter zahlen bei uns nie" : "Festpreis statt Provision, Käufer zahlen bei uns nie") + "</small>";
+  document.getElementById("kpVal").textContent = euroRund(kp);
+  document.getElementById("mkNetto").textContent = euroRund(netto);
+  document.getElementById("mkVal").textContent = euroRund(prov);
+  document.getElementById("saveVal").innerHTML = euroRund(Math.max(0, prov - c.preis)) + " bleiben bei dir<small>" + (miete ? "Festpreis statt Maklermieten, Mieter zahlen bei uns nie" : "Festpreis statt Provision, Käufer zahlen bei uns nie") + "</small>";
 }
 if (document.getElementById("sizes")) {
   document.getElementById("kp").addEventListener("input", makler);

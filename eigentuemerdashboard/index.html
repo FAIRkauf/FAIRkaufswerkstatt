@@ -6,13 +6,13 @@
 <link rel="canonical" href="https://www.fairkaufswerkstatt.de/eigentuemerdashboard/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Eigentümerdashboard – dein Verkauf auf einen Blick">
-<meta property="og:description" content="Fahrplan, Preis, Unterlagen, Inserate, Interessenten und Termine an einem Ort. Konto kostenlos, keine Provision.">
+<meta property="og:description" content="Vom ersten Schritt bis zum passenden Käufer: Du weißt jederzeit, wo dein Verkauf steht, was gerade passiert und was als Nächstes ansteht.">
 <meta property="og:url" content="https://www.fairkaufswerkstatt.de/eigentuemerdashboard/">
 <meta property="og:image" content="https://www.fairkaufswerkstatt.de/bilder/dashboard/teilen.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Eigentümerdashboard – dein Verkauf auf einen Blick | FAIRkaufswerkstatt</title>
-<meta name="description" content="Fahrplan, Preis, Unterlagen, Inserate, Interessenten und Termine an einem Ort: das Eigentümerdashboard der FAIRkaufswerkstatt. Konto kostenlos, keine Provision.">
+<meta name="description" content="Vom ersten Schritt bis zum passenden Käufer: Du weißt jederzeit, wo dein Verkauf steht, was gerade passiert und was als Nächstes ansteht. Kostenloses Konto, keine Maklerprovision.">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
 <script>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ruhig");</script>
 <style>
@@ -21,18 +21,20 @@
   --ink:#1d2524;--ink-2:rgba(29,37,36,.66);--ink-3:rgba(29,37,36,.44);--ink-4:rgba(29,37,36,.07);
   --line:#ded9cf;--line-2:rgba(29,37,36,.2);
   --sage:#9ab7b2;--sage-soft:#e7efed;--sage-deep:#394746;--tint:#2f6f66;--butter:#fbe7a1;--butter-2:#f7dd86;
+  --is24:#8DBCB2;--iw:#EED68C;--ka:#B6C78F;
   --w:1200px;--rxl:24px;--rl:16px;--rm:10px;
   --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",system-ui,sans-serif;
   --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;
   --schatten:0 1px 2px rgba(0,0,0,.04),0 30px 70px -30px rgba(20,40,38,.28);
+  --schatten-2:0 1px 2px rgba(0,0,0,.05),0 22px 48px -22px rgba(20,40,38,.34);
   --sanft:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.47;letter-spacing:-.012em;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4,p,ul,figure{margin:0}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.47;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
 h1,h2,h3,.logo,.zahl b{font-family:var(--display)}
-ul{padding:0;list-style:none}
+ul,ol{padding:0;list-style:none}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%;height:auto}
 .wrap{max-width:var(--w);margin:0 auto;padding:0 32px}
@@ -47,7 +49,7 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 .btn-s{border:1px solid var(--line-2);color:var(--ink)}
 .btn-s:hover{background:var(--sage-soft);border-color:var(--sage-deep);color:var(--sage-deep)}
 .btn-sm{height:40px;padding:0 16px;font-size:15px}
-.btn:focus-visible,.nav a:focus-visible,summary:focus-visible{outline:2px solid var(--tint);outline-offset:3px}
+.btn:focus-visible,.nav a:focus-visible,summary:focus-visible,.schluss-wege a:focus-visible{outline:2px solid var(--tint);outline-offset:3px}
 
 /* Kopfzeile */
 .nav{position:sticky;top:0;z-index:50;background:rgba(246,245,240,.82);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);transition:box-shadow .3s}
@@ -65,63 +67,218 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 
 /* Bühne */
 .buehne{padding:92px 0 0;text-align:center}
-.eyebrow{font-size:15px;font-weight:600;color:var(--tint)}
-.buehne h1{font-size:clamp(44px,6.4vw,84px);line-height:1.02;letter-spacing:-.04em;font-weight:700;margin-top:16px;text-wrap:balance}
+.eyebrow{font-size:13px;font-weight:600;color:var(--tint);text-transform:uppercase;letter-spacing:.09em}
+.buehne h1{font-size:clamp(44px,6.4vw,84px);line-height:1.02;letter-spacing:-.04em;font-weight:700;margin-top:18px;text-wrap:balance}
 .soft{color:var(--ink-3)}
 .h2 .soft{display:block}
-.lead{font-size:clamp(18px,1.7vw,22px);line-height:1.45;color:var(--ink-2);max-width:680px;margin:22px auto 0;text-wrap:pretty}
+.lead{font-size:clamp(18px,1.7vw,22px);line-height:1.45;color:var(--ink-2);max-width:720px;margin:22px auto 0;text-wrap:pretty}
 .cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:32px}
 .fakten{display:flex;gap:14px 26px;flex-wrap:wrap;justify-content:center;margin-top:26px;font-size:15px;color:var(--ink-2);font-weight:500}
 .fakten li{display:flex;align-items:center;gap:8px}
 .fakten .sym{color:var(--tint)}
 
-.geraete{position:relative;max-width:1080px;margin:64px auto 0;padding:0 0 56px}
-.fenster{border-radius:18px;background:var(--card);box-shadow:var(--schatten);overflow:hidden;border:1px solid var(--line)}
-.fenster-kopf{display:flex;align-items:center;gap:7px;height:38px;padding:0 16px;border-bottom:1px solid var(--line);background:#fbfaf7}
-.fenster-kopf i{width:10px;height:10px;border-radius:50%;background:var(--line)}
-.fenster-kopf span{margin:0 auto;padding:3px 14px;border-radius:999px;background:var(--paper-2);font-size:12px;color:var(--ink-3);letter-spacing:0}
-.handy{position:absolute;right:-28px;bottom:0;width:23%;max-width:240px;padding:9px;border-radius:38px;background:var(--ink);box-shadow:0 40px 80px -30px rgba(20,40,38,.45)}
-.handy img{border-radius:30px}
-.hinweis{font-size:13px;color:var(--ink-3);text-align:center;margin-top:4px}
+/* ---------- Nachgebaute Dashboard-Elemente ---------- */
+.el{position:relative;text-align:left}
+.karte{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--schatten);overflow:hidden}
+.karte.salbei{background:var(--sage-soft);border-color:transparent}
+.innen{padding:30px 32px 32px;transform-origin:50% 50%}
+.zweit{position:relative;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--schatten-2);padding:22px 24px 24px;margin:-44px 0 0 auto;width:min(82%,440px)}
+.zweit.links{margin-left:0;margin-right:auto}
+.karte:has(+ .zweit) > .innen{padding-bottom:72px}
+.k-kopf{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.k-klein{font-size:14px;color:var(--ink-3)}
+.k-titel{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-top:2px}
+.k-tint{font-size:14px;font-weight:500;color:var(--tint)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--paper-2);font-size:13px;font-weight:500;color:var(--ink-2);white-space:nowrap;line-height:1.3}
+.chip.ok{background:var(--sage-soft);color:var(--sage-deep)}
+.karte.salbei .chip.ok{background:#fff}
+.chip.gelb{background:var(--butter);color:var(--ink)}
+.chip .sym{font-size:13px}
+.balken{height:8px;border-radius:99px;background:var(--paper-2);overflow:hidden}
+.balken i{display:block;height:100%;width:var(--w);background:var(--sage-deep);border-radius:inherit;transform-origin:left center}
+.balken.salbei i{background:var(--sage)}
+.m-btn{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:500;white-space:nowrap}
+.m-btn.dunkel{background:var(--sage-deep);color:#fff}
+.m-btn.hell{background:#fff;color:var(--ink)}
+.m-btn.klein{height:34px;padding:0 14px;font-size:14px}
+.plus{color:var(--tint);font-weight:600;font-size:14px;white-space:nowrap}
+.zahl-gross{font-family:var(--display);font-weight:600;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
 
-/* Zahlen */
-.zahlen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:96px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.zahl{padding:34px 28px;text-align:left}
-.zahl+.zahl{border-left:1px solid var(--line)}
-.zahl b{display:block;font-size:clamp(40px,4.6vw,60px);font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.zahl span{display:block;margin-top:10px;font-size:15px;color:var(--ink-2);text-wrap:pretty}
+/* Bühne: Begrüßung mit Ring und Kacheln */
+.held{max-width:1080px;margin:64px auto 0}
+.held .innen{padding:0}
+.held-gruss{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;background:var(--sage-soft);padding:40px 44px}
+.held-hallo{font-family:var(--display);font-size:clamp(24px,2.7vw,36px);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-top:8px}
+.held-satz{font-size:17px;line-height:1.55;color:var(--ink-2);margin-top:12px;max-width:520px}
+.held-knoepfe{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.ring{position:relative;width:210px;height:210px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11}
+.ring .spur{stroke:#fff}
+.ring .bogen{stroke:var(--sage-deep);stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:94.75}
+.ring-mitte{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-mitte b{font-size:58px}
+.ring-mitte b small{font-size:22px;margin-left:2px;letter-spacing:0;font-weight:500}
+.ring-mitte > span{font-size:14px;color:var(--ink-2);margin-top:6px}
+.held-kacheln{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:22px}
+.kachel{border:1px solid var(--line);border-radius:16px;padding:20px 20px 22px}
+.kachel.fertig{background:var(--sage-soft);border-color:transparent}
+.kachel p{font-size:16px;font-weight:500}
+.kachel-zeile{display:flex;align-items:center;gap:10px;margin-top:14px}
+.kachel-zeile .balken{flex:1}
+.kachel-zeile b{font-size:14px;font-weight:500;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kachel span{display:block;font-size:14px;color:var(--ink-2);margin-top:10px;line-height:1.4}
+.schwebe{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--schatten-2);padding:12px 18px 12px 12px}
+.schwebe .rund{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--butter);font-size:18px;flex:none}
+.schwebe .rund.ok{background:var(--sage-soft);color:var(--sage-deep)}
+.schwebe b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.schwebe div span{display:block;font-size:13px;color:var(--ink-2)}
+.s-foto{right:-34px;top:-28px}
+.s-datei{left:-38px;bottom:-28px}
+.held{margin-bottom:28px}
+
+/* 01 Fahrplan */
+.fp-balken{margin-top:20px}
+.fp{display:grid;gap:8px;margin-top:20px}
+.fp li{display:flex;gap:14px;align-items:flex-start;padding:12px 16px;border:1px solid var(--line);border-radius:14px}
+.fp li.dran{background:var(--sage-soft);border-color:var(--sage-deep)}
+.fp-nr{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;flex:none;font-size:14px;font-weight:500;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+.fp li.fertig .fp-nr{background:var(--sage);border-color:var(--sage);color:#fff}
+.fp li.dran .fp-nr{background:var(--butter);border-color:var(--butter);color:var(--ink)}
+.fp b{display:block;font-size:16px;font-weight:500;line-height:1.3}
+.fp li > div > span{display:block;font-size:13px;color:var(--ink-2);margin-top:2px}
+.fp li.spaeter{opacity:.6}
+.fp-mehr{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.fp-mehr p{font-size:15px}
+.s-hilfe{position:relative;display:flex;align-items:center;gap:14px}
+.avatar{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--sage-deep);color:#fff;font-weight:600;font-size:17px;flex:none}
+.s-hilfe b{display:block;font-size:16px;font-weight:600}
+.s-hilfe div span{display:block;font-size:14px;color:var(--ink-2)}
+.s-hilfe .m-btn{margin-left:auto}
+
+/* 02 Preis */
+.kurz{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:16px;padding:18px 20px;margin-top:20px}
+.kurz .rund{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--butter);font-size:20px;flex:none}
+.kurz p{font-size:16px;line-height:1.5}
+.kurz p:first-child{font-size:13px;color:var(--tint);font-weight:500}
+.preise{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.preis{background:#fff;border-radius:16px;padding:16px 18px 18px}
+.preis span{display:block;font-size:13px;color:var(--ink-2)}
+.preis b{display:block;font-size:clamp(22px,2.1vw,28px);margin-top:6px}
+.preis i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.skala{position:relative;height:30px;margin-top:22px}
+.skala::before{content:"";position:absolute;left:0;right:0;top:12px;height:6px;border-radius:99px;background:#fff}
+.spanne{position:absolute;top:12px;height:6px;border-radius:99px;background:var(--sage);transform-origin:left center}
+.marke-p{position:absolute;top:6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;border:3px solid var(--sage-soft)}
+.skala-text{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;margin-top:4px}
+.einsch{font-size:15px;line-height:1.5;margin-top:18px;color:var(--ink-2)}
+.einsch b{color:var(--ink);font-weight:600}
+.vergleich li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.vergleich li:first-child{border-top:0;padding-top:4px}
+.vergleich b{font-size:15px;font-weight:500}
+.vergleich span{font-size:13px;color:var(--ink-2)}
+.vergleich em{font-style:normal;font-size:15px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.vergleich small{font-size:13px;color:var(--ink-2);text-align:right;font-variant-numeric:tabular-nums}
+.zweit-titel{font-size:15px;font-weight:600;margin-bottom:10px}
+
+/* 03 Unterlagen */
+.ul-zahl{display:flex;align-items:baseline;gap:12px;margin-top:14px}
+.ul-zahl b{font-size:52px}
+.ul-zahl > span{font-size:17px;color:var(--ink-2)}
+.ul-balken{margin-top:16px}
+.dok{margin-top:18px}
+.dok li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.dok li:first-child{border-top:0}
+.dok b{display:block;font-size:15px;font-weight:500}
+.dok small{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--tint);margin-top:2px}
+.geschwaerzt{display:grid;gap:9px;margin-top:4px;font-size:14px;color:var(--ink-2)}
+.geschwaerzt div{display:flex;align-items:center;gap:10px}
+.geschwaerzt i{display:inline-block;height:13px;border-radius:3px;background:var(--ink)}
+.schutz{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.schutz .sym{color:var(--tint);font-size:15px}
+
+/* 04 Klickzahlen */
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.kpi{background:var(--paper);border-radius:16px;padding:16px 18px 18px}
+.kpi > span{display:block;font-size:14px;color:var(--ink-2)}
+.kpi b{display:block;font-size:clamp(28px,2.6vw,36px);margin-top:6px}
+.kpi p{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--ink-3)}
+.diagramm-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:26px}
+.diagramm-kopf b{font-size:15px;font-weight:600}
+.legende{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
+.legende i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.saeulen{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;align-items:end;height:220px;margin-top:16px;padding-top:24px;border-bottom:1px solid var(--line)}
+.saeule{position:relative;display:flex;flex-direction:column-reverse;gap:2px;height:var(--h);transform-origin:bottom center}
+.saeule i{display:block;border-radius:3px}
+.saeule i:last-child{border-radius:7px 7px 3px 3px}
+.saeule .is{background:var(--is24)}.saeule .iw{background:var(--iw)}.saeule .ka{background:var(--ka)}
+.saeule em{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-6px);font-style:normal;font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.saeule.jetzt em{color:var(--ink);font-weight:600}
+.achse{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-top:8px;font-size:12px;color:var(--ink-3);text-align:center;font-variant-numeric:tabular-nums}
+.achse span:last-child{color:var(--ink);font-weight:500}
+.portale{display:grid;gap:14px}
+.portal-kopf{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.portal-kopf span:first-child{display:flex;align-items:center;gap:8px;font-weight:500}
+.portal-kopf i{display:inline-block;width:9px;height:9px;border-radius:50%}
+.portal-kopf span:last-child{color:var(--ink-2);font-variant-numeric:tabular-nums}
+.portal .balken{height:9px;margin-top:7px}
+
+/* 05 Interessenten */
+.weg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px;border-radius:16px;background:var(--paper);overflow:hidden}
+.stufe{position:relative;padding:18px 16px 18px 18px}
+.stufe + .stufe::before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;margin-top:-6px;border-top:1px solid var(--line-2);border-right:1px solid var(--line-2);transform:rotate(45deg)}
+.stufe b{display:block;font-size:clamp(28px,2.8vw,38px)}
+.stufe span{display:block;font-size:13px;color:var(--ink-2);margin-top:6px;line-height:1.35}
+.stufe.letzte{background:var(--sage-soft)}
+.quoten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px;font-size:12.5px;color:var(--ink-3)}
+.leute{margin-top:20px}
+.leute li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.leute li:first-child{border-top:0}
+.leute .punkt{width:34px;height:34px;border-radius:50%;background:var(--paper-2);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--ink-2);flex:none}
+.leute div{flex:1;min-width:0}
+.leute b{display:block;font-size:15px;font-weight:500}
+.leute small{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-2);margin-top:1px}
+.leute small .sym{color:var(--tint)}
+.fb-frage{font-size:13px;color:var(--ink-3);margin-top:12px}
+.fb-frage:first-of-type{margin-top:4px}
+.fb-antwort{font-size:15px;line-height:1.45;margin-top:3px}
+.zweit .k-klein{margin-bottom:6px}
+
+/* Zahlen – Variante A: nur Luft */
+.zahlen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:112px;text-align:left}
+.zahl b{display:block;font-size:clamp(44px,5vw,64px);font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.zahl span{display:block;margin-top:12px;font-size:15px;line-height:1.45;color:var(--ink-2);max-width:240px;text-wrap:pretty}
 
 /* Abschnitte */
 .s{padding:140px 0 0}
-.kopf{text-align:center;max-width:780px;margin:0 auto 24px}
-.h2{font-size:clamp(34px,4.4vw,58px);line-height:1.06;letter-spacing:-.035em;font-weight:700;margin-top:12px;text-wrap:balance}
+.kopf{text-align:center;max-width:800px;margin:0 auto 24px}
+.h2{font-size:clamp(34px,4.4vw,58px);line-height:1.06;letter-spacing:-.035em;font-weight:700;margin-top:14px;text-wrap:balance}
 .sub{font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--ink-2);margin-top:18px;text-wrap:pretty}
+.sub-2{font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--ink);font-weight:500;margin-top:14px}
 
-.zeile{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px;align-items:center;padding-top:120px}
+.zeile{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:center;padding-top:128px}
+.zeile.um{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .zeile.um .text{order:2}
-.nr{font-size:14px;font-weight:600;color:var(--tint);font-variant-numeric:tabular-nums;letter-spacing:.04em}
-.nr em{font-style:normal;color:var(--ink-3);font-weight:500;margin-left:8px;letter-spacing:0}
-.zeile h3{font-size:clamp(28px,2.9vw,40px);line-height:1.1;letter-spacing:-.03em;font-weight:700;margin-top:14px;text-wrap:balance}
-.zeile p{font-size:18px;line-height:1.55;color:var(--ink-2);margin-top:16px;text-wrap:pretty}
+.nr{font-size:13px;font-weight:600;color:var(--tint);text-transform:uppercase;letter-spacing:.09em;font-variant-numeric:tabular-nums}
+.zeile .text h3{font-size:clamp(27px,2.6vw,36px);line-height:1.12;letter-spacing:-.03em;font-weight:700;margin-top:14px;text-wrap:balance}
+.zeile .text > p:not(.nr){font-size:18px;line-height:1.55;color:var(--ink-2);margin-top:16px;text-wrap:pretty}
 .punkte{margin-top:24px;display:grid;gap:12px}
 .punkte li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.45}
 .punkte .sym{color:var(--tint);margin-top:3px}
-.bild{border-radius:var(--rl);background:var(--card);border:1px solid var(--line);box-shadow:var(--schatten);overflow:hidden}
-.bild img{width:100%;transform-origin:50% 50%}
 
-.extras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:120px}
+.extras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:128px}
 .extra{background:var(--card);border:1px solid var(--line);border-radius:var(--rl);padding:26px 24px 28px}
 .extra .sym{font-size:24px;color:var(--tint)}
-.extra h4{font-size:18px;font-weight:600;letter-spacing:-.015em;margin-top:18px}
+.extra h4{font-size:18px;font-weight:600;letter-spacing:-.015em;margin-top:18px;line-height:1.3}
 .extra p{font-size:15px;line-height:1.5;color:var(--ink-2);margin-top:8px;text-wrap:pretty}
 .extras-titel{grid-column:1/-1;font-size:15px;font-weight:600;color:var(--ink-2);margin-bottom:4px}
 
 .schritte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:64px;position:relative}
-.schritte::before{content:"";position:absolute;left:20px;right:20px;top:20px;height:1px;background:var(--line)}
+.schritte::before{content:"";position:absolute;left:22px;right:22px;top:22px;height:1px;background:var(--line)}
 .schritt{position:relative}
-.schritt i{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--butter);font-style:normal;font-weight:600;font-size:16px}
+.schritt i{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--butter);font-style:normal;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
 .schritt:nth-child(n+2) i{background:var(--card);border:1px solid var(--line)}
-.schritt h3{font-size:22px;letter-spacing:-.02em;font-weight:600;margin-top:22px}
+.schritt h3{font-size:22px;letter-spacing:-.02em;font-weight:600;margin-top:22px;line-height:1.25}
 .schritt p{font-size:16px;line-height:1.55;color:var(--ink-2);margin-top:10px;text-wrap:pretty}
 
 .fragen{margin:56px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
@@ -134,12 +291,10 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 
 .schluss{margin:140px 0 0;padding:96px 32px;border-radius:28px;background:var(--sage-deep);color:#fff;text-align:center}
 .schluss .h2{color:#fff;margin-top:0}
-.schluss .soft{color:rgba(255,255,255,.55)}
-.schluss .sub{color:rgba(255,255,255,.78);max-width:620px;margin-left:auto;margin-right:auto}
-.schluss .btn-s{color:#fff;border-color:rgba(255,255,255,.35)}
-.schluss .btn-s:hover{background:rgba(255,255,255,.1);border-color:#fff;color:#fff}
-.schluss-wege{margin-top:22px;font-size:15px;color:rgba(255,255,255,.66)}
-.schluss-wege a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.schluss .sub{color:rgba(255,255,255,.78);max-width:640px;margin-left:auto;margin-right:auto}
+.schluss .sub + .sub{margin-top:14px;color:#fff}
+.schluss-wege{margin-top:24px;font-size:15px;color:rgba(255,255,255,.72)}
+.schluss-wege a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:500;white-space:nowrap}
 
 footer{padding:48px 0 56px;font-size:14px;color:var(--ink-3)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -151,28 +306,44 @@ html.js:not(.ruhig) [data-woerter] .w{display:inline-block;opacity:0;transform:t
 html.js:not(.ruhig) [data-woerter].da .w{opacity:1;transform:none}
 html.js:not(.ruhig) [data-reihe] > *{opacity:0;transform:translateY(22px);transition:opacity .8s var(--sanft),transform .8s var(--sanft);transition-delay:calc(var(--i) * 90ms)}
 html.js:not(.ruhig) [data-reihe].da > *{opacity:1;transform:none}
-html.js:not(.ruhig) .bild[data-wisch]{will-change:clip-path}
-html.js:not(.ruhig) .bild[data-wisch="links"]{clip-path:inset(0 100% 0 0 round 16px)}
-html.js:not(.ruhig) .bild[data-wisch="rechts"]{clip-path:inset(0 0 0 100% round 16px)}
-html.js:not(.ruhig) .bild[data-wisch="unten"]{clip-path:inset(100% 0 0 0 round 16px)}
-html.js:not(.ruhig) .bild[data-wisch="oben"]{clip-path:inset(0 0 100% 0 round 16px)}
-html.js:not(.ruhig) .bild[data-wisch] img{transform:scale(1.08)}
-html.js:not(.ruhig) .geraete .fenster{animation:auftritt 1.3s var(--sanft) .25s both}
-html.js:not(.ruhig) .geraete .fenster img{animation:ruhe 1.8s var(--sanft) .25s both}
-html.js:not(.ruhig) .geraete .handy{animation:hoch 1.1s var(--sanft) .9s both}
-@keyframes auftritt{from{clip-path:inset(100% 0 0 0 round 18px)}to{clip-path:inset(0 0 0 0 round 18px)}}
-@keyframes ruhe{from{transform:scale(1.08)}to{transform:none}}
-@keyframes hoch{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+/* Karten wischen auf (aus wechselnden Richtungen), der Inhalt zoomt leicht zurück */
+html.js:not(.ruhig) [data-wisch]{will-change:clip-path}
+html.js:not(.ruhig) [data-wisch="links"]{clip-path:inset(0 100% 0 0 round 22px)}
+html.js:not(.ruhig) [data-wisch="rechts"]{clip-path:inset(0 0 0 100% round 22px)}
+html.js:not(.ruhig) [data-wisch="unten"]{clip-path:inset(100% 0 0 0 round 22px)}
+html.js:not(.ruhig) [data-wisch="oben"]{clip-path:inset(0 0 100% 0 round 22px)}
+html.js:not(.ruhig) [data-wisch] > .innen{transform:scale(1.06)}
+/* Diagramme wachsen, sobald das Element im Blick ist */
+html.js:not(.ruhig) .el .balken i,html.js:not(.ruhig) .el .spanne{transition:transform 1.2s var(--sanft) .45s}
+html.js:not(.ruhig) .el:not(.da) .balken i,html.js:not(.ruhig) .el:not(.da) .spanne{transform:scaleX(0)}
+html.js:not(.ruhig) .el .saeule{transition:transform 1s var(--sanft);transition-delay:calc(.35s + var(--j) * 80ms)}
+html.js:not(.ruhig) .el:not(.da) .saeule{transform:scaleY(0)}
+html.js:not(.ruhig) .el .saeule em{transition:opacity .6s ease;transition-delay:calc(.9s + var(--j) * 80ms)}
+html.js:not(.ruhig) .el:not(.da) .saeule em{opacity:0}
+html.js:not(.ruhig) .el .marke-p{transition:opacity .5s ease,transform .7s var(--sanft);transition-delay:calc(1s + var(--j) * 150ms)}
+html.js:not(.ruhig) .el:not(.da) .marke-p{opacity:0;transform:scale(.3)}
+html.js:not(.ruhig) .el .ring .bogen{transition:stroke-dashoffset 1.8s var(--sanft) .5s}
+html.js:not(.ruhig) .el:not(.da) .ring .bogen{stroke-dashoffset:326.73}
+html.js:not(.ruhig) .el .zweit,html.js:not(.ruhig) .el .schwebe{transition:opacity .9s var(--sanft),transform .9s var(--sanft);transition-delay:.7s}
+html.js:not(.ruhig) .el:not(.da) .zweit{opacity:0;transform:translateY(36px)}
+html.js:not(.ruhig) .el:not(.da) .schwebe{opacity:0;transform:translateY(24px) scale(.96)}
+html.js:not(.ruhig) .el .s-datei{transition-delay:1.15s}
+html.js:not(.ruhig) .held .karte{animation:auftritt 1.3s var(--sanft) .25s both}
+html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s both}
+@keyframes auftritt{from{clip-path:inset(100% 0 0 0 round 22px)}to{clip-path:inset(0 0 0 0 round 22px)}}
+@keyframes ruhe{from{transform:scale(1.06)}to{transform:none}}
 
+@media (max-width:1180px){
+  .s-foto{right:16px}
+  .s-datei{left:16px}
+}
 @media (max-width:980px){
   .nav-links{display:none}
-  .zeile,.zeile.um{grid-template-columns:1fr;gap:36px;padding-top:96px}
+  .zeile,.zeile.um{grid-template-columns:1fr;gap:40px;padding-top:104px}
   .zeile.um .text{order:0}
   .extras{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .zahlen{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .zahl:nth-child(3){border-left:0}
-  .zahl:nth-child(n+3){border-top:1px solid var(--line)}
-  .handy{right:-8px}
+  .zahlen{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+  .held-kacheln{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:700px){
   .wrap,.nav-in{padding:0 20px}
@@ -180,20 +351,62 @@ html.js:not(.ruhig) .geraete .handy{animation:hoch 1.1s var(--sanft) .9s both}
   .nav-in{gap:10px}
   .nav .btn{display:none}
   .buehne{padding-top:56px}
-  .geraete{margin-top:44px;padding-bottom:40px}
-  .fenster-kopf{height:28px}
-  .fenster-kopf span{display:none}
-  .handy{width:34%;right:-6px;padding:6px;border-radius:26px}
-  .handy img{border-radius:21px}
-  .zahl{padding:24px 18px}
+  .btn{white-space:normal;height:auto;min-height:48px;padding:12px 22px;line-height:1.25;text-align:center}
+  .held{margin-top:44px}
+  .held-gruss{grid-template-columns:1fr;gap:22px;padding:26px 22px 28px}
+  .ring{width:150px;height:150px;order:-1}
+  .ring-mitte b{font-size:42px}
+  .ring-mitte b small{font-size:17px}
+  .ring-mitte > span{font-size:12.5px;margin-top:4px}
+  .held-satz{font-size:16px}
+  .held-kacheln{gap:10px;padding:14px}
+  .kachel{padding:16px 14px 16px}
+  .kachel p{font-size:15px}
+  .kachel span{font-size:13px}
+  .schwebe{padding:10px 14px 10px 10px;gap:10px}
+  .schwebe .rund{width:32px;height:32px;font-size:16px}
+  .schwebe b{font-size:14px}
+  .s-foto{right:10px}
+  .s-datei{left:10px}
+  .innen{padding:22px 18px 24px}
+  .k-titel{font-size:19px}
+  .k-kopf{flex-direction:column;gap:10px}
+  .zweit{width:auto;margin:-28px 12px 0 12px;padding:18px 18px 20px}
+  .zweit.links{margin:-28px 12px 0 12px}
+  .karte:has(+ .zweit) > .innen{padding-bottom:48px}
+  .fp li{padding:10px 12px;gap:12px}
+  .fp-nr{width:28px;height:28px;font-size:13px}
+  .fp b{font-size:15px}
+  .s-hilfe{flex-wrap:wrap}
+  .s-hilfe .m-btn{margin-left:58px}
+  .preise{grid-template-columns:1fr 1fr}
+  .preise .preis:last-child{grid-column:1/-1}
+  .ul-zahl b{font-size:42px}
+  .kpis{gap:8px}
+  .kpi{padding:12px 12px 14px}
+  .kpi > span{font-size:12.5px}
+  .kpi b{font-size:22px}
+  .kpi p{font-size:11.5px;gap:4px}
+  .kpi p .vw{display:none}
+  .saeulen{gap:6px;height:180px}
+  .achse{gap:6px;font-size:10px}
+  .saeule em{display:none}
+  .saeule.jetzt em{display:block}
+  .weg{grid-template-columns:1fr 1fr}
+  .stufe + .stufe::before{display:none}
+  .stufe:nth-child(3){border-top:1px solid var(--line)}
+  .stufe:nth-child(4){border-top:1px solid transparent}
+  .quoten{display:none}
+  .zahlen{gap:32px 20px;margin-top:88px}
+  .zahl span{font-size:14px}
   .s{padding-top:100px}
-  .zeile p{font-size:17px}
-  .extras{grid-template-columns:1fr;margin-top:88px}
+  .zeile .text > p:not(.nr){font-size:17px}
+  .extras{grid-template-columns:1fr;margin-top:96px}
   .schritte{grid-template-columns:1fr;gap:32px}
-  .schritte::before{left:20px;right:auto;top:20px;bottom:20px;width:1px;height:auto}
-  .schritt{padding-left:64px}
+  .schritte::before{left:22px;right:auto;top:22px;bottom:22px;width:1px;height:auto}
+  .schritt{padding-left:66px}
   .schritt i{position:absolute;left:0;top:0}
-  .schritt h3{margin-top:6px}
+  .schritt h3{margin-top:8px}
   .fragen{grid-template-columns:1fr}
   .fragen summary{padding:20px 22px;font-size:17px}
   .fragen .a{padding:0 22px 22px}
@@ -208,40 +421,58 @@ html.js:not(.ruhig) .geraete .handy{animation:hoch 1.1s var(--sanft) .9s both}
     <a class="logo" href="/" aria-label="FAIRkaufswerkstatt – zur Startseite"><span class="marke"><b>FAIRkaufs</b>WERKSTATT</span><span class="zusatz">Eigentümerdashboard</span></a>
     <nav class="nav-links" aria-label="Seitennavigation"><a href="#einblicke">Einblicke</a><a href="#start">So startest du</a><a href="#fragen">Fragen</a></nav>
     <a class="nav-anmelden" href="https://portal.fairkaufswerkstatt.de/" rel="nofollow">Anmelden</a>
-    <a class="btn btn-p btn-sm" href="https://portal.fairkaufswerkstatt.de/#registrieren" rel="nofollow">Kostenlos registrieren</a>
+    <a class="btn btn-p btn-sm" href="https://portal.fairkaufswerkstatt.de/#registrieren" rel="nofollow">Kostenlos loslegen</a>
   </div>
 </header>
 
 <main>
 <section class="buehne">
   <div class="wrap">
-    <p class="eyebrow">Das Eigentümerdashboard</p>
+    <p class="eyebrow">Dein Eigentümerdashboard</p>
     <h1 data-woerter>Dein Verkauf. <span class="soft">Auf einen Blick.</span></h1>
-    <p class="lead">Fahrplan, Preis, Unterlagen, Inserate, Interessenten und Termine – alles an einem Ort. Du siehst jederzeit, was geschafft ist und was als Nächstes kommt.</p>
+    <p class="lead">Vom ersten Schritt bis zum passenden Käufer: Du weißt jederzeit, wo dein Verkauf steht, was gerade passiert und was als Nächstes ansteht. Und wenn du uns brauchst, sind wir da.</p>
     <div class="cta">
-      <a class="btn btn-p" href="https://portal.fairkaufswerkstatt.de/#registrieren" rel="nofollow">Kostenlos registrieren</a>
-      <a class="btn btn-s" href="https://portal.fairkaufswerkstatt.de/" rel="nofollow">Anmelden</a>
+      <a class="btn btn-p" href="https://portal.fairkaufswerkstatt.de/#registrieren" rel="nofollow">Kostenlos loslegen</a>
+      <a class="btn btn-s" href="https://portal.fairkaufswerkstatt.de/" rel="nofollow">Bereits registriert? Anmelden</a>
     </div>
     <ul class="fakten">
-      <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Konto kostenlos</li>
-      <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Keine Provision, auch nicht für Käufer</li>
-      <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Am Handy und am Laptop</li>
+      <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Kostenloses Konto</li>
+      <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Keine Maklerprovision</li>
+      <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Überall für dich verfügbar</li>
     </ul>
 
-    <div class="geraete">
-      <div class="fenster">
-        <div class="fenster-kopf" aria-hidden="true"><i></i><i></i><i></i><span>portal.fairkaufswerkstatt.de</span></div>
-        <img src="/bilder/dashboard/hero.webp" width="1600" height="963" alt="Übersicht im Eigentümerdashboard: Begrüßung, Ring „71 % vermarktungsfit“, Kacheln zu Daten, Immobilie, Unterlagen und Fotos, darunter der Fahrplan">
+    <figure class="el held" role="img" aria-label="Beispiel aus dem Eigentümerdashboard: Begrüßung, Ring „71 % vermarktungsfit“ und der Stand zu Daten, Immobilie, Unterlagen und Fotos">
+      <div class="karte">
+        <div class="innen">
+          <div class="held-gruss">
+            <div>
+              <p class="k-tint">Dein Eigentümerdashboard</p>
+              <p class="held-hallo">Hallo Frieda, wie schön, dass du da bist!</p>
+              <p class="held-satz">Jetzt geht’s gemeinsam los! Hier machen wir deine Immobilie Schritt für Schritt vermarktungsfit – du siehst jederzeit, was geschafft ist und was als Nächstes kommt.</p>
+              <div class="held-knoepfe"><span class="m-btn dunkel">Weiter: Unterlagen</span><span class="m-btn hell">Termin mit Julija</span></div>
+            </div>
+            <div class="ring">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="spur" cx="60" cy="60" r="52"/><circle class="bogen" cx="60" cy="60" r="52"/></svg>
+              <div class="ring-mitte"><b class="zahl-gross"><span data-zahl="71">71</span><small>%</small></b><span>vermarktungsfit</span></div>
+            </div>
+          </div>
+          <div class="held-kacheln">
+            <div class="kachel fertig"><p>Meine Daten</p><div class="kachel-zeile"><div class="balken"><i style="--w:100%"></i></div><b>100 %</b></div><span>Alles da – danke!</span></div>
+            <div class="kachel"><p>Meine Immobilie</p><div class="kachel-zeile"><div class="balken"><i style="--w:84%"></i></div><b>84 %</b></div><span>Noch 3 Angaben offen</span></div>
+            <div class="kachel"><p>Unterlagen</p><div class="kachel-zeile"><div class="balken"><i style="--w:75%"></i></div><b>75 %</b></div><span>6 von 8 Pflichtunterlagen</span></div>
+            <div class="kachel"><p>Fotos</p><div class="kachel-zeile"><div class="balken"><i style="--w:25%"></i></div><b>25 %</b></div><span>Fototermin ist gebucht</span></div>
+          </div>
+        </div>
       </div>
-      <div class="handy"><img src="/bilder/dashboard/handy.webp" width="480" height="841" alt="Dieselbe Übersicht am Handy"></div>
-    </div>
-    <p class="hinweis">Beispielhafte Darstellung mit einem Beispielverkauf.</p>
+      <div class="schwebe s-foto"><span class="rund"><svg class="sym" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><b>Fototermin bestätigt</b><span>Di, 15.12., 14:30 Uhr</span></div></div>
+      <div class="schwebe s-datei"><span class="rund ok"><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Grundbuchauszug</b><span>automatisch zugeordnet</span></div></div>
+    </figure>
 
     <div class="zahlen" data-reihe>
-      <div class="zahl"><b data-zahl="7">7</b><span>Schritte bis zum Inserat</span></div>
-      <div class="zahl"><b data-zahl="3">3</b><span>Portale: ImmoScout24, Immowelt, Kleinanzeigen</span></div>
-      <div class="zahl"><b data-zahl="46">46</b><span>Vorlagen und Anleitungen</span></div>
-      <div class="zahl"><b data-zahl="1">1</b><span>feste Ansprechpartnerin für deinen Verkauf</span></div>
+      <div class="zahl"><b data-zahl="7">7</b><span>klar strukturierte Schritte bis zur Vermarktung deiner Immobilie.</span></div>
+      <div class="zahl"><b data-zahl="3">3</b><span>große Immobilienportale für die Sichtbarkeit deiner Immobilie.</span></div>
+      <div class="zahl"><b data-zahl="46">46</b><span>Vorlagen und Anleitungen, die dir das Verkaufen leichter machen.</span></div>
+      <div class="zahl"><b data-zahl="1">1</b><span>feste Ansprechpartnerin, die dich und deine Immobilie kennt.</span></div>
     </div>
   </div>
 </section>
@@ -250,90 +481,220 @@ html.js:not(.ruhig) .geraete .handy{animation:hoch 1.1s var(--sanft) .9s both}
   <div class="wrap">
     <div class="kopf">
       <p class="eyebrow">Einblicke</p>
-      <h2 class="h2" data-woerter>So sieht dein Verkauf <span class="soft">von innen aus.</span></h2>
-      <p class="sub">Echte Ansichten aus dem Dashboard, gefüllt mit einem Beispielverkauf.<br>Interessenten erscheinen ohne Klarnamen, bis du sie zu einem Termin einlädst.</p>
+      <h2 class="h2" data-woerter>So fühlt sich Immobilienverkauf mit Durchblick an.</h2>
+      <p class="sub">Ein Immobilienverkauf bringt viele Fragen mit sich. Deshalb haben wir einen Ort geschaffen, an dem du die Antworten findest. Übersichtlich, verständlich und mit allem, was du für deinen Verkauf brauchst.</p>
+      <p class="sub-2">Schau selbst, wie dein Verkauf bei uns aussehen könnte.</p>
     </div>
 
     <div class="zeile">
       <div class="text" data-reihe>
-        <p class="nr">01<em>Übersicht</em></p>
-        <h3>Du weißt immer, wo du stehst.</h3>
-        <p>Ein Ring zeigt, wie vermarktungsfit deine Immobilie ist. Darunter liegt dein Fahrplan: sieben Schritte bis zum Inserat, jeder mit allem, was dazugehört.</p>
+        <p class="nr">01 – Übersicht</p>
+        <h3>Du musst nicht wissen, wie man eine Immobilie verkauft. Dafür hast du uns.</h3>
+        <p>Was ist schon erledigt? Was fehlt noch? Und womit fängst du überhaupt an? Dein persönlicher Verkaufsfahrplan führt dich Schritt für Schritt durch die Vorbereitung deiner Vermarktung.</p>
         <ul class="punkte">
-          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Was geschafft ist und was als Nächstes kommt</li>
-          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Schritt 1 bis 4 laufen parallel, danach geht es der Reihe nach</li>
-          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Termin mit deiner Ansprechpartnerin mit einem Klick</li>
+          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Ein klarer Fahrplan, an dem du dich jederzeit orientieren kannst</li>
+          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Dein Fortschritt jederzeit sichtbar</li>
+          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Persönliche Unterstützung nur einen Klick entfernt</li>
         </ul>
       </div>
-      <figure class="bild" data-wisch="rechts"><img src="/bilder/dashboard/start.webp" width="1200" height="629" loading="lazy" alt="Fahrplan „So geht es weiter“: zwei Schritte erledigt, Unterlagen und Fotos sind dran, das Exposé kommt als Nächstes"></figure>
+      <figure class="el" role="img" aria-label="Beispiel: Fahrplan „So geht es weiter“ mit sieben Schritten, zwei erledigt, Unterlagen und Fotos sind dran, darunter der Knopf für einen Termin mit der Ansprechpartnerin">
+        <div class="karte" data-wisch="rechts">
+          <div class="innen">
+            <div class="k-kopf"><div><p class="k-klein">Dein Fahrplan</p><p class="k-titel">So geht es weiter</p></div><span class="chip ok">2 von 7 erledigt</span></div>
+            <div class="balken fp-balken"><i style="--w:28.6%"></i></div>
+            <ol class="fp">
+              <li class="fertig"><span class="fp-nr"><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Immobiliendaten vervollständigen</b><span>erledigt</span></div></li>
+              <li class="fertig"><span class="fp-nr"><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Preisempfehlung &amp; Strategie</b><span>erledigt</span></div></li>
+              <li class="dran"><span class="fp-nr">3</span><div><b>Unterlagen</b><span>jetzt dran</span><div class="fp-mehr"><p>6 von 8 Pflichtunterlagen liegen vor</p><span class="m-btn dunkel klein">Jetzt öffnen</span></div></div></li>
+              <li class="dran"><span class="fp-nr">4</span><div><b>Fotos</b><span>jetzt dran · Fototermin am 15.12.</span></div></li>
+              <li><span class="fp-nr">5</span><div><b>Exposé</b><span>als Nächstes</span></div></li>
+              <li class="spaeter"><span class="fp-nr">6</span><div><b>Besichtigungstermine anbieten</b><span>später</span></div></li>
+              <li class="spaeter"><span class="fp-nr">7</span><div><b>Online gehen</b><span>später</span></div></li>
+            </ol>
+          </div>
+        </div>
+        <div class="zweit links s-hilfe"><span class="avatar">J</span><div><b>Fragen zu deinem Verkauf?</b><span>Deine Ansprechpartnerin Julija</span></div><span class="m-btn dunkel klein">Termin buchen</span></div>
+      </figure>
     </div>
 
     <div class="zeile um">
       <div class="text" data-reihe>
-        <p class="nr">02<em>Preis &amp; Bewertung</em></p>
-        <h3>Ein Preis, den du begründen kannst.</h3>
-        <p>Unsere Preisempfehlung mit Einschätzung und den Angeboten, die Interessenten gerade sonst sehen. Du entscheidest, zu welchem Preis du startest – wir sagen dir offen, wenn er nicht zum Markt passt.</p>
+        <p class="nr">02 – Preis &amp; Bewertung</p>
+        <h3>Dein Bauchgefühl ist wichtig. Die richtigen Zahlen auch.</h3>
+        <p>Was ist deine Immobilie wirklich wert? Und mit welchem Preis solltest du an den Markt gehen? Wir geben dir eine fundierte Einschätzung, zeigen dir vergleichbare Immobilienangebote und sprechen offen mit dir darüber, was realistisch ist. Entscheiden darfst du selbst.</p>
         <ul class="punkte">
-          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Marktwert und empfohlener Startpreis</li>
-          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Konkurrenzanalyse aus deiner Umgebung</li>
-          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Deinen Wunschpreis speichern und prüfen lassen</li>
+          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Eine nachvollziehbare Preisempfehlung</li>
+          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Ein Blick auf vergleichbare Angebote in deiner Umgebung</li>
+          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Eine ehrliche Einschätzung deines Wunschpreises</li>
         </ul>
       </div>
-      <figure class="bild" data-wisch="unten"><img src="/bilder/dashboard/wert.webp" width="1200" height="613" loading="lazy" alt="Preis und Bewertung mit Preisempfehlung, Wunschpreis und Einschätzung"></figure>
+      <figure class="el" role="img" aria-label="Beispiel: Preisempfehlung mit Marktwert 455.000 €, empfohlenem Startpreis 465.000 € und Wunschpreis 480.000 €, dazu drei vergleichbare Angebote aus der Umgebung">
+        <div class="karte salbei" data-wisch="unten">
+          <div class="innen">
+            <div class="k-kopf"><div><p class="k-klein">Preis &amp; Bewertung</p><p class="k-titel">Unsere Preisempfehlung</p></div><span class="chip ok">freigegeben</span></div>
+            <div class="kurz"><span class="rund"><svg class="sym" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><div><p>Kurz gesagt</p><p>Deine Immobilie ist ca. 455.000 € wert. Wir empfehlen, mit 465.000 € zu starten.</p></div></div>
+            <div class="preise">
+              <div class="preis"><span><i style="background:var(--ink)"></i>Marktwert</span><b class="zahl-gross">455.000 €</b></div>
+              <div class="preis"><span><i style="background:var(--tint)"></i>Startpreis</span><b class="zahl-gross">465.000 €</b></div>
+              <div class="preis"><span><i style="background:var(--butter-2)"></i>Dein Wunschpreis</span><b class="zahl-gross">480.000 €</b></div>
+            </div>
+            <div class="skala" aria-hidden="true">
+              <div class="spanne" style="left:21.4%;width:50%"></div>
+              <span class="marke-p" style="left:35.7%;background:var(--ink);--j:0"></span>
+              <span class="marke-p" style="left:50%;background:var(--tint);--j:1"></span>
+              <span class="marke-p" style="left:71.4%;background:var(--butter-2);--j:2"></span>
+            </div>
+            <div class="skala-text"><span>430.000 €</span><span>Spanne 445.000–480.000 €</span><span>500.000 €</span></div>
+            <p class="einsch"><b>Unsere Einschätzung:</b> Start leicht über Marktwert, Zielgruppe Familien. Dein Wunschpreis liegt <span class="chip gelb">5 % über Marktwert</span></p>
+          </div>
+        </div>
+        <div class="zweit">
+          <p class="zweit-titel">Vergleichbare Angebote in der Umgebung</p>
+          <ul class="vergleich">
+            <li><b>Einfamilienhaus, Nachbarort</b><em>499.000 €</em><span>130 m² · größerer Garten</span><small>3.838 €/m²</small></li>
+            <li><b>Doppelhaushälfte, 2,1 km</b><em>475.000 €</em><span>136 m² · Baujahr 1998</span><small>3.493 €/m²</small></li>
+            <li><b>Reihenendhaus, 1,4 km</b><em>449.000 €</em><span>121 m² · ohne Keller</span><small>3.711 €/m²</small></li>
+          </ul>
+        </div>
+      </figure>
     </div>
 
     <div class="zeile">
       <div class="text" data-reihe>
-        <p class="nr">03<em>Unterlagen</em></p>
-        <h3>Hochladen. Wir ordnen zu.</h3>
-        <p>Lad deine Dateien einfach hoch – wir lesen den Inhalt und legen jede Datei bei der passenden Unterlage ab. Was noch fehlt, siehst du auf einen Blick.</p>
+        <p class="nr">03 – Unterlagen</p>
+        <h3>Papierkram gehört dazu. Chaos nicht.</h3>
+        <p>Du lädst deine Unterlagen hoch, wir bringen Ordnung rein. Dein Dashboard zeigt dir, was bereits vollständig ist und was du noch brauchst. So behältst du selbst beim Papierkram den Überblick.</p>
         <ul class="punkte">
-          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Pflichtunterlagen mit Fortschritt</li>
-          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Bevor Interessenten etwas sehen, schwärzen wir persönliche Angaben</li>
-          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Deine Dateien liegen verschlüsselt bei uns</li>
+          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Automatische Zuordnung deiner Dokumente</li>
+          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Fehlende Unterlagen sofort erkennen</li>
+          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Persönliche Daten bleiben geschützt</li>
         </ul>
       </div>
-      <figure class="bild" data-wisch="links"><img src="/bilder/dashboard/docs.webp" width="1200" height="613" loading="lazy" alt="Unterlagen: 8 von 8 Pflichtunterlagen liegen vor, automatisch zugeordnet"></figure>
+      <figure class="el" role="img" aria-label="Beispiel: 6 von 8 Pflichtunterlagen liegen vor, der Grundbuchauszug wurde automatisch zugeordnet, Wohnflächenberechnung und Baubeschreibung fehlen noch; für Interessenten sind persönliche Angaben geschwärzt">
+        <div class="karte" data-wisch="links">
+          <div class="innen">
+            <div class="k-kopf"><div><p class="k-klein">Unterlagen</p><p class="k-titel">Pflichtunterlagen</p></div><span class="chip gelb">2 fehlen noch</span></div>
+            <div class="ul-zahl"><b class="zahl-gross"><span data-zahl="6">6</span> von 8</b><span>liegen vor</span></div>
+            <div class="balken salbei ul-balken"><i style="--w:75%"></i></div>
+            <ul class="dok">
+              <li><div><b>Grundbuchauszug</b><small><svg class="sym" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>grundbuch_scan.pdf · automatisch zugeordnet</small></div><span class="chip ok">Liegt vor</span></li>
+              <li><div><b>Flurkarte / Liegenschaftskarte</b></div><span class="chip ok">Liegt vor</span></li>
+              <li><div><b>Energieausweis</b></div><span class="chip ok">Liegt vor</span></li>
+              <li><div><b>Grundrisse</b></div><span class="chip ok">Liegt vor</span></li>
+              <li><div><b>Auszug aus dem Baulastenverzeichnis</b></div><span class="chip ok">Liegt vor</span></li>
+              <li><div><b>Auskunft aus dem Altlastenkataster</b></div><span class="chip ok">Liegt vor</span></li>
+              <li><div><b>Wohnflächenberechnung</b></div><span class="chip gelb">Noch offen</span></li>
+              <li><div><b>Baubeschreibung / Baugenehmigung</b></div><span class="chip gelb">Noch offen</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="zweit">
+          <p class="zweit-titel">So sehen Interessenten den Grundbuchauszug</p>
+          <div class="geschwaerzt">
+            <div>Eigentümer <i style="width:46%"></i></div>
+            <div>geboren am <i style="width:28%"></i></div>
+            <div>Abteilung III <i style="width:52%"></i></div>
+          </div>
+          <p class="schutz"><svg class="sym" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Geschwärzt – das Original bleibt sicher bei uns.</p>
+        </div>
+      </figure>
     </div>
 
     <div class="zeile um">
       <div class="text" data-reihe>
-        <p class="nr">04<em>Inserat &amp; Zahlen</em></p>
-        <h3>Jede Woche schwarz auf weiß.</h3>
-        <p>Dein Inserat läuft auf ImmoScout24, Immowelt und Kleinanzeigen. Wir tragen die Klickzahlen jede Woche ein – Aufrufe, Merklisten und Anfragen, je Portal und im Verlauf.</p>
+        <p class="nr">04 – Inserat &amp; Zahlen</p>
+        <h3>Du sollst nicht hoffen, dass deine Immobilie gut ankommt. Du sollst es wissen.</h3>
+        <p>Wie oft wird dein Inserat angesehen? Wie viele Menschen merken sich deine Immobilie? Und wie entwickeln sich die Anfragen? Jede Woche bekommst du einen Einblick, wie deine Immobilie am Markt ankommt.</p>
         <ul class="punkte">
-          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Woche für Woche, von Freitag bis Freitag</li>
-          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Immer mit dem Vergleich zur Vorwoche</li>
-          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Alle drei Portale in einem Bild</li>
+          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Alle drei Immobilienportale zentral im Blick</li>
+          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Aufrufe, Merklisten und Anfragen auf einen Blick</li>
+          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Wöchentliche Auswertung mit direktem Vergleich zur Vorwoche</li>
         </ul>
       </div>
-      <figure class="bild" data-wisch="oben"><img src="/bilder/dashboard/marketing.webp" width="1200" height="765" loading="lazy" alt="Klickzahlen: Aufrufe, Merklisten und Anfragen je Woche und je Portal"></figure>
+      <figure class="el" role="img" aria-label="Beispiel: Klickzahlen der letzten Woche – 2.751 Aufrufe (plus 8 %), 78 Merklisten (plus 10 %), 5 Anfragen (plus 25 %) –, Aufrufe je Woche über acht Wochen nach ImmoScout24, Immowelt und Kleinanzeigen sowie die Summen je Portal">
+        <div class="karte" data-wisch="oben">
+          <div class="innen">
+            <div class="k-kopf"><div><p class="k-klein">Inserat &amp; Zahlen</p><p class="k-titel">Klickzahlen</p></div><span class="chip">Woche 04.12.–11.12.</span></div>
+            <div class="kpis">
+              <div class="kpi"><span>Aufrufe</span><b class="zahl-gross" data-zahl="2751">2.751</b><p><span class="plus">↑ 8 %</span><span class="vw">zur Vorwoche</span></p></div>
+              <div class="kpi"><span>Merklisten</span><b class="zahl-gross" data-zahl="78">78</b><p><span class="plus">↑ 10 %</span><span class="vw">zur Vorwoche</span></p></div>
+              <div class="kpi"><span>Anfragen</span><b class="zahl-gross" data-zahl="5">5</b><p><span class="plus">↑ 25 %</span><span class="vw">zur Vorwoche</span></p></div>
+            </div>
+            <div class="diagramm-kopf"><b>Aufrufe je Woche</b><div class="legende"><span><i style="background:var(--is24)"></i>ImmoScout24</span><span><i style="background:var(--iw)"></i>Immowelt</span><span><i style="background:var(--ka)"></i>Kleinanzeigen</span></div></div>
+            <div class="saeulen" aria-hidden="true">
+              <div class="saeule" style="--h:69.4%;--j:0"><i class="is" style="flex:1002"></i><i class="iw" style="flex:379"></i><i class="ka" style="flex:702"></i><em>2.083</em></div>
+              <div class="saeule" style="--h:64.1%;--j:1"><i class="is" style="flex:924"></i><i class="iw" style="flex:350"></i><i class="ka" style="flex:648"></i><em>1.922</em></div>
+              <div class="saeule" style="--h:62.3%;--j:2"><i class="is" style="flex:899"></i><i class="iw" style="flex:340"></i><i class="ka" style="flex:630"></i><em>1.869</em></div>
+              <div class="saeule" style="--h:65.9%;--j:3"><i class="is" style="flex:950"></i><i class="iw" style="flex:360"></i><i class="ka" style="flex:666"></i><em>1.976</em></div>
+              <div class="saeule" style="--h:71.2%;--j:4"><i class="is" style="flex:1027"></i><i class="iw" style="flex:389"></i><i class="ka" style="flex:720"></i><em>2.136</em></div>
+              <div class="saeule" style="--h:78.3%;--j:5"><i class="is" style="flex:1130"></i><i class="iw" style="flex:428"></i><i class="ka" style="flex:791"></i><em>2.349</em></div>
+              <div class="saeule" style="--h:84.5%;--j:6"><i class="is" style="flex:1220"></i><i class="iw" style="flex:462"></i><i class="ka" style="flex:854"></i><em>2.536</em></div>
+              <div class="saeule jetzt" style="--h:91.7%;--j:7"><i class="is" style="flex:1323"></i><i class="iw" style="flex:501"></i><i class="ka" style="flex:927"></i><em>2.751</em></div>
+            </div>
+            <div class="achse" aria-hidden="true"><span>23.10.</span><span>30.10.</span><span>06.11.</span><span>13.11.</span><span>20.11.</span><span>27.11.</span><span>04.12.</span><span>11.12.</span></div>
+          </div>
+        </div>
+        <div class="zweit links">
+          <p class="zweit-titel">Nach Portal, seit Start</p>
+          <div class="portale">
+            <div class="portal"><div class="portal-kopf"><span><i style="background:var(--is24)"></i>ImmoScout24</span><span>10.858 Aufrufe · 22 Anfragen</span></div><div class="balken"><i style="--w:100%;background:var(--is24)"></i></div></div>
+            <div class="portal"><div class="portal-kopf"><span><i style="background:var(--ka)"></i>Kleinanzeigen</span><span>7.626 Aufrufe · 10 Anfragen</span></div><div class="balken"><i style="--w:70.2%;background:var(--ka)"></i></div></div>
+            <div class="portal"><div class="portal-kopf"><span><i style="background:var(--iw)"></i>Immowelt</span><span>4.106 Aufrufe · 10 Anfragen</span></div><div class="balken"><i style="--w:37.8%;background:var(--iw)"></i></div></div>
+          </div>
+        </div>
+      </figure>
     </div>
 
     <div class="zeile">
       <div class="text" data-reihe>
-        <p class="nr">05<em>Interessenten</em></p>
-        <h3>Wer kommt, wer bleibt – und warum.</h3>
-        <p>Von der ersten Anfrage über die Besichtigung bis zur Rückmeldung: Du siehst, wie es bei jedem Interessenten weitergeht, und liest die Gründe, wenn jemand absagt.</p>
+        <p class="nr">05 – Interessenten</p>
+        <h3>Viele Anfragen sind schön. Die richtigen Interessenten sind besser.</h3>
+        <p>Wer interessiert sich für deine Immobilie? Wer hat sie bereits besichtigt? Wer möchte den nächsten Schritt gehen? Und warum hat sich jemand dagegen entschieden? Du kannst den Weg jedes Interessenten nachvollziehen und weißt, wie konkret das Kaufinteresse ist.</p>
         <ul class="punkte">
-          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Check-in per QR-Code an der Tür</li>
-          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Feedbackbogen nach jeder Besichtigung</li>
-          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Ohne Klarnamen, bis du jemanden einlädst</li>
+          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Jede Anfrage und jeder Interessentenstatus im Blick</li>
+          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Einfacher Check-in bei Besichtigungen per QR-Code</li>
+          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Wertvolles Feedback nach jeder Besichtigung</li>
         </ul>
       </div>
-      <figure class="bild" data-wisch="rechts"><img src="/bilder/dashboard/leads.webp" width="1200" height="633" loading="lazy" alt="Interessenten: Anfragen, Interessierte und Absagen, Weg vom ersten Kontakt zum Interesse"></figure>
+      <figure class="el" role="img" aria-label="Beispiel: Weg der Interessenten – 42 Anfragen, 4 mit Besichtigungstermin, 4 besichtigt, 3 interessiert –, Liste mit Status je Interessent und eine Rückmeldung nach der Besichtigung">
+        <div class="karte" data-wisch="rechts">
+          <div class="innen">
+            <div class="k-kopf"><div><p class="k-klein">Interessenten</p><p class="k-titel">Vom ersten Kontakt zum Interesse</p></div><span class="chip">+5 seit letzter Woche</span></div>
+            <div class="weg">
+              <div class="stufe"><b class="zahl-gross" data-zahl="42">42</b><span>Anfragen</span></div>
+              <div class="stufe"><b class="zahl-gross">4</b><span>mit Besichtigungs­termin</span></div>
+              <div class="stufe"><b class="zahl-gross">4</b><span>besichtigt, per QR-Code eingecheckt</span></div>
+              <div class="stufe letzte"><b class="zahl-gross">3</b><span>interessiert</span></div>
+            </div>
+            <div class="quoten"><span>10 % der Anfragen führen zu einem Termin</span><span>alle waren bei der Besichtigung</span><span>75 % der Besichtigten sind interessiert</span></div>
+            <ul class="leute">
+              <li><span class="punkt">1</span><div><b>Interessent 1</b><small><svg class="sym" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2M20 14v6h-4M14 18v2"/></svg>Besichtigt am 05.12., eingecheckt 14:02 Uhr</small></div><span class="chip ok">Interessiert</span></li>
+              <li><span class="punkt">2</span><div><b>Interessent 2</b><small>Möchte ein Angebot abgeben</small></div><span class="chip ok">Interessiert</span></li>
+              <li><span class="punkt">3</span><div><b>Interessent 3</b><small>Rückmeldung nach der Besichtigung liegt vor</small></div><span class="chip">Nicht interessiert</span></li>
+              <li><span class="punkt">4</span><div><b>Interessent 4</b><small>Besichtigung am 14.12.</small></div><span class="chip gelb">Steht noch aus</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="zweit">
+          <p class="k-klein">Feedback nach der Besichtigung · Interessent 3</p>
+          <p class="fb-frage">Was hat dir gefallen?</p>
+          <p class="fb-antwort">Die hellen Räume und der neue Garten.</p>
+          <p class="fb-frage">Warum passt es für dich nicht?</p>
+          <p class="fb-antwort">Uns fehlt ein drittes Kinderzimmer.</p>
+        </div>
+      </figure>
     </div>
 
     <div class="extras" data-reihe>
       <p class="extras-titel">Und außerdem</p>
       <div class="extra"><svg class="sym" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
-        <h4>Exposé freigeben</h4><p>Du siehst jeden Entwurf und gibst ihn frei. Erst dann sehen ihn Interessenten.</p></div>
+        <h4>Deine Immobilie. Dein Okay.</h4><p>Du entscheidest, wann dein Exposé bereit für die Öffentlichkeit ist. Ohne deine Freigabe geht es nicht raus.</p></div>
       <div class="extra"><svg class="sym" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-        <h4>Termine</h4><p>Besichtigungen, Beratungen, Fototermin und Laufzeiten in einem Kalender.</p></div>
+        <h4>Alles hat seinen Termin.</h4><p>Ob Beratung, Fototermin oder Besichtigung – dein Verkauf hat seinen eigenen Kalender.</p></div>
       <div class="extra"><svg class="sym" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
-        <h4>Fragen beantworten</h4><p>Fragen von Interessenten beantwortest du ohne Namen und Kontaktdaten – alles läuft über die Plattform.</p></div>
+        <h4>Kurze Wege für offene Fragen.</h4><p>Beantworte Fragen von Interessenten direkt über dein Dashboard, ohne deine privaten Kontaktdaten preiszugeben.</p></div>
       <div class="extra"><svg class="sym" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-        <h4>Vorlagen</h4><p>46 Unterlagen und Anleitungen, zugeschnitten auf private Eigentümer.</p></div>
+        <h4>Du musst das Rad nicht neu erfinden.</h4><p>Mit 46 Vorlagen und Anleitungen geben wir dir das passende Werkzeug für deinen Immobilienverkauf an die Hand.</p></div>
     </div>
   </div>
 </section>
@@ -342,12 +703,13 @@ html.js:not(.ruhig) .geraete .handy{animation:hoch 1.1s var(--sanft) .9s both}
   <div class="wrap">
     <div class="kopf">
       <p class="eyebrow">So startest du</p>
-      <h2 class="h2" data-woerter>Drei Schritte. <span class="soft">Der erste kostet nichts.</span></h2>
+      <h2 class="h2" data-woerter>Einfach mal anfangen. <span class="soft">Ganz ohne Verpflichtungen.</span></h2>
+      <p class="sub">Du musst heute noch keine Entscheidung über deinen Immobilienverkauf treffen. Lern uns und dein Dashboard erst einmal kennen.</p>
     </div>
     <div class="schritte" data-reihe>
-      <div class="schritt"><i>1</i><h3>Konto anlegen</h3><p>In drei kurzen Schritten, mit deiner E-Mail-Adresse. Das Konto kostet nichts und verpflichtet zu nichts.</p></div>
-      <div class="schritt"><i>2</i><h3>Immobilie beschreiben</h3><p>Deine Daten und deine Immobilie trägst du in Ruhe ein – daraus entsteht später dein Exposé. Die kostenlosen Vorlagen kannst du sofort laden.</p></div>
-      <div class="schritt"><i>3</i><h3>Werkbank wählen</h3><p>Wenn du so weit bist, buchst du deine Werkbank zum Festpreis ab 199 €. Dann schalten wir Unterlagen, Fotos, Exposé, Inserat, Interessenten und Termine frei.</p></div>
+      <div class="schritt"><i>01</i><h3>Erstelle dein kostenloses Konto.</h3><p>Entdecke deinen persönlichen Verkaufsbereich. Ohne Kosten und ohne Verpflichtungen.</p></div>
+      <div class="schritt"><i>02</i><h3>Erzähl uns von deiner Immobilie.</h3><p>Trag die ersten Informationen zu deiner Immobilie ein – ganz in deinem Tempo. Unsere kostenlosen Vorlagen stehen dir schon jetzt zur Verfügung.</p></div>
+      <div class="schritt"><i>03</i><h3>Wenn du bereit bist, sind wir es auch.</h3><p>Wähle die Werkbank, die zu dir und deinem Verkauf passt. Zum transparenten Festpreis ab 199 €. Ohne Maklerprovision. Weder für dich noch für deinen Käufer.</p></div>
     </div>
   </div>
 </section>
@@ -355,27 +717,26 @@ html.js:not(.ruhig) .geraete .handy{animation:hoch 1.1s var(--sanft) .9s both}
 <section class="s" id="fragen">
   <div class="wrap">
     <div class="kopf">
-      <p class="eyebrow">Fragen</p>
-      <h2 class="h2" data-woerter>Kurz beantwortet.</h2>
+      <h2 class="h2" data-woerter>Gut zu wissen. <span class="soft">Weil Vertrauen mit Antworten beginnt.</span></h2>
     </div>
     <div class="fragen">
-      <details><summary>Was kostet das Dashboard?</summary><p class="a">Das Konto kostet nichts. Mit allen Funktionen steckt das Dashboard in jeder Werkbank – ab 199 € zum Festpreis, ohne Provision. Auch Käufer zahlen bei uns keine Provision.</p></details>
-      <details><summary>Muss ich etwas installieren?</summary><p class="a">Nein. Das Dashboard läuft im Browser, am Handy genauso wie am Laptop.</p></details>
-      <details><summary>Wer sieht meine Daten und Unterlagen?</summary><p class="a">Du und wir. Bevor Interessenten eine Unterlage sehen, schwärzen wir Namen, Geburtsdaten, Bank- und Belastungsangaben sowie Daten Dritter. Das Original bleibt sicher bei uns.</p></details>
-      <details><summary>Kann ich mich erst einmal umsehen?</summary><p class="a">Ja. Nach der Registrierung siehst du deine Übersicht, beschreibst deine Immobilie und lädst die kostenlosen Vorlagen. Alles Weitere schalten wir frei, sobald du eine Werkbank buchst.</p></details>
+      <details><summary>Was kostet mich das Eigentümerdashboard?</summary><p class="a">Das Kennenlernen kostet dich keinen Cent. Dein Konto ist kostenlos. Sobald du mit deinem Verkauf richtig loslegen möchtest, stehen dir mit deiner Werkbank ab 199 € alle Dashboard-Funktionen zur Verfügung. Keine prozentuale Maklerprovision, sondern ein klarer Festpreis.</p></details>
+      <details><summary>Muss ich technisch fit sein?</summary><p class="a">Überhaupt nicht. Du brauchst weder eine App noch ein besonderes Programm. Dein Dashboard funktioniert ganz einfach im Browser – am Handy, Tablet oder Laptop.</p></details>
+      <details><summary>Was passiert mit meinen persönlichen Daten?</summary><p class="a">Deine privaten Daten sollen auch privat bleiben. Deshalb schützen wir deine Unterlagen und schwärzen sensible Angaben, bevor Interessenten diese zu sehen bekommen.</p></details>
+      <details><summary>Kann ich mich erst einmal unverbindlich umschauen?</summary><p class="a">Na klar! Genau dafür gibt es das kostenlose Konto. Schau dich um, lern deinen Verkaufsbereich kennen und entscheide ganz in Ruhe, wann du den nächsten Schritt machen möchtest.</p></details>
     </div>
   </div>
 </section>
 
 <div class="wrap">
   <section class="schluss">
-    <h2 class="h2" data-woerter>Schau dich in Ruhe um. <span class="soft">Verkaufen kannst du später.</span></h2>
-    <p class="sub">Das Konto kostet nichts. Eine Werkbank buchst du erst, wenn du so weit bist.</p>
+    <h2 class="h2" data-woerter>Dein Immobilienverkauf darf sich auch gut anfühlen.</h2>
+    <p class="sub">Selbst verkaufen bedeutet bei uns nicht, auf dich allein gestellt zu sein. Du behältst die Entscheidungen, wir geben dir das Werkzeug, das Wissen und die persönliche Unterstützung dazu.</p>
+    <p class="sub">Lern dein Eigentümerdashboard kennen. Kostenlos, unverbindlich und ganz in deinem Tempo.</p>
     <div class="cta">
-      <a class="btn btn-p" href="https://portal.fairkaufswerkstatt.de/#registrieren" rel="nofollow">Kostenlos registrieren</a>
-      <a class="btn btn-s" href="https://portal.fairkaufswerkstatt.de/" rel="nofollow">Anmelden</a>
+      <a class="btn btn-p" href="https://portal.fairkaufswerkstatt.de/#registrieren" rel="nofollow">Jetzt mein kostenloses Dashboard entdecken</a>
     </div>
-    <p class="schluss-wege">Lieber erst reden? <a href="/kontakt/">Kostenloses Erstgespräch</a></p>
+    <p class="schluss-wege">Lieber erst mal miteinander reden? Sehr gerne. <a href="/kontakt/">Kostenloses Erstgespräch vereinbaren</a></p>
   </section>
 </div>
 </main>
@@ -417,7 +778,7 @@ html.js:not(.ruhig) .geraete .handy{animation:hoch 1.1s var(--sanft) .9s both}
   // Zahlen zählen hoch
   function hochzaehlen(el){
     var ziel = +el.getAttribute("data-zahl"), start = performance.now(), dauer = 1300;
-    if(ruhig || ziel < 2){ el.textContent = ziel; return; }
+    if(ruhig || ziel < 2){ el.textContent = ziel.toLocaleString("de-DE"); return; }
     (function schritt(jetzt){
       var p = Math.min(1, (jetzt - start) / dauer), e = 1 - Math.pow(1 - p, 3);
       el.textContent = Math.round(ziel * e).toLocaleString("de-DE");
@@ -426,25 +787,32 @@ html.js:not(.ruhig) .geraete .handy{animation:hoch 1.1s var(--sanft) .9s both}
   }
 
   // Sichtbar werden: einmal gezeigt, bleibt es stehen
-  var beob = "IntersectionObserver" in window ? new IntersectionObserver(function(eintraege){
-    eintraege.forEach(function(e){
-      if(!e.isIntersecting) return;
-      e.target.classList.add("da"); beob.unobserve(e.target);
-      e.target.querySelectorAll("[data-zahl]").forEach(hochzaehlen);
-    });
-  }, {rootMargin:"0px 0px -12% 0px", threshold:.15}) : null;
+  function beobachter(optionen){
+    return "IntersectionObserver" in window ? new IntersectionObserver(function(eintraege, b){
+      eintraege.forEach(function(e){
+        if(!e.isIntersecting) return;
+        e.target.classList.add("da"); b.unobserve(e.target);
+        e.target.querySelectorAll("[data-zahl]").forEach(hochzaehlen);
+      });
+    }, optionen) : null;
+  }
+  var texte = beobachter({rootMargin:"0px 0px -12% 0px", threshold:.15});
+  var elemente = beobachter({rootMargin:"0px 0px -18% 0px", threshold:.3});
   document.querySelectorAll("[data-woerter],[data-reihe]").forEach(function(el){
-    if(beob && !ruhig) beob.observe(el); else el.classList.add("da");
+    if(texte && !ruhig) texte.observe(el); else el.classList.add("da");
+  });
+  document.querySelectorAll(".el").forEach(function(el){
+    if(elemente && !ruhig) elemente.observe(el); else el.classList.add("da");
   });
 
-  // Bilder: wischen beim Scrollen aus wechselnden Richtungen auf, leicht herangezoomt → ruhig
-  var bilder = Array.prototype.slice.call(document.querySelectorAll(".bild[data-wisch]"));
-  if(ruhig || !bilder.length){ return; }
-  var stand = bilder.map(function(){ return 0; }), laeuft = false;
+  // Karten: wischen beim Scrollen aus wechselnden Richtungen auf, Inhalt leicht herangezoomt → ruhig
+  var karten = Array.prototype.slice.call(document.querySelectorAll("[data-wisch]"));
+  if(ruhig || !karten.length){ return; }
+  var stand = karten.map(function(){ return 0; }), laeuft = false;
   function zeichnen(){
     laeuft = false;
     var vh = innerHeight;
-    bilder.forEach(function(b, i){
+    karten.forEach(function(b, i){
       if(stand[i] >= 1) return;
       var r = b.getBoundingClientRect();
       var p = Math.max(0, Math.min(1, (vh * .96 - r.top) / (vh * .52)));
@@ -453,8 +821,8 @@ html.js:not(.ruhig) .geraete .handy{animation:hoch 1.1s var(--sanft) .9s both}
       var e = 1 - Math.pow(1 - p, 3), rest = ((1 - e) * 100).toFixed(2) + "%";
       var richtung = b.getAttribute("data-wisch");
       var inset = richtung === "links" ? "0 " + rest + " 0 0" : richtung === "rechts" ? "0 0 0 " + rest : richtung === "unten" ? rest + " 0 0 0" : "0 0 " + rest + " 0";
-      b.style.clipPath = "inset(" + inset + " round 16px)";
-      b.firstElementChild.style.transform = "scale(" + (1.08 - .08 * e).toFixed(4) + ")";
+      b.style.clipPath = "inset(" + inset + " round 22px)";
+      b.firstElementChild.style.transform = "scale(" + (1.06 - .06 * e).toFixed(4) + ")";
       if(p >= 1){ b.style.clipPath = "none"; b.firstElementChild.style.transform = "none"; }
     });
   }

@@ -83,6 +83,7 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 .karte.salbei{background:var(--sage-soft);border-color:transparent}
 .innen{padding:30px 32px 32px;transform-origin:50% 50%}
 .zweit{position:relative;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--schatten-2);padding:22px 24px 24px;margin:-44px 0 0 auto;width:min(82%,440px)}
+.zweit.breit{width:88%;padding:18px 20px 18px}
 .zweit.links{margin-left:0;margin-right:auto}
 .karte:has(+ .zweit) > .innen{padding-bottom:72px}
 .k-kopf{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
@@ -92,6 +93,7 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--paper-2);font-size:13px;font-weight:500;color:var(--ink-2);white-space:nowrap;line-height:1.3}
 .chip.ok{background:var(--sage-soft);color:var(--sage-deep)}
 .karte.salbei .chip.ok{background:#fff}
+.karte.salbei .box .chip.ok{background:var(--sage-soft)}
 .chip.gelb{background:var(--butter);color:var(--ink)}
 .chip .sym{font-size:13px}
 .balken{height:8px;border-radius:99px;background:var(--paper-2);overflow:hidden}
@@ -156,29 +158,64 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 .s-hilfe div span{display:block;font-size:14px;color:var(--ink-2)}
 .s-hilfe .m-btn{margin-left:auto}
 
-/* 02 Preis */
-.kurz{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:16px;padding:18px 20px;margin-top:20px}
-.kurz .rund{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--butter);font-size:20px;flex:none}
-.kurz p{font-size:16px;line-height:1.5}
-.kurz p:first-child{font-size:13px;color:var(--tint);font-weight:500}
-.preise{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-.preis{background:#fff;border-radius:16px;padding:16px 18px 18px}
-.preis span{display:block;font-size:13px;color:var(--ink-2)}
-.preis b{display:block;font-size:clamp(22px,2.1vw,28px);margin-top:6px}
-.preis i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
-.skala{position:relative;height:30px;margin-top:22px}
-.skala::before{content:"";position:absolute;left:0;right:0;top:12px;height:6px;border-radius:99px;background:#fff}
-.spanne{position:absolute;top:12px;height:6px;border-radius:99px;background:var(--sage);transform-origin:left center}
-.marke-p{position:absolute;top:6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;border:3px solid var(--sage-soft)}
-.skala-text{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;margin-top:4px}
-.einsch{font-size:15px;line-height:1.5;margin-top:18px;color:var(--ink-2)}
-.einsch b{color:var(--ink);font-weight:600}
-.vergleich li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-top:1px solid var(--line)}
-.vergleich li:first-child{border-top:0;padding-top:4px}
-.vergleich b{font-size:15px;font-weight:500}
-.vergleich span{font-size:13px;color:var(--ink-2)}
-.vergleich em{font-style:normal;font-size:15px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-.vergleich small{font-size:13px;color:var(--ink-2);text-align:right;font-variant-numeric:tabular-nums}
+/* 02 Preis – kompakt wie im Dashboard: Kurz gesagt, Nachfrage, Wunschpreis, Strategie A–E, Vergleich */
+.kurz{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px 16px;margin-top:14px}
+.kurz .rund{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--butter);font-size:17px;flex:none}
+.kurz p{font-size:14.5px;line-height:1.55}
+.kurz p:first-child{font-size:12.5px;color:var(--tint);font-weight:500;margin-bottom:1px}
+.kurz em{font-style:normal;color:var(--tint)}
+.preis-zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.box{background:#fff;border-radius:14px;padding:12px 16px 13px}
+.box-titel{font-size:12.5px;color:var(--ink-2)}
+.box-titel.info{text-decoration:underline dotted;text-underline-offset:3px}
+.box-zeile{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.box-zeile b{font-size:17px;font-weight:500;font-variant-numeric:tabular-nums}
+.box-zeile b.wunsch{color:#76601a}
+.box p:not(.box-titel){font-size:12px;line-height:1.45;color:var(--ink-2);margin-top:5px}
+.box .link{text-decoration:underline;text-underline-offset:3px}
+.stufen5{display:flex;gap:4px}
+.stufen5 i{width:18px;height:6px;border-radius:99px;background:#dedad0;transform-origin:left center}
+.stufen5 i.an{background:var(--butter-2)}
+.strategie{background:#fff;border-radius:14px;padding:14px 16px 14px;margin-top:8px}
+.strategie-titel{font-size:14.5px;font-weight:600}
+.strategie-sub{font-size:12px;color:var(--ink-2);margin-top:1px}
+.leiter{position:relative;height:50px;margin-top:8px}
+.leiter-spur{position:absolute;left:0;right:0;top:12px;height:6px;border-radius:99px;display:flex;overflow:hidden}
+.leiter-spur i{display:block;height:100%}
+.leiter-spur i:nth-child(1){flex:27;background:var(--sage-soft)}
+.leiter-spur i:nth-child(2){flex:28.8;background:var(--paper-2)}
+.leiter-spur i:nth-child(3){flex:44.2;background:#f6e4e2}
+.stufe-p{position:absolute;top:3px;width:24px;height:24px;margin-left:-12px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;font-size:11.5px;font-weight:500;display:inline-flex;align-items:center;justify-content:center}
+.stufe-p.gewaehlt{background:var(--ink);color:#fff}
+.mw{position:absolute;left:27%;top:27px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--ink-2)}
+.mw::before{content:"";width:2px;height:8px;background:var(--ink);margin-bottom:2px}
+.leiter-text{display:flex;justify-content:space-between;gap:12px;font-size:11px;margin-top:2px}
+.leiter-text span:first-child{color:var(--tint)}
+.leiter-text span:last-child{color:#a2463f;text-align:right}
+.strats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:10px}
+.strat{border:1px solid var(--line);border-radius:11px;padding:8px 9px 9px;font-size:12px;line-height:1.35}
+.strat.gewaehlt{background:var(--sage-soft);border-color:var(--ink)}
+.strat-kopf{display:flex;align-items:center;gap:5px;font-weight:500;min-height:18px}
+.strat-kopf .chip{padding:1px 7px;font-size:10.5px}
+.strat b{display:block;font-size:14px;font-weight:600;letter-spacing:-.01em;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.strat .pct{display:block;color:var(--ink-2);font-size:11.5px}
+.strat dl{margin:5px 0 0;padding-top:5px;border-top:1px solid var(--line)}
+.strat dt{font-size:10.5px;color:var(--ink-3)}
+.strat dd{margin:0 0 2px;font-size:11.5px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.015em}
+.strat dd:last-child{margin-bottom:0}
+.strat dd.gut{color:var(--tint)}
+.strat dd.knapp{color:#a2463f}
+.vergleich{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.vergleich li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 8px;background:var(--paper);border-radius:12px;padding:10px 10px 10px}
+.v-ico{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#fff;color:var(--tint);font-size:16px;flex:none}
+.vergleich div{display:contents}
+.vergleich b{font-size:13px;font-weight:500;line-height:1.25}
+.vergleich div span{grid-column:1/-1;font-size:11.5px;color:var(--ink-2);margin-top:-2px}
+.v-rechts{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.v-rechts em{font-style:normal;font-size:13.5px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.v-rechts .chip{padding:1px 8px;font-size:11px}
+.zweit-sub{font-size:12px;color:var(--ink-2);margin-top:-8px}
+.v-fuss{font-size:11.5px;color:var(--ink-3);margin-top:10px;line-height:1.4}
 .zweit-titel{font-size:15px;font-weight:600;margin-bottom:10px}
 
 /* 03 Unterlagen */
@@ -223,26 +260,61 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 .portal-kopf span:last-child{color:var(--ink-2);font-variant-numeric:tabular-nums}
 .portal .balken{height:9px;margin-top:7px}
 
-/* 05 Interessenten */
-.weg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px;border-radius:16px;background:var(--paper);overflow:hidden}
-.stufe{position:relative;padding:18px 16px 18px 18px}
-.stufe + .stufe::before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;margin-top:-6px;border-top:1px solid var(--line-2);border-right:1px solid var(--line-2);transform:rotate(45deg)}
-.stufe b{display:block;font-size:clamp(28px,2.8vw,38px)}
-.stufe span{display:block;font-size:13px;color:var(--ink-2);margin-top:6px;line-height:1.35}
-.stufe.letzte{background:var(--sage-soft)}
-.quoten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px;font-size:12.5px;color:var(--ink-3)}
-.leute{margin-top:20px}
-.leute li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+/* 05 Interessenten – Weg als Balken, Liste mit aufgeklapptem Interessenten, Bewertung der Besichtigten */
+.trichter{display:grid;gap:9px;margin-top:16px}
+.tr-zeile{display:grid;grid-template-columns:minmax(0,212px) minmax(0,1fr);gap:2px 14px;align-items:center}
+.tr-zeile > span{font-size:12.5px}
+.tr-balken{display:flex;align-items:center;gap:8px}
+.tr-balken i{display:block;height:14px;border-radius:5px;width:calc(var(--w) - 28px);min-width:26px;transform-origin:left center}
+.tr-balken b{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.tr-balken small{font-size:11.5px;color:var(--ink-3);margin-left:6px;line-height:1.3}
+.tr-zeile small{grid-column:2;font-size:11.5px;color:var(--ink-3);line-height:1.3}
+.leute{margin-top:16px}
+.leute li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
 .leute li:first-child{border-top:0}
-.leute .punkt{width:34px;height:34px;border-radius:50%;background:var(--paper-2);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--ink-2);flex:none}
-.leute div{flex:1;min-width:0}
-.leute b{display:block;font-size:15px;font-weight:500}
-.leute small{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-2);margin-top:1px}
+.leute li.offen{display:block;background:var(--paper);border:0;border-radius:14px;padding:12px 14px 14px;margin-bottom:4px}
+.leute li.offen + li{border-top:0}
+.l-kopf{display:flex;align-items:center;gap:12px}
+.leute .punkt{width:32px;height:32px;border-radius:50%;background:var(--paper-2);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--ink-2);flex:none}
+.leute li.offen .punkt{background:var(--sage-soft);color:var(--sage-deep)}
+.leute .l-text{flex:1;min-width:0}
+.leute b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14.5px;font-weight:500}
+.leute b .chip{padding:1px 8px;font-size:11px;border:1px solid var(--sage)}
+.leute small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);margin-top:1px}
 .leute small .sym{color:var(--tint)}
-.fb-frage{font-size:13px;color:var(--ink-3);margin-top:12px}
-.fb-frage:first-of-type{margin-top:4px}
-.fb-antwort{font-size:15px;line-height:1.45;margin-top:3px}
-.zweit .k-klein{margin-bottom:6px}
+.schalter{display:inline-flex;background:var(--paper-2);border-radius:999px;padding:3px;font-size:12px;white-space:nowrap;flex:none}
+.schalter span{padding:5px 11px;border-radius:999px;color:var(--ink-2)}
+.schalter span.an{background:var(--sage);color:#fff;font-weight:500}
+.weg6{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:14px}
+.weg6::before,.weg6::after{content:"";position:absolute;top:4px;height:2px;left:8.33%;border-radius:2px}
+.weg6::before{right:8.33%;background:#dcd8cf}
+.weg6::after{width:33.33%;background:var(--sage-deep);transform-origin:left center}
+.weg6 > span{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;font-size:11px;line-height:1.25;color:var(--ink-2);text-align:center;hyphens:manual}
+.weg6 > span::before{content:"";width:10px;height:10px;border-radius:50%;background:#fff;border:1.5px solid #cfcac0;box-sizing:border-box;margin-bottom:6px}
+.weg6 > span.ja::before{background:var(--sage-deep);border-color:var(--sage-deep)}
+.weg6 > span.jetzt{color:var(--ink);font-weight:500}
+.weg6 > span.jetzt::before{width:20px;height:20px;margin:-5px 0 1px;border:3.5px solid var(--sage-deep)}
+.weg6 .l-kurz{display:none}
+.l-status{font-size:13px;margin-top:10px}
+.l-status span{color:var(--ink-2)}
+.l-bewertung{background:var(--sage-soft);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:12.5px;color:var(--ink-2)}
+.l-bewertung p + p{margin-top:5px}
+.l-bewertung .chip{background:#fff;padding:2px 9px;font-size:11.5px}
+.sterne{color:#efbf3a;letter-spacing:1.5px;font-size:14px;margin-right:6px}
+.sterne i{font-style:normal;color:#d9d5cb}
+.l-noten{color:var(--ink);display:flex;gap:16px}
+.l-chips{display:flex;gap:6px;flex-wrap:wrap}
+.urteil{display:flex;align-items:baseline;gap:8px;margin-top:12px}
+.urteil .sterne{font-size:18px}
+.urteil b{font-size:24px;font-weight:500;font-variant-numeric:tabular-nums}
+.urteil span:last-child{font-size:13px;color:var(--ink-2)}
+.noten{display:grid;gap:8px;margin-top:10px}
+.note{display:grid;grid-template-columns:80px minmax(0,1fr) 14px;align-items:center;gap:12px;font-size:13px}
+.note .balken{height:7px}
+.note b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.gefallen{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px;font-size:12.5px}
+.gefallen > span:first-child{color:var(--tint);margin-right:2px}
+.gefallen .chip{padding:3px 10px;font-size:11.5px;background:var(--sage-soft);color:var(--sage-deep)}
 
 /* Zahlen – Variante A: nur Luft */
 .zahlen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:112px;text-align:left}
@@ -314,14 +386,16 @@ html.js:not(.ruhig) [data-wisch="unten"]{clip-path:inset(100% 0 0 0 round 22px)}
 html.js:not(.ruhig) [data-wisch="oben"]{clip-path:inset(0 0 100% 0 round 22px)}
 html.js:not(.ruhig) [data-wisch] > .innen{transform:scale(1.06)}
 /* Diagramme wachsen, sobald das Element im Blick ist */
-html.js:not(.ruhig) .el .balken i,html.js:not(.ruhig) .el .spanne{transition:transform 1.2s var(--sanft) .45s}
-html.js:not(.ruhig) .el:not(.da) .balken i,html.js:not(.ruhig) .el:not(.da) .spanne{transform:scaleX(0)}
+html.js:not(.ruhig) .el .balken i,html.js:not(.ruhig) .el .stufen5 i,html.js:not(.ruhig) .el .tr-balken i,html.js:not(.ruhig) .el .weg6::after{transition:transform 1.2s var(--sanft) .45s}
+html.js:not(.ruhig) .el:not(.da) .balken i,html.js:not(.ruhig) .el:not(.da) .stufen5 i,html.js:not(.ruhig) .el:not(.da) .tr-balken i,html.js:not(.ruhig) .el:not(.da) .weg6::after{transform:scaleX(0)}
 html.js:not(.ruhig) .el .saeule{transition:transform 1s var(--sanft);transition-delay:calc(.35s + var(--j) * 80ms)}
 html.js:not(.ruhig) .el:not(.da) .saeule{transform:scaleY(0)}
 html.js:not(.ruhig) .el .saeule em{transition:opacity .6s ease;transition-delay:calc(.9s + var(--j) * 80ms)}
 html.js:not(.ruhig) .el:not(.da) .saeule em{opacity:0}
-html.js:not(.ruhig) .el .marke-p{transition:opacity .5s ease,transform .7s var(--sanft);transition-delay:calc(1s + var(--j) * 150ms)}
-html.js:not(.ruhig) .el:not(.da) .marke-p{opacity:0;transform:scale(.3)}
+html.js:not(.ruhig) .el .stufe-p{transition:opacity .5s ease,transform .7s var(--sanft);transition-delay:calc(.8s + var(--j) * 120ms)}
+html.js:not(.ruhig) .el:not(.da) .stufe-p{opacity:0;transform:scale(.3)}
+html.js:not(.ruhig) .el .strat{transition:opacity .7s var(--sanft),transform .7s var(--sanft);transition-delay:calc(.9s + var(--j) * 90ms)}
+html.js:not(.ruhig) .el:not(.da) .strat{opacity:0;transform:translateY(12px)}
 html.js:not(.ruhig) .el .ring .bogen{transition:stroke-dashoffset 1.8s var(--sanft) .5s}
 html.js:not(.ruhig) .el:not(.da) .ring .bogen{stroke-dashoffset:326.73}
 html.js:not(.ruhig) .el .zweit,html.js:not(.ruhig) .el .schwebe{transition:opacity .9s var(--sanft),transform .9s var(--sanft);transition-delay:.7s}
@@ -379,8 +453,26 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
   .fp b{font-size:15px}
   .s-hilfe{flex-wrap:wrap}
   .s-hilfe .m-btn{margin-left:58px}
-  .preise{grid-template-columns:1fr 1fr}
-  .preise .preis:last-child{grid-column:1/-1}
+  .preis-zwei{grid-template-columns:1fr}
+  .zweit.breit{width:auto}
+  .vergleich{grid-template-columns:1fr}
+  .vergleich li{grid-template-columns:auto minmax(0,1fr) auto;gap:0 10px;padding:9px 12px}
+  .vergleich div{display:block}
+  .vergleich b,.vergleich div span{display:block}
+  .vergleich div span{margin-top:1px}
+  .v-rechts{grid-column:auto;flex-direction:column;align-items:flex-end;gap:3px}
+  .leiter-text{font-size:10.5px}
+  .strats{grid-template-columns:1fr;gap:5px}
+  .strat{display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;gap:0 8px;padding:8px 12px}
+  .strat b{margin:0;font-size:14px}
+  .strat .pct{font-size:12px}
+  .strat-kopf{min-height:0}
+  .strat-kopf .chip{display:none}
+  .strat dl{grid-column:2/-1;display:flex;gap:6px;margin:2px 0 0;padding:0;border:0}
+  .strat dt{display:none}
+  .strat dd{margin:0;font-size:12px;font-weight:400;color:var(--ink-2)}
+  .strat dd:last-child::before{content:"· ";color:var(--ink-3)}
+  .strat dd.gut,.strat dd.knapp{font-weight:500}
   .ul-zahl b{font-size:42px}
   .kpis{gap:8px}
   .kpi{padding:12px 12px 14px}
@@ -392,11 +484,15 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
   .achse{gap:6px;font-size:10px}
   .saeule em{display:none}
   .saeule.jetzt em{display:block}
-  .weg{grid-template-columns:1fr 1fr}
-  .stufe + .stufe::before{display:none}
-  .stufe:nth-child(3){border-top:1px solid var(--line)}
-  .stufe:nth-child(4){border-top:1px solid transparent}
-  .quoten{display:none}
+  .tr-zeile{grid-template-columns:1fr}
+  .tr-zeile > small{grid-column:1}
+  .tr-balken small{display:none}
+  .l-kopf{flex-wrap:wrap}
+  .schalter{margin-left:44px}
+  .weg6 > span{font-size:9.5px}
+  .weg6 .l-lang{display:none}
+  .weg6 .l-kurz{display:none}
+  .note{grid-template-columns:68px minmax(0,1fr) 14px}
   .zahlen{gap:32px 20px;margin-top:88px}
   .zahl span{font-size:14px}
   .s{padding-top:100px}
@@ -528,33 +624,43 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
           <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Eine ehrliche Einschätzung deines Wunschpreises</li>
         </ul>
       </div>
-      <figure class="el" role="img" aria-label="Beispiel: Preisempfehlung mit Marktwert 455.000 €, empfohlenem Startpreis 465.000 € und Wunschpreis 480.000 €, dazu drei vergleichbare Angebote aus der Umgebung">
+      <figure class="el" role="img" aria-label="Beispiel: Preisempfehlung – Marktwert ca. 455.000 €, Start mit 473.000 €, realistisch 446–460 Tsd. € in etwa 10–16 Wochen –, Nachfrage durchschnittlich, Wunschpreis 480.000 €, Preisstrategien A bis E mit Dauer und erwartetem Ergebnis und drei Vergleichsangebote aus der Umgebung">
         <div class="karte salbei" data-wisch="unten">
           <div class="innen">
-            <div class="k-kopf"><div><p class="k-klein">Preis &amp; Bewertung</p><p class="k-titel">Unsere Preisempfehlung</p></div><span class="chip ok">freigegeben</span></div>
-            <div class="kurz"><span class="rund"><svg class="sym" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><div><p>Kurz gesagt</p><p>Deine Immobilie ist ca. 455.000 € wert. Wir empfehlen, mit 465.000 € zu starten.</p></div></div>
-            <div class="preise">
-              <div class="preis"><span><i style="background:var(--ink)"></i>Marktwert</span><b class="zahl-gross">455.000 €</b></div>
-              <div class="preis"><span><i style="background:var(--tint)"></i>Startpreis</span><b class="zahl-gross">465.000 €</b></div>
-              <div class="preis"><span><i style="background:var(--butter-2)"></i>Dein Wunschpreis</span><b class="zahl-gross">480.000 €</b></div>
+            <div class="k-kopf"><div><p class="k-klein">Preis &amp; Bewertung</p><p class="k-titel">Unsere Preisempfehlung</p></div><span class="m-btn dunkel klein">Bewertungsdokument als PDF</span></div>
+            <div class="kurz"><span class="rund"><svg class="sym" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><div><p>Kurz gesagt</p><p>Deine Immobilie ist ca. 455.000 € wert.<br>Wir empfehlen, mit 473.000 € zu starten.<br>Realistisch erzielst du <em>446–460 Tsd. €</em> in etwa 10–16 Wochen.</p></div></div>
+            <div class="preis-zwei">
+              <div class="box"><p class="box-titel info">Nachfrage in deiner Lage</p><div class="box-zeile"><b>durchschnittlich</b><span class="stufen5"><i class="an"></i><i class="an"></i><i class="an"></i><i></i><i></i></span></div><p>Normale Nachfrage – Anfragen kommen in üblichem Tempo.</p></div>
+              <div class="box"><p class="box-titel">Dein gespeicherter Wunschpreis</p><div class="box-zeile"><b class="wunsch">480.000 €</b><span class="chip ok">5 % über Marktwert</span></div><p class="link">→ Wunschpreis prüfen</p></div>
             </div>
-            <div class="skala" aria-hidden="true">
-              <div class="spanne" style="left:21.4%;width:50%"></div>
-              <span class="marke-p" style="left:35.7%;background:var(--ink);--j:0"></span>
-              <span class="marke-p" style="left:50%;background:var(--tint);--j:1"></span>
-              <span class="marke-p" style="left:71.4%;background:var(--butter-2);--j:2"></span>
+            <div class="strategie">
+              <p class="strategie-titel">Preisstrategie: wie der Startpreis wirkt</p>
+              <p class="strategie-sub">Je höher du startest, desto länger dauert es meist – und desto mehr wird verhandelt.</p>
+              <div class="leiter" aria-hidden="true">
+                <div class="leiter-spur"><i></i><i></i><i></i></div>
+                <span class="stufe-p" style="left:9%;--j:0">A</span><span class="stufe-p" style="left:27%;--j:1">B</span><span class="stufe-p gewaehlt" style="left:41.4%;--j:2">C</span><span class="stufe-p" style="left:55.8%;--j:3">D</span><span class="stufe-p" style="left:81%;--j:4">E</span>
+                <span class="mw">Marktwert</span>
+              </div>
+              <div class="leiter-text"><span>← schneller verkauft</span><span>höherer Startpreis, längere Vermarktung, mehr Nachlass-Risiko →</span></div>
+              <div class="strats">
+              <div class="strat" style="--j:0"><p class="strat-kopf">A</p><b>432.000 €</b><span class="pct">−5 %</span><dl><dt>Dauer</dt><dd>3–8 Wochen</dd><dt>Ergebnis</dt><dd class="gut">446–469 Tsd. €</dd></dl></div>
+              <div class="strat" style="--j:1"><p class="strat-kopf">B</p><b>455.000 €</b><span class="pct">0 %</span><dl><dt>Dauer</dt><dd>6–12 Wochen</dd><dt>Ergebnis</dt><dd class="gut">450–464 Tsd. €</dd></dl></div>
+              <div class="strat gewaehlt" style="--j:2"><p class="strat-kopf">C <span class="chip gelb">Empfehlung</span></p><b>473.000 €</b><span class="pct">+4 %</span><dl><dt>Dauer</dt><dd>10–16 Wochen</dd><dt>Ergebnis</dt><dd class="gut">446–460 Tsd. €</dd></dl></div>
+              <div class="strat" style="--j:3"><p class="strat-kopf">D</p><b>491.000 €</b><span class="pct">+8 %</span><dl><dt>Dauer</dt><dd>16–26 Wochen</dd><dt>Ergebnis</dt><dd class="knapp">437–455 Tsd. €</dd></dl></div>
+              <div class="strat" style="--j:4"><p class="strat-kopf">E</p><b>523.000 €</b><span class="pct">+15 %</span><dl><dt>Dauer</dt><dd>26–40 Wochen</dd><dt>Ergebnis</dt><dd class="knapp">418–441 Tsd. €</dd></dl></div>
+              </div>
             </div>
-            <div class="skala-text"><span>430.000 €</span><span>Spanne 445.000–480.000 €</span><span>500.000 €</span></div>
-            <p class="einsch"><b>Unsere Einschätzung:</b> Start leicht über Marktwert, Zielgruppe Familien. Dein Wunschpreis liegt <span class="chip gelb">5 % über Marktwert</span></p>
           </div>
         </div>
-        <div class="zweit">
-          <p class="zweit-titel">Vergleichbare Angebote in der Umgebung</p>
+        <div class="zweit breit">
+          <p class="zweit-titel">So ordnet sich dein Preis ein</p>
+          <p class="zweit-sub">3 vergleichbare Angebote in der Umgebung gefunden.</p>
           <ul class="vergleich">
-            <li><b>Einfamilienhaus, Nachbarort</b><em>499.000 €</em><span>130 m² · größerer Garten</span><small>3.838 €/m²</small></li>
-            <li><b>Doppelhaushälfte, 2,1 km</b><em>475.000 €</em><span>136 m² · Baujahr 1998</span><small>3.493 €/m²</small></li>
-            <li><b>Reihenendhaus, 1,4 km</b><em>449.000 €</em><span>121 m² · ohne Keller</span><small>3.711 €/m²</small></li>
+            <li><span class="v-ico"><svg class="sym" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><div><b>Einfamilienhaus</b><span>130 m² · 5 Zi. · Bj. 1985</span></div><span class="v-rechts"><em>3.838 €/m²</em><span class="chip ok">+8 %</span></span></li>
+            <li><span class="v-ico"><svg class="sym" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><div><b>Reihenendhaus</b><span>121 m² · 4 Zi. · Bj. 1979</span></div><span class="v-rechts"><em>3.711 €/m²</em><span class="chip ok">+4 %</span></span></li>
+            <li><span class="v-ico"><svg class="sym" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><div><b>Doppelhaushälfte</b><span>136 m² · 5 Zi. · Bj. 1998</span></div><span class="v-rechts"><em>3.493 €/m²</em><span class="chip">−2 %</span></span></li>
           </ul>
+          <p class="v-fuss">Angebotspreise sind keine Kaufpreise – sie liegen meist über dem, was am Ende gezahlt wird.</p>
         </div>
       </figure>
     </div>
@@ -656,31 +762,42 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
           <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Wertvolles Feedback nach jeder Besichtigung</li>
         </ul>
       </div>
-      <figure class="el" role="img" aria-label="Beispiel: Weg der Interessenten – 42 Anfragen, 4 mit Besichtigungstermin, 4 besichtigt, 3 interessiert –, Liste mit Status je Interessent und eine Rückmeldung nach der Besichtigung">
+      <figure class="el" role="img" aria-label="Beispiel: Weg der Interessenten – 42 Anfragen, 4 mit Besichtigungstermin, 4 besichtigt, 3 interessiert –, Interessent 1 aufgeklappt mit Check-in per QR-Code, Fortschritt bis zum Notartermin und eigener Bewertung, darunter weitere Interessenten mit Status und die Bewertung aller Besichtigten: 4 von 5 Sternen">
         <div class="karte" data-wisch="rechts">
           <div class="innen">
             <div class="k-kopf"><div><p class="k-klein">Interessenten</p><p class="k-titel">Vom ersten Kontakt zum Interesse</p></div><span class="chip">+5 seit letzter Woche</span></div>
-            <div class="weg">
-              <div class="stufe"><b class="zahl-gross" data-zahl="42">42</b><span>Anfragen</span></div>
-              <div class="stufe"><b class="zahl-gross">4</b><span>mit Besichtigungs­termin</span></div>
-              <div class="stufe"><b class="zahl-gross">4</b><span>besichtigt, per QR-Code eingecheckt</span></div>
-              <div class="stufe letzte"><b class="zahl-gross">3</b><span>interessiert</span></div>
+            <div class="trichter">
+              <div class="tr-zeile"><span>Anfragen</span><div class="tr-balken"><i style="--w:100%;background:#dfe8e6"></i><b>42</b></div><small>10 % der Anfragen führen zu einem Besichtigungstermin</small></div>
+              <div class="tr-zeile"><span>mit Besichtigungstermin</span><div class="tr-balken"><i style="--w:9.5%;background:var(--sage)"></i><b>4</b><small>100 % davon waren schon bei der Besichtigung</small></div></div>
+              <div class="tr-zeile"><span>besichtigt (per QR-Code eingecheckt)</span><div class="tr-balken"><i style="--w:9.5%;background:#5b6866"></i><b>4</b><small>75 % der Besichtigten sind interessiert</small></div></div>
+              <div class="tr-zeile"><span>interessiert</span><div class="tr-balken"><i style="--w:7.1%;background:var(--sage-deep)"></i><b>3</b></div></div>
             </div>
-            <div class="quoten"><span>10 % der Anfragen führen zu einem Termin</span><span>alle waren bei der Besichtigung</span><span>75 % der Besichtigten sind interessiert</span></div>
             <ul class="leute">
-              <li><span class="punkt">1</span><div><b>Interessent 1</b><small><svg class="sym" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2M20 14v6h-4M14 18v2"/></svg>Besichtigt am 05.12., eingecheckt 14:02 Uhr</small></div><span class="chip ok">Interessiert</span></li>
-              <li><span class="punkt">2</span><div><b>Interessent 2</b><small>Möchte ein Angebot abgeben</small></div><span class="chip ok">Interessiert</span></li>
-              <li><span class="punkt">3</span><div><b>Interessent 3</b><small>Rückmeldung nach der Besichtigung liegt vor</small></div><span class="chip">Nicht interessiert</span></li>
-              <li><span class="punkt">4</span><div><b>Interessent 4</b><small>Besichtigung am 14.12.</small></div><span class="chip gelb">Steht noch aus</span></li>
+              <li class="offen">
+                <div class="l-kopf"><span class="punkt">1</span><div class="l-text"><b>Interessent 1 <span class="chip ok">Eingecheckt</span></b><small><svg class="sym" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2M20 14v6h-4M14 18v2"/></svg>Besichtigt am 05.12., eingecheckt 14:02 Uhr</small></div><span class="schalter"><span class="an">Interessiert</span><span>Nicht interessiert</span></span></div>
+                <div class="weg6"><span class="ja">Anfrage</span><span class="ja">Besichtigt</span><span class="jetzt">Interesse</span><span>Angebot</span><span><span class="l-lang">Finanzierungs&shy;bestätigung</span><span class="l-kurz">Finanzierung</span></span><span>Notartermin</span></div>
+                <p class="l-status">Interessiert nach der Besichtigung <span>· als Nächstes: Kaufangebot</span></p>
+                <div class="l-bewertung">
+                  <p><span class="sterne">★★★★★</span>eigene Bewertung nach der Besichtigung</p>
+                  <p class="l-noten"><span>Grundriss 4/5</span><span>Lage 5/5</span></p>
+                  <p class="l-chips"><span class="chip">Guter Grundriss</span><span class="chip">Ruhige Lage</span></p>
+                </div>
+              </li>
+              <li><span class="punkt">2</span><div class="l-text"><b>Interessent 2</b><small>Möchte ein Angebot abgeben</small></div><span class="chip ok">Interessiert</span></li>
+              <li><span class="punkt">3</span><div class="l-text"><b>Interessent 3</b><small>Rückmeldung nach der Besichtigung liegt vor</small></div><span class="chip">Nicht interessiert</span></li>
+              <li><span class="punkt">4</span><div class="l-text"><b>Interessent 4</b><small>Besichtigung am 14.12.</small></div><span class="chip gelb">Steht noch aus</span></li>
             </ul>
           </div>
         </div>
-        <div class="zweit">
-          <p class="k-klein">Feedback nach der Besichtigung · Interessent 3</p>
-          <p class="fb-frage">Was hat dir gefallen?</p>
-          <p class="fb-antwort">Die hellen Räume und der neue Garten.</p>
-          <p class="fb-frage">Warum passt es für dich nicht?</p>
-          <p class="fb-antwort">Uns fehlt ein drittes Kinderzimmer.</p>
+        <div class="zweit breit">
+          <p class="zweit-titel">So fanden die Besichtigten deine Immobilie</p>
+          <p class="zweit-sub">Eine Bewertung von Interessenten nach der Besichtigung.</p>
+          <div class="urteil"><span class="sterne">★★★★<i>★</i></span><b>4</b><span>von 5</span></div>
+          <div class="noten">
+            <div class="note"><span>Lage</span><div class="balken"><i style="--w:80%"></i></div><b>4</b></div>
+            <div class="note"><span>Grundriss</span><div class="balken"><i style="--w:60%"></i></div><b>3</b></div>
+          </div>
+          <p class="gefallen"><span>Hat gefallen</span><span class="chip">Ruhige Lage · 3</span><span class="chip">Guter Grundriss · 2</span><span class="chip">Heller Wohnbereich · 2</span></p>
         </div>
       </figure>
     </div>

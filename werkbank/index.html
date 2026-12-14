@@ -402,11 +402,12 @@ html.js:not(.ruhig) [data-reihe].da > *{opacity:1;transform:none}
 @media(max-width:860px){.fp{grid-template-columns:1fr;gap:36px}}
 
 /* ---------- Was drin ist ---------- */
-.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.f{padding:26px 26px 28px;background:var(--card-warm);border-radius:var(--rl);border:1px solid var(--card-line);box-shadow:var(--card-shadow)}
-.f .ico{width:42px;height:42px;border-radius:12px;background:var(--sage-soft);color:var(--sage-deep);display:grid;place-items:center;font-size:20px;margin-bottom:16px}
-.f h3{font-size:19px;letter-spacing:-.02em;font-weight:700;color:var(--ink)}
-.f p{font-size:15px;color:var(--ink-2);margin-top:8px;line-height:1.5}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.f{padding:26px 20px 28px;background:var(--card);border-radius:var(--rl);border:1px solid var(--line)}
+.f .ico{color:var(--tint);font-size:24px;line-height:1;display:block}
+.f .ico .sym{width:24px;height:24px}
+.f h3{font-size:18px;letter-spacing:-.015em;font-weight:600;color:var(--ink);margin-top:18px;line-height:1.3}
+.f p{font-size:15px;color:var(--ink-2);margin-top:8px;line-height:1.5;text-wrap:pretty}
 @media(max-width:860px){.feat{grid-template-columns:1fr;gap:14px}}
 
 /* ---------- Vermietung ---------- */
@@ -520,7 +521,6 @@ footer a:hover{color:var(--ink)}
 
 .fab{background:rgba(246,245,240,.88)}
 .tile,.f,.q{border:1px solid var(--line)}
-.f{background:var(--card);box-shadow:var(--shadow)}
 .dk,.formcard,.ccard{border:1px solid var(--line);box-shadow:var(--shadow)}
 .step,.wb-right,.fp-item.on{background:var(--card);border-color:var(--line);box-shadow:var(--shadow)}
 
@@ -559,12 +559,7 @@ footer a:hover{color:var(--ink)}
   .hero .ph-prog{margin-top:8px}
   .fp .fp-scr>.ph-card:first-child .ph-eyebrow,.fp .fp-scr>.ph-card:first-child .ph-h{display:none}
   .fp .fp-scr>.ph-card:first-child .ph-ring{margin-top:0}
-  /* Listen statt Kartenstapel */
-  .feat{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
-  .f{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;padding:18px 0 20px;background:none;border:0;border-bottom:1px solid var(--line);box-shadow:none;border-radius:0}
-  .f .ico{width:40px;height:40px;border-radius:12px;margin:0;font-size:19px;grid-row:span 2;align-self:start}
-  .f h3{font-size:18px;align-self:center}
-  .f p{grid-column:2;margin-top:6px;font-size:15px}
+  .feat{grid-template-columns:1fr;gap:12px}
   /* Wischbare Karten: Dashboard und Stimmen */
   .dk{display:flex;flex-direction:column}
   .dk .dk-f,.dk .dk-b,.dk .empf{margin-top:auto;padding-top:12px}
@@ -1184,11 +1179,11 @@ html.js:not(.ruhig) .fz .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .
       <h2 class="h2">Das bekommst du immer. <span class="soft">Ab 199,00 €.</span></h2>
     </div>
     <div class="feat">
-      <div class="f"><div class="ico"><svg class="sym" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg></div><h3>Drei Portale</h3><p>Platzierung auf ImmoScout24, Immowelt und Kleinanzeigen. Adresse auf Wunsch verborgen, provisionsfrei für Käufer.</p></div>
-      <div class="f"><div class="ico"><svg class="sym" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg></div><h3>Exposé und Landingpage</h3><p>Aus deinen Angaben und Bildern entstehen ein Exposé als PDF und eine eigene Seite für deine Immobilie.</p></div>
-      <div class="f"><div class="ico"><svg class="sym" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Anfragen von selbst</h3><p>Interessentendashboard mit Exposé, Unterlagen, Selbstauskunft und Terminanfrage. Du entscheidest nur, wen du einlädst.</p></div>
-      <div class="f"><div class="ico"><svg class="sym" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Termine und Feedback</h3><p>Gästeliste, Erinnerungen, Absagen und Feedbackbogen laufen automatisch. Du gehst nur hin.</p></div>
-      <div class="f"><div class="ico"><svg class="sym" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 4 4 5-6"/></svg></div><h3>Wochenbericht</h3><p>Aufrufe, Anfragen, Termine und eine Empfehlung für die nächste Woche. Du siehst, ob es läuft.</p></div>
+      <div class="f"><div class="ico"><svg class="sym" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg></div><h3>Drei Portale</h3><p>Wir präsentieren deine Immobilie auf Immowelt, ImmoScout24 und Kleinanzeigen. Adresse auf Wunsch verborgen, <span data-kauf="provisionsfrei für Käufer" data-miete="provisionsfrei für Mieter">provisionsfrei für Käufer</span>.</p></div>
+      <div class="f"><div class="ico"><svg class="sym" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg></div><h3>Exposé und Landingpage</h3><p>Wir erstellen dein professionelles Exposé mit eigener Landingpage. Änderungswünsche gibst du direkt im Dashboard durch, innerhalb von 24 Stunden bist du online.</p></div>
+      <div class="f"><div class="ico"><svg class="sym" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Anfragen von selbst</h3><p>Das Dashboard bündelt alle Portalanfragen, versendet Exposé und Unterlagen automatisch und lässt Interessenten mit Selbstauskunft direkt in deine freien Besichtigungszeiten buchen.</p></div>
+      <div class="f"><div class="ico"><svg class="sym" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Termine und Feedback</h3><p>Gästeliste, Check-in, Erinnerungen und Absagen laufen automatisch. Nach jedem Termin erhältst du die Rückmeldungen und Bewertungen deiner Interessenten an einem Ort.</p></div>
+      <div class="f"><div class="ico"><svg class="sym" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 4 4 5-6"/></svg></div><h3>Wöchentlicher Vermarktungsbericht</h3><p>Aufrufe, Anfragen und Termine je Portal, dazu eine konkrete Handlungsempfehlung. Du siehst, ob Preis und Inserat passen.</p></div>
       <div class="f"><div class="ico"><svg class="sym" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><h3>Ratgeber und Finanzierung</h3><p>Der Ratgeber „Verkauf es doch einfach selbst“ und ein Finanzierungspartner für deine Interessenten, kostenfrei.</p></div>
     </div>
   </div>

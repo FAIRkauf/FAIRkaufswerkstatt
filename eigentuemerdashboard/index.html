@@ -182,15 +182,17 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 
 /* Diashow je Rubrik (Julija 14.12.): Ansichten liegen übereinander und blenden nacheinander ein – endlos, ohne Anzeige */
 .dia-innen{display:grid}
-.dia-folie{grid-area:1/1;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(12px) scale(.985);transition:opacity .7s var(--sanft),transform 1s var(--sanft),visibility 0s linear .7s}
+/* Julija 14.12.: weicher ineinander – das neue Bild legt sich langsam über das alte (das alte bleibt darunter voll stehen), keine Bewegung */
+.dia-folie{grid-area:1/1;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity 1.2s cubic-bezier(.45,0,.55,1),visibility 0s linear 1.2s}
 .dia-folie > .karte{flex:1}
-.dia-folie.an{z-index:1;opacity:1;visibility:visible;transform:none;transition:opacity 1s var(--sanft) .3s,transform 1.3s var(--sanft) .3s,visibility 0s}
-html.ruhig .dia-folie{transform:none;transition:none}
+.dia-folie.an{z-index:2;opacity:1;visibility:visible;transition:opacity 1.4s cubic-bezier(.45,0,.55,1),visibility 0s}
+.dia-folie.geht{z-index:1;opacity:1;visibility:visible;transition:none}
+html.ruhig .dia-folie{transition:none}
 html.js:not(.ruhig) [data-wisch] > .dia-innen{transform:scale(1.06)}
-html.js:not(.ruhig) .dia-folie:not(.an) .balken i,html.js:not(.ruhig) .dia-folie:not(.an) .stufen5 i,html.js:not(.ruhig) .dia-folie:not(.an) .weg6::after{transform:scaleX(0)}
-html.js:not(.ruhig) .dia-folie:not(.an) .saeule{transform:scaleY(0)}
-html.js:not(.ruhig) .dia-folie:not(.an) .stufe-p{opacity:0;transform:scale(.3)}
-html.js:not(.ruhig) .dia-folie:not(.an) .strat{opacity:0;transform:translateY(10px)}
+html.js:not(.ruhig) .dia-folie:not(.an):not(.geht) .balken i,html.js:not(.ruhig) .dia-folie:not(.an):not(.geht) .stufen5 i,html.js:not(.ruhig) .dia-folie:not(.an):not(.geht) .weg6::after{transform:scaleX(0)}
+html.js:not(.ruhig) .dia-folie:not(.an):not(.geht) .saeule{transform:scaleY(0)}
+html.js:not(.ruhig) .dia-folie:not(.an):not(.geht) .stufe-p{opacity:0;transform:scale(.3)}
+html.js:not(.ruhig) .dia-folie:not(.an):not(.geht) .strat{opacity:0;transform:translateY(10px)}
 .t-sub{font-size:12px;color:var(--ink-2);margin-top:8px;line-height:1.45}
 .t-sub.eng{margin-top:2px}
 .strategie.oben{margin-top:14px}
@@ -223,8 +225,8 @@ html.js:not(.ruhig) .dia-folie:not(.an) .strat{opacity:0;transform:translateY(10
 .m-punkt{fill:#fff;stroke:var(--sage-deep);stroke-width:2}
 html.js:not(.ruhig) .el .m-linie{transition:stroke-dashoffset 2s var(--sanft) .5s}
 html.js:not(.ruhig) .el .m-flaeche,html.js:not(.ruhig) .el .m-prognose,html.js:not(.ruhig) .el .m-punkt{transition:opacity .8s ease 1.9s}
-html.js:not(.ruhig) .el:not(.da) .m-linie,html.js:not(.ruhig) .dia-folie:not(.an) .m-linie{stroke-dashoffset:1;transition:none}
-html.js:not(.ruhig) .el:not(.da) :is(.m-flaeche,.m-prognose,.m-punkt),html.js:not(.ruhig) .dia-folie:not(.an) :is(.m-flaeche,.m-prognose,.m-punkt){opacity:0;transition:none}
+html.js:not(.ruhig) .el:not(.da) .m-linie,html.js:not(.ruhig) .dia-folie:not(.an):not(.geht) .m-linie{stroke-dashoffset:1;transition:none}
+html.js:not(.ruhig) .el:not(.da) :is(.m-flaeche,.m-prognose,.m-punkt),html.js:not(.ruhig) .dia-folie:not(.an):not(.geht) :is(.m-flaeche,.m-prognose,.m-punkt){opacity:0;transition:none}
 /* Hochladen & Zuordnen */
 .ablage{display:grid;justify-items:center;gap:4px;text-align:center;border:1.5px dashed var(--sage);border-radius:12px;padding:16px 14px;margin-top:14px;background:var(--paper)}
 .ablage .sym{font-size:20px;color:var(--tint)}
@@ -967,13 +969,13 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
     <div class="extras" data-reihe>
       <p class="extras-titel">Und außerdem</p>
       <div class="extra"><svg class="sym" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
-        <h4>Deine Immobilie. Dein Okay.</h4><p>Du entscheidest, wann dein Exposé bereit für die Öffentlichkeit ist. Ohne deine Freigabe geht es nicht raus.</p></div>
+        <h4>Deine Immobilie.<br>Deine Entscheidung.</h4><p>Du entscheidest, wann dein Exposé bereit für die Öffentlichkeit ist. Ohne deine Freigabe geht es nicht raus.</p></div>
       <div class="extra"><svg class="sym" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-        <h4>Alles hat seinen Termin.</h4><p>Ob Beratung, Fototermin oder Besichtigung – dein Verkauf hat seinen eigenen Kalender.</p></div>
+        <h4>Dein Immobilienverkauf hat einen eigenen Kalender.</h4><p>Ob Beratung, Fototermin oder Besichtigung – dein Verkauf hat seinen eigenen Kalender.</p></div>
       <div class="extra"><svg class="sym" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
-        <h4>Kurze Wege für offene Fragen.</h4><p>Beantworte Fragen von Interessenten direkt über dein Dashboard, ohne deine privaten Kontaktdaten preiszugeben.</p></div>
+        <h4>Kurze Wege.<br>Direkte Antworten.</h4><p>Beantworte Fragen von Interessenten direkt über dein Dashboard, ohne deine privaten Kontaktdaten preiszugeben.</p></div>
       <div class="extra"><svg class="sym" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-        <h4>Du musst das Rad nicht neu erfinden.</h4><p>Mit 46 Vorlagen und Anleitungen geben wir dir das passende Werkzeug für deinen Immobilienverkauf an die Hand.</p></div>
+        <h4>Das richtige Werkzeug für deinen Immobilienverkauf.</h4><p>Mit 46 Vorlagen und Anleitungen geben wir dir das passende Werkzeug für deinen Immobilienverkauf an die Hand.</p></div>
     </div>
   </div>
 </section>
@@ -1090,7 +1092,12 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
     var folien = d.querySelectorAll(".dia-folie"), n = 0, uhr = null, sichtbar = false, drauf = false;
     if(folien.length < 2 || ruhig) return;
     function zeige(i){
+      var alt = folien[n];
       n = (i + folien.length) % folien.length;
+      if(alt !== folien[n]){   // altes Bild bleibt stehen, bis das neue ganz da ist → kein Durchschimmern, Diagramme klappen erst danach zurück
+        alt.classList.add("geht"); clearTimeout(alt.weg);
+        alt.weg = setTimeout(function(){ alt.classList.remove("geht"); }, 1600);
+      }
       folien.forEach(function(f, j){ f.classList.toggle("an", j === n); if(j === n) f.removeAttribute("aria-hidden"); else f.setAttribute("aria-hidden", "true"); });
     }
     function takt(){

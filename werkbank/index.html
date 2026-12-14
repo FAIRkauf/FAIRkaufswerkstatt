@@ -252,6 +252,8 @@ html.js:not(.ruhig) [data-reihe].da > *{opacity:1;transform:none}
 .tool .u{font-size:14px;color:var(--ink-2);margin-top:5px;line-height:1.45}
 .tool .pr{margin-left:auto;font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap;padding-top:2px}
 .tool.on .pr.inkl{color:var(--sage-deep)}
+.tool.zu{opacity:.55;cursor:not-allowed;background:#fff}
+.tool.zu .pr{font-weight:500;white-space:normal;text-align:right;max-width:120px}
 .xgroup{margin-top:22px}.xgroup:first-child{margin-top:0}
 .xgroup .g{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:0 0 10px 2px}
 .xgroup .g .lock{font-weight:500;color:var(--ink-3);text-transform:none;letter-spacing:0}
@@ -1132,8 +1134,8 @@ html.js:not(.ruhig) .fz .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .
           <div class="wiz-nav"><button type="button" class="btn btn-p" onclick="zeige(2)">Weiter zu den Werkzeugen</button></div>
         </div>
         <div class="step" id="step2" hidden>
-          <div class="step-h"><span class="num">2</span><div><h3>Häng deine Werkzeuge an die Wand</h3><p class="sub2"><span id="wzSpanne">Einzeln 149,00 bis 249,00 €.</span> Was in den Koffer passt, ist inklusive, alles darüber kommt zum Einzelpreis dazu.</p></div><span class="cnt" id="cntTools"></span></div>
-          <div class="tools" id="tools"></div>
+          <div class="step-h"><span class="num">2</span><div><h3>Häng deine Werkzeuge an die Wand</h3><p class="sub2"><span id="wzSpanne">Einzeln 149,00 bis 249,00 €.</span> Zwei Klassen, welche offen sind, hängt vom Koffer ab. Was in den Koffer passt, ist inklusive, alles darüber kommt zum Einzelpreis dazu.</p></div><span class="cnt" id="cntTools"></span></div>
+          <div id="tools"></div>
           <div class="wiz-nav"><button type="button" class="btn btn-s" onclick="zeige(1)">Zurück zum Koffer</button><button type="button" class="btn btn-p" onclick="zeige(3)">Weiter zu den Extras</button></div>
         </div>
         <div class="step" id="step3" hidden>
@@ -1218,12 +1220,12 @@ const BASIS_START = 199, BASIS_MONAT = 99.9;
 const basis3 = BASIS_START + 2 * BASIS_MONAT; // 398,80
 const KLASSE_MAX = {1: 49, 2: 99, 3: 149};
 const WERKZEUGE = [
-  {id:"ps", p:199, t:"Preis und Strategie", u:"Bewertung, Marktanalyse, Startpreis und Spanne, 30 Minuten Gespräch"},
-  {id:"ul", p:249, t:"Unterlagen komplett", u:"Grundbuch, Flurkarte, Baulasten und Co. einholen, prüfen, schwärzen, zzgl. Amtsgebühren"},
-  {id:"fo", p:249, t:"Profi-Fotos", u:"Fototermin durch Partnerfotografen, 10 professionelle, bearbeitete Fotos"},
-  {id:"be", p:179, t:"Betreuung, drei Monate", u:"Monatliches Resonanzgespräch, Inserat und Preis nachschärfen, Antworten binnen eines Werktags"},
-  {id:"ws", p:149, t:"Workshop Besichtigung und Verhandlung", u:"90 Minuten per Video vor der ersten Besichtigung"},
-  {id:"an", p:229, t:"Angebot und Notar", u:"Angebote auf Plausibilität prüfen, Inhalte für den Notar, Unterlagen für beide Seiten"},
+  {id:"ps", k:1, p:199, t:"Preis und Strategie", u:"Bewertung, Marktanalyse, Startpreis und Spanne, 30 Minuten Gespräch"},
+  {id:"ul", k:2, p:249, t:"Unterlagen komplett", u:"Grundbuch, Flurkarte, Baulasten und Co. einholen, prüfen, schwärzen, zzgl. Amtsgebühren"},
+  {id:"fo", k:2, p:249, t:"Profi-Fotos", u:"Fototermin durch Partnerfotografen, 10 professionelle, bearbeitete Fotos"},
+  {id:"be", k:1, p:179, t:"Betreuung, drei Monate", u:"Monatliches Resonanzgespräch, Inserat und Preis nachschärfen, Antworten binnen eines Werktags"},
+  {id:"ws", k:1, p:149, t:"Workshop Besichtigung und Verhandlung", u:"90 Minuten per Video vor der ersten Besichtigung"},
+  {id:"an", k:2, nur:"L", p:229, t:"Angebot und Notar", u:"Angebote auf Plausibilität prüfen, Inhalte für den Notar, Unterlagen für beide Seiten"},
 ];
 const EXTRAS = [
   {id:"flyer", k:1, p:29, t:"Flyer und Nachbarschaftsbriefe"},
@@ -1242,9 +1244,9 @@ const VBASIS_START = 129, VBASIS_MONAT = 59;
 const vbasis2 = VBASIS_START + VBASIS_MONAT; // 188, zwei Monate
 const GROESSEN = [
   {id:"basis", k:"", n:"Nur Werkbank", d:["Inserate, Exposé, Dashboard","Werkzeuge und Extras einzeln dazu"], preis:null, nw:0, nx:0, kl:3, preset:{w:[], x:[]}},
-  {id:"S", k:"S", n:"Selbst und sichtbar", d:["1 Werkzeug nach Wahl","1 Extra aus Klasse 1 nach Wahl"], preis:498, nw:1, nx:1, kl:1, preset:{w:["ps"], x:["bild"]}},
-  {id:"M", k:"M", n:"Gut vorbereitet", d:["3 Werkzeuge nach Wahl","2 Extras aus Klasse 1 und 2 nach Wahl"], preis:898, nw:3, nx:2, kl:2, preset:{w:["ps","ul","ws"], x:["env","bild"]}, tag:"Meistgewählt"},
-  {id:"L", k:"L", n:"Bis zum Notar", d:["Alle 6 Werkzeuge","3 Extras aus allen Klassen nach Wahl"], preis:1398, nw:6, nx:3, kl:3, preset:{w:["ps","ul","fo","be","ws","an"], x:["rund","env","ueb"]}},
+  {id:"S", k:"S", n:"Selbst und sichtbar", d:["1 Werkzeug aus Klasse 1 nach Wahl","1 Extra aus Klasse 1 nach Wahl"], preis:498, nw:1, nx:1, kl:1, kw:1, preset:{w:["ps"], x:["bild"]}},
+  {id:"M", k:"M", n:"Gut vorbereitet", d:["3 Werkzeuge aus Klasse 1 und 2 nach Wahl","2 Extras aus Klasse 1 und 2 nach Wahl"], preis:898, nw:3, nx:2, kl:2, kw:2, preset:{w:["ps","ul","ws"], x:["env","bild"]}, tag:"Meistgewählt"},
+  {id:"L", k:"L", n:"Bis zum Notar", d:["Alle 6 Werkzeuge, auch Angebot und Notar","3 Extras aus allen Klassen nach Wahl"], preis:1398, nw:6, nx:3, kl:3, kw:2, preset:{w:["ps","ul","fo","be","ws","an"], x:["rund","env","ueb"]}},
 ];
 /* Vermietung: dieselbe Werkbank, kleiner portioniert – eine Koffergröße, eigene Werkzeuge, Extras ohne Mietvertrag/Übergabe */
 const V_WERKZEUGE = [
@@ -1314,15 +1316,20 @@ function wizard(){
 
 function setSize(id){
   size = D.G.find(g => g.id === id);
-  selW = [...size.preset.w]; selX = [...size.preset.x].filter(id => ex(id).k <= size.kl);
+  selW = [...size.preset.w].filter(id => wzFrei(wz(id))); selX = [...size.preset.x].filter(id => ex(id).k <= size.kl);
   render();
 }
 function toggle(arr, id){ const i = arr.indexOf(id); if (i >= 0) arr.splice(i, 1); else arr.push(id); render(); }
+function selWPutzen(){ selW = selW.filter(id => wzFrei(wz(id))); }
 
 const wz = id => D.W.find(w => w.id === id), ex = id => D.X.find(x => x.id === id);
 const KOFFER_MIT = {1: "nur im Koffer M und L", 2: "nur im Koffer L", 3: ""};
+// Werkzeuge in zwei Klassen (Julija 14.12.): Klasse 1 Preis/Betreuung/Workshop, Klasse 2 Unterlagen/Fotos/Angebot und Notar; Angebot und Notar nur im Koffer L
+const wzKlasse = w => w.k || 1, wzFrei = w => !size.preis || ((wzKlasse(w) <= (size.kw ?? 3)) && (!w.nur || w.nur === size.id));
+const wzSperre = w => !wzFrei(w) ? (w.nur && wzKlasse(w) <= (size.kw ?? 3) ? "nur im Koffer " + w.nur : KOFFER_MIT[size.kw ?? 3]) : "";
 function calc(){
   // Im Koffer: die ersten nw gewählten Werkzeuge und die ersten nx Extras, alles inklusive; der Rest zum Einzelpreis
+  selWPutzen();
   const inklW = selW.slice(0, size.nw), extraW = selW.slice(size.nw);
   const erlaubt = selX.filter(id => ex(id).k <= size.kl), inklX = erlaubt.slice(0, size.nx), extraX = selX.filter(id => !inklX.includes(id));
   const zusatz = extraW.reduce((s, id) => s + wz(id).p, 0) + extraX.reduce((s, id) => s + ex(id).p, 0);
@@ -1347,14 +1354,19 @@ function render(){
       <div class="p">${g.preis ? euro(g.preis) + ` <small>Festpreis,<span class="u"><br></span> Werkbank ${D.laufzeit} inkl.</small>` : euro(D.start) + ` <small>Start, dann<span class="u"><br></span> ${euro(D.monat).replace(" €", "&nbsp;€")} mtl.</small>`}</div>
     </button>`).join("");
   // Werkzeuge: nach Wahl, die ersten nw inklusive
-  document.getElementById("tools").innerHTML = D.W.map(w => {
-    const on = selW.includes(w.id), inkl = c.inklW.includes(w.id);
-    return `<button type="button" class="tool ${on ? "on" : ""}" aria-pressed="${on}" onclick="toggle(selW,'${w.id}')">
+  const wzKarte = w => {
+    const on = selW.includes(w.id), inkl = c.inklW.includes(w.id), sperre = wzSperre(w);
+    return `<button type="button" class="tool ${on ? "on" : ""} ${sperre ? "zu" : ""}" aria-pressed="${on}" ${sperre ? "disabled" : ""} onclick="toggle(selW,'${w.id}')">
       <span class="box">${on ? "✓" : ""}</span><div><div class="t">${w.t}</div><div class="u">${w.u}</div></div>
-      <span class="pr ${inkl ? "inkl" : ""}">${on ? (inkl ? "inklusive" : "+ " + euro(w.p)) : euro(w.p)}</span></button>`;
-  }).join("");
+      <span class="pr ${inkl ? "inkl" : ""}">${sperre ? sperre : on ? (inkl ? "inklusive" : "+ " + euro(w.p)) : euro(w.p)}</span></button>`;
+  };
+  const klassen = [...new Set(D.W.map(wzKlasse))].sort();
+  document.getElementById("tools").innerHTML = klassen.length > 1 ? klassen.map(k => {
+    const gruppe = D.W.filter(w => wzKlasse(w) === k), zu = size.preis && k > (size.kw ?? 3);
+    return `<div class="xgroup"><div class="g">Klasse ${k}${zu ? ` <span class="lock">· ${KOFFER_MIT[size.kw ?? 3]}</span>` : ""}</div><div class="tools">${gruppe.map(wzKarte).join("")}</div></div>`;
+  }).join("") : `<div class="tools">${D.W.map(wzKarte).join("")}</div>`;
   const dots = (n, voll) => n ? `<span class="dots">${Array.from({length: n}, (_, i) => `<i class="${i < voll ? "on" : ""}"></i>`).join("")}</span>` : "";
-  document.getElementById("cntTools").innerHTML = size.preis ? dots(size.nw, c.inklW.length) + `${c.inklW.length} von ${size.nw} im Koffer${c.extraW.length ? `<br>${c.extraW.length} einzeln dazu` : ""}` : (selW.length ? `${selW.length} einzeln dazu` : "einzeln dazu");
+  document.getElementById("cntTools").innerHTML = size.preis ? dots(size.nw, c.inklW.length) + `${c.inklW.length} von ${size.nw} im Koffer${c.extraW.length ? `<br>${c.extraW.length} einzeln dazu` : ""}${(size.kw ?? 3) < 2 ? "<br>Klasse 1" : ""}` : (selW.length ? `${selW.length} einzeln dazu` : "einzeln dazu");
   // Extras nach Klassen: nur Klassen bis kl wählbar, die ersten nx inklusive
   document.getElementById("extras").innerHTML = [1, 2, 3].map(k => {
     const gesperrt = size.preis && k > size.kl && modus === "kauf", einzeln = size.preis && k > size.kl && modus === "miete";

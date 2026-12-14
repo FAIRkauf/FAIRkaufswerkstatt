@@ -46,6 +46,7 @@
   --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",system-ui,sans-serif;
   --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;
   --font:var(--body);
+  --schatten:0 1px 2px rgba(0,0,0,.04),0 30px 70px -30px rgba(20,40,38,.28);--schatten-2:0 1px 2px rgba(0,0,0,.05),0 22px 48px -22px rgba(20,40,38,.34);--sanft:cubic-bezier(.2,.7,.2,1);--is24:#8DBCB2;--iw:#EED68C;--ka:#B6C78F;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
@@ -615,6 +616,475 @@ footer a:hover{color:var(--ink)}
   footer a{margin:0 14px 0 0}
 }
 @media(max-width:400px){.dk,.dk.s4,.q{flex-basis:84vw}}
+.fz .el{position:relative;text-align:left}
+.fz .karte{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--schatten);overflow:hidden}
+.fz .karte.salbei{background:var(--sage-soft);border-color:transparent}
+.fz .innen{padding:22px 22px 24px;transform-origin:50% 50%}
+.fz .zweit{position:relative;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--schatten-2);padding:16px 18px 18px;margin:-40px 0 0 auto;width:min(86%,420px)}
+.fz .zweit.breit{width:90%}
+.fz .zweit.links{margin-left:0;margin-right:auto}
+.fz .karte:has(+ .zweit) > .innen{padding-bottom:58px}
+.fz .k-kopf{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.fz .k-klein{font-size:12px;color:var(--ink-3)}
+.fz .k-titel{font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-top:1px}
+.fz .k-tint{font-size:13px;font-weight:500;color:var(--tint)}
+.fz .fzchip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:var(--paper-2);font-size:11.5px;font-weight:500;color:var(--ink-2);white-space:nowrap;line-height:1.3}
+.fz .fzchip.fzok{background:var(--sage-soft);color:var(--sage-deep)}
+.fz .karte.salbei .fzchip.fzok{background:#fff}
+.fz .karte.salbei .fzbox .fzchip.fzok{background:var(--sage-soft)}
+.fz .fzchip.gelb{background:var(--butter);color:var(--ink)}
+.fz .fzchip .sym{font-size:12px}
+.fz .balken{height:6px;border-radius:99px;background:var(--paper-2);overflow:hidden}
+.fz .balken i{display:block;height:100%;width:var(--w);background:var(--sage-deep);border-radius:inherit;transform-origin:left center}
+.fz .balken.salbei i{background:var(--sage)}
+.fz .m-btn{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap}
+.fz .m-btn.dunkel{background:var(--sage-deep);color:#fff}
+.fz .m-btn.hell{background:#fff;color:var(--ink)}
+.fz .m-btn.klein{height:28px;padding:0 12px;font-size:12px}
+.fz .m-btn.rand{height:28px;padding:0 11px;font-size:12px;background:#fff;border:1px solid var(--line-2);color:var(--ink)}
+.fz .fzplus{color:var(--tint);font-weight:600;font-size:12.5px;white-space:nowrap}
+.fz .zahl-gross{font-family:var(--display);font-weight:600;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.fz .zweit-titel{font-size:14px;font-weight:600;margin-bottom:8px}
+.fz .zweit-sub{font-size:11.5px;color:var(--ink-2);margin-top:-6px;line-height:1.4}
+.fz .held{max-width:960px;margin:60px auto 0}
+.fz .held .innen{padding:0}
+.fz .held-gruss{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;background:var(--sage-soft);padding:32px 36px}
+.fz .held-hallo{font-family:var(--display);font-size:clamp(22px,2.3vw,30px);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-top:6px}
+.fz .held-satz{font-size:15.5px;line-height:1.55;color:var(--ink-2);margin-top:10px;max-width:480px}
+.fz .held-knoepfe{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.fz .ring{position:relative;width:168px;height:168px;flex:none}
+.fz .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.fz .ring circle{fill:none;stroke-width:11}
+.fz .ring .spur{stroke:#fff}
+.fz .ring .bogen{stroke:var(--sage-deep);stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:94.75}
+.fz .ring-mitte{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.fz .ring-mitte b{font-size:46px}
+.fz .ring-mitte b small{font-size:18px;margin-left:2px;letter-spacing:0;font-weight:500}
+.fz .ring-mitte > span{font-size:12.5px;color:var(--ink-2);margin-top:5px}
+.fz .held-kacheln{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:18px}
+.fz .kachel{border:1px solid var(--line);border-radius:14px;padding:15px 16px 16px}
+.fz .kachel.fertig{background:var(--sage-soft);border-color:transparent}
+.fz .kachel p{font-size:14.5px;font-weight:500}
+.fz .kachel-zeile{display:flex;align-items:center;gap:10px;margin-top:12px}
+.fz .kachel-zeile .balken{flex:1}
+.fz .kachel-zeile b{font-size:13px;font-weight:500;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fz .kachel span{display:block;font-size:13px;color:var(--ink-2);margin-top:8px;line-height:1.4}
+.fz .schwebe{position:absolute;z-index:3;display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--schatten-2);padding:10px 16px 10px 10px}
+.fz .schwebe .rund{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--butter);font-size:16px;flex:none}
+.fz .schwebe b{display:block;font-size:14px;font-weight:600;letter-spacing:-.01em}
+.fz .schwebe div span{display:block;font-size:12.5px;color:var(--ink-2)}
+.fz .s-foto{right:-30px;top:-24px}
+.fz .fp-balken{margin-top:14px}
+.fz .fzfp{display:grid;margin-top:8px}
+.fz .fzfp li{display:flex;gap:10px;align-items:flex-start;padding:6px 6px;border-bottom:1px solid var(--line)}
+.fz .fzfp li:last-child{border-bottom:0}
+.fz .fzfp li.dran{background:var(--sage-soft);border-radius:9px;border-bottom-color:transparent;padding:6px 10px;margin:1px 0}
+.fz .fp-nr{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;flex:none;font-size:11px;font-weight:500;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+.fz .fzfp li.fertig .fp-nr{background:var(--sage);border-color:var(--sage);color:#fff}
+.fz .fzfp li.dran .fp-nr{background:var(--butter);border-color:var(--butter);color:var(--ink)}
+.fz .fzfp b{font-size:13.5px;font-weight:500;line-height:22px}
+.fz .fzfp li > div > span{font-size:12px;color:var(--ink-2);margin-left:5px}
+.fz .fzfp li > div > span::before{content:"· "}
+.fz .fzfp li.spaeter{opacity:.6}
+.fz .fp-mehr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 3px}
+.fz .fp-mehr p{font-size:12px;color:var(--ink-2)}
+.fz .zweit-kopf{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.fz .zweit-kopf .zweit-titel{margin:0}
+.fz .termine .zweit-sub{margin-top:3px}
+.fz .zweit-knoepfe{display:flex;gap:5px;flex:none}
+.fz .zu-buchen{border:1px solid var(--sage);border-radius:10px;padding:7px 11px 8px;margin-top:10px}
+.fz .zu-buchen > p{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding-bottom:4px;border-bottom:1px solid var(--line);margin-bottom:5px}
+.fz .zu-buchen > div{display:flex;justify-content:space-between;align-items:baseline;gap:2px 12px;flex-wrap:wrap}
+.fz .zu-buchen b{font-size:12.5px;font-weight:500}
+.fz .zu-buchen small{font-size:11px;color:var(--ink-2);margin-left:6px}
+.fz .zu-buchen em{font-style:normal;font-size:11px;color:var(--ink-2)}
+.fz .monat{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-top:10px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.fz .termin{display:grid;grid-template-columns:24px 38px minmax(0,1fr) auto;gap:0 9px;align-items:start;padding:7px 0;border-bottom:1px solid var(--line)}
+.fz .termin:last-child{border-bottom:0;padding-bottom:0}
+.fz .t-tag b{display:block;font-size:16px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.fz .t-tag span{display:block;font-size:10px;color:var(--ink-2);margin-top:2px}
+.fz .t-zeit{font-size:11.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.fz .t-was b{display:block;font-size:12.5px;font-weight:500;line-height:1.3}
+.fz .t-was > span{display:block;font-size:11px;color:var(--ink-2)}
+.fz .t-was p{display:flex;align-items:center;gap:7px;margin-top:4px;font-size:11px}
+.fz .t-was .fzchip{padding:1px 7px;font-size:10.5px}
+.fz .t-was .link{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.fz .termin.vorbei .t-was b,.fz .termin.vorbei .t-tag b{color:var(--ink-2);font-weight:400}
+.fz .t-art{font-size:10.5px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.fz .t-art.beratung{background:#f6ecc4;color:#6b5a17}
+.fz .t-art.foto{background:#fff;color:var(--sage-deep);border:1px solid var(--sage)}
+.fz .dia-innen{display:grid}
+.fz .dia-folie{grid-area:1/1;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity 1.2s cubic-bezier(.45,0,.55,1),visibility 0s linear 1.2s}
+.fz .dia-folie > .karte{flex:1}
+.fz .dia-folie.an{z-index:2;opacity:1;visibility:visible;transition:opacity 1.4s cubic-bezier(.45,0,.55,1),visibility 0s}
+.fz .dia-folie.geht{z-index:1;opacity:1;visibility:visible;transition:none}
+html.ruhig .fz .dia-folie{transition:none}
+html.js:not(.ruhig) .fz [data-wisch] > .dia-innen{transform:scale(1.06)}
+html.js:not(.ruhig) .fz .dia-folie:not(.an):not(.geht) .balken i,html.js:not(.ruhig) .fz .dia-folie:not(.an):not(.geht) .stufen5 i,html.js:not(.ruhig) .fz .dia-folie:not(.an):not(.geht) .weg6::after{transform:scaleX(0)}
+html.js:not(.ruhig) .fz .dia-folie:not(.an):not(.geht) .saeule{transform:scaleY(0)}
+html.js:not(.ruhig) .fz .dia-folie:not(.an):not(.geht) .stufe-p{opacity:0;transform:scale(.3)}
+html.js:not(.ruhig) .fz .dia-folie:not(.an):not(.geht) .strat{opacity:0;transform:translateY(10px)}
+.fz .t-sub{font-size:12px;color:var(--ink-2);margin-top:8px;line-height:1.45}
+.fz .t-sub.eng{margin-top:2px}
+.fz .strategie.oben{margin-top:14px}
+.fz .laufzeit{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;background:var(--butter);border-radius:10px;padding:8px 11px;margin-top:12px}
+.fz .laufzeit b{font-size:12.5px;font-weight:500}
+.fz .laufzeit span{font-size:11px;color:var(--ink-2)}
+.fz .verlauf{margin-top:12px}
+.fz .verlauf li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.4}
+.fz .verlauf li span{color:var(--ink-3);font-variant-numeric:tabular-nums}
+.fz .hilfe{display:flex;align-items:center;gap:12px;background:var(--sage-soft);border-radius:12px;padding:11px 13px;margin-top:14px}
+.fz .hilfe .avatar{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--sage-deep);color:#fff;font-size:13px;font-weight:600;flex:none}
+.fz .hilfe b{display:block;font-size:13px;font-weight:600}
+.fz .hilfe div span{display:block;font-size:11.5px;color:var(--ink-2);line-height:1.4;margin-top:1px}
+.fz .hilfe-knoepfe{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.fz .m-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px}
+.fz .m-kpis div{background:var(--paper);border-radius:9px;padding:7px 10px}
+.fz .m-kpis span{display:block;font-size:10.5px;color:var(--ink-2)}
+.fz .m-kpis b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--tint);font-variant-numeric:tabular-nums;margin-top:1px}
+.fz .m-kpis.stand{margin-top:12px}
+.fz .m-kpis.stand div:first-child b{color:var(--ink)}
+.fz .m-kpis b.nein{color:#a2463f}
+.fz .markt{display:block;width:100%;height:auto;margin:10px 0 4px}
+.fz .m-gitter{stroke:var(--line);stroke-width:1}
+.fz .m-achse{font-size:9px;fill:var(--ink-3);font-variant-numeric:tabular-nums}
+.fz .m-flaeche{fill:var(--sage-soft)}
+.fz .m-linie{fill:none;stroke:var(--sage-deep);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.fz .m-prognose{fill:none;stroke:var(--tint);stroke-width:2;stroke-dasharray:4 4;stroke-linecap:round}
+.fz .m-punkt{fill:#fff;stroke:var(--sage-deep);stroke-width:2}
+html.js:not(.ruhig) .fz .el .m-linie{transition:stroke-dashoffset 2s var(--sanft) .5s}
+html.js:not(.ruhig) .fz .el .m-flaeche,html.js:not(.ruhig) .fz .el .m-prognose,html.js:not(.ruhig) .fz .el .m-punkt{transition:opacity .8s ease 1.9s}
+html.js:not(.ruhig) .fz .el:not(.da) .m-linie,html.js:not(.ruhig) .fz .dia-folie:not(.an):not(.geht) .m-linie{stroke-dashoffset:1;transition:none}
+html.js:not(.ruhig) .fz .el:not(.da) :is(.m-flaeche,.m-prognose,.m-punkt),html.js:not(.ruhig) .fz .dia-folie:not(.an):not(.geht) :is(.m-flaeche,.m-prognose,.m-punkt){opacity:0;transition:none}
+.fz .ablage{display:grid;justify-items:center;gap:4px;text-align:center;border:1.5px dashed var(--sage);border-radius:12px;padding:16px 14px;margin-top:14px;background:var(--paper)}
+.fz .ablage .sym{font-size:20px;color:var(--tint)}
+.fz .ablage b{font-size:13px;font-weight:500}
+.fz .ablage span{font-size:11px;color:var(--ink-2)}
+.fz .dateien li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.fz .dateien li:last-child{border-bottom:0}
+.fz .dateien .sym{font-size:16px;color:var(--ink-3)}
+.fz .dateien b{display:block;font-size:12.5px;font-weight:500}
+.fz .dateien div span{display:block;font-size:11px;color:var(--tint)}
+.fz .dateien .fzchip{padding:2px 9px;font-size:10.5px}
+.fz .blaetter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.fz .blatt{border:1px solid var(--line);border-radius:10px;padding:11px 12px 12px;background:#fff}
+.fz .blatt-titel{font-size:11px;font-weight:600;display:flex;justify-content:space-between;gap:6px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.fz .blatt-titel span{font-weight:400;color:var(--ink-3)}
+.fz .blatt-kopf{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-top:9px}
+.fz .blatt dl{margin:6px 0 0;display:grid;gap:3px}
+.fz .blatt dt{font-size:10.5px;color:var(--ink-3)}
+.fz .blatt dd{margin:0 0 4px;font-size:12px;min-height:15px}
+.fz .blatt dd i{display:block;height:12px;margin-top:2px;border-radius:2px;background:var(--ink)}
+.fz .besorgen{background:var(--paper);border-radius:10px;padding:9px 12px;margin-top:10px}
+.fz .besorgen b{display:block;font-size:12.5px;font-weight:600}
+.fz .besorgen span{display:block;font-size:11.5px;color:var(--ink-2);margin-top:1px}
+.fz .portal-tab{margin-top:14px}
+.fz .pt-zeile{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px;font-variant-numeric:tabular-nums}
+.fz .pt-zeile > span:not(:first-child){text-align:right}
+.fz .pt-zeile > span:first-child{display:flex;align-items:center;gap:7px;font-weight:500}
+.fz .pt-zeile > span:first-child i{width:8px;height:8px;border-radius:50%;flex:none}
+.fz .pt-zeile .balken{grid-column:1/-1;height:5px}
+.fz .pt-kopf{font-size:10.5px;color:var(--ink-3);padding-top:0}
+.fz .pt-kopf > span:first-child{font-weight:400}
+.fz .pt-summe{border-bottom:0;font-weight:600}
+.fz .pt-summe > span:first-child{font-weight:600}
+.fz .bericht{background:var(--paper);border-radius:12px;padding:11px 13px 12px;margin-top:12px}
+.fz .bericht-kopf{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fz .bericht-kopf b{font-size:13px;font-weight:600}
+.fz .bericht-zahlen{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:8px;font-size:11.5px;color:var(--ink-2)}
+.fz .bericht-zahlen b{font-size:14px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.fz .bericht-zahlen em{font-style:normal;font-size:11px}
+.fz .bericht > p{font-size:11.5px;line-height:1.5;color:var(--ink-2);margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.fz .bericht > p b{color:var(--ink);font-weight:500}
+.fz .berichte{margin-top:8px}
+.fz .berichte li{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:10px;padding:7px 2px;border-bottom:1px solid var(--line);font-size:12px}
+.fz .berichte li:last-child{border-bottom:0}
+.fz .berichte b{font-weight:500}
+.fz .berichte span{color:var(--ink-2);font-variant-numeric:tabular-nums}
+.fz .berichte .link{text-decoration:underline;text-underline-offset:3px}
+.fz .gaeste{margin-top:10px}
+.fz .gaeste li{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.fz .gaeste li:last-child{border-bottom:0}
+.fz .g-zeit{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.fz .gaeste b{font-size:12.5px;font-weight:500}
+.fz .gaeste .fzchip{padding:2px 9px;font-size:10.5px}
+.fz .gaeste .fzchip .sym{font-size:11px}
+.fz .qr{display:flex;align-items:center;gap:11px;background:var(--sage-soft);border-radius:12px;padding:10px 12px;margin-top:12px}
+.fz .qr-ico{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;background:#fff;color:var(--sage-deep);font-size:17px;flex:none}
+.fz .qr > div{flex:1;min-width:0}
+.fz .qr b{display:block;font-size:12.5px;font-weight:600}
+.fz .qr div span{display:block;font-size:11px;color:var(--ink-2);line-height:1.4}
+.fz .vorab{display:grid;gap:5px;border:1px solid var(--line);border-radius:12px;padding:9px 12px 10px;margin-top:8px}
+.fz .vorab p{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.fz .vorab span{font-size:12px;line-height:1.35}
+.fz .vorab span::before{content:"„";color:var(--ink-3)}
+.fz .vorab span::after{content:"“";color:var(--ink-3)}
+.fz .gefallen.nein{margin-top:6px}
+.fz .gefallen.nein > span:first-child{color:#a2463f}
+.fz .gefallen.nein .fzchip{background:#f6e4e2;color:#7d3832}
+.fz .preis-zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.fz .fzbox{background:#fff;border-radius:12px;padding:10px 13px 11px}
+.fz .box-titel{font-size:11.5px;color:var(--ink-2)}
+.fz .box-titel.info{text-decoration:underline dotted;text-underline-offset:3px}
+.fz .box-zeile{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:3px}
+.fz .box-zeile b{font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
+.fz .box-zeile b.wunsch{color:#76601a}
+.fz .fzbox p:not(.box-titel){font-size:11px;line-height:1.4;color:var(--ink-2);margin-top:4px}
+.fz .fzbox .link{text-decoration:underline;text-underline-offset:3px}
+.fz .stufen5{display:flex;gap:3px}
+.fz .stufen5 i{width:15px;height:5px;border-radius:99px;background:#dedad0;transform-origin:left center}
+.fz .stufen5 i.an{background:var(--butter-2)}
+.fz .strategie{background:#fff;border-radius:12px;padding:12px 13px 12px;margin-top:8px}
+.fz .strategie-titel{font-size:13px;font-weight:600}
+.fz .leiter{position:relative;height:44px;margin-top:6px}
+.fz .leiter-spur{position:absolute;left:0;right:0;top:11px;height:5px;border-radius:99px;display:flex;overflow:hidden}
+.fz .leiter-spur i{display:block;height:100%}
+.fz .leiter-spur i:nth-child(1){flex:27;background:var(--sage-soft)}
+.fz .leiter-spur i:nth-child(2){flex:28.8;background:var(--paper-2)}
+.fz .leiter-spur i:nth-child(3){flex:44.2;background:#f6e4e2}
+.fz .stufe-p{position:absolute;top:3px;width:21px;height:21px;margin-left:-10.5px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;font-size:10.5px;font-weight:500;display:inline-flex;align-items:center;justify-content:center}
+.fz .stufe-p.gewaehlt{background:var(--ink);color:#fff}
+.fz .mw{position:absolute;left:27%;top:24px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:10px;color:var(--ink-2)}
+.fz .mw::before{content:"";width:2px;height:7px;background:var(--ink);margin-bottom:1px}
+.fz .leiter-text{display:flex;justify-content:space-between;gap:10px;font-size:10px;margin-top:1px}
+.fz .leiter-text span:first-child{color:var(--tint);white-space:nowrap}
+.fz .leiter-text span:last-child{color:#a2463f;text-align:right}
+.fz .strats{display:grid;gap:3px;margin-top:8px}
+.fz .strat-kopfzeile,.fz .strat{display:grid;grid-template-columns:16px minmax(0,1.8fr) minmax(0,1fr) minmax(0,1fr);gap:0 8px;align-items:center}
+.fz .strat-kopfzeile{font-size:9.5px;color:var(--ink-3);padding:0 9px 1px}
+.fz .strat{border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:11.5px;font-variant-numeric:tabular-nums}
+.fz .strat.gewaehlt{background:var(--sage-soft);border-color:var(--ink)}
+.fz .s-bu{font-weight:600}
+.fz .s-preis{white-space:nowrap}
+.fz .s-preis b{font-size:12.5px;font-weight:600}
+.fz .s-preis i{font-style:normal;color:var(--ink-2);font-size:11px;margin-left:4px}
+.fz .s-preis .fzchip{margin-left:5px;padding:0 6px;font-size:9.5px}
+.fz .s-erg{font-weight:500}
+.fz .s-erg.gut{color:var(--tint)}
+.fz .s-erg.knapp{color:#a2463f}
+.fz .vergleich{display:grid;gap:4px;margin-top:8px}
+.fz .vergleich li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 9px;background:var(--paper);border-radius:9px;padding:6px 10px}
+.fz .v-ico{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;background:#fff;color:var(--tint);font-size:14px;flex:none}
+.fz .vergleich b{display:block;font-size:12.5px;font-weight:500}
+.fz .vergleich div span{display:block;font-size:11px;color:var(--ink-2)}
+.fz .v-rechts{display:flex;align-items:center;gap:7px}
+.fz .v-rechts em{font-style:normal;font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fz .v-rechts .fzchip{padding:1px 7px;font-size:10.5px}
+.fz .v-fuss{font-size:10.5px;color:var(--ink-3);margin-top:7px;line-height:1.4}
+.fz .ul-zahl{display:flex;align-items:baseline;gap:10px;margin-top:10px}
+.fz .ul-zahl b{font-size:36px}
+.fz .ul-zahl > span{font-size:14px;color:var(--ink-2)}
+.fz .ul-balken{margin-top:10px}
+.fz .dok{margin-top:8px}
+.fz .dok li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.fz .dok li:first-child{border-top:0}
+.fz .dok b{display:block;font-size:12.5px;font-weight:500}
+.fz .dok small{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--tint);margin-top:1px}
+.fz .dok .fzchip{padding:2px 9px;font-size:10.5px}
+.fz .geschwaerzt{display:grid;gap:6px;margin-top:2px;font-size:12px;color:var(--ink-2)}
+.fz .geschwaerzt div{display:flex;align-items:center;gap:9px}
+.fz .geschwaerzt i{display:inline-block;height:11px;border-radius:3px;background:var(--ink)}
+.fz .schutz{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink-2);margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+.fz .schutz .sym{color:var(--tint);font-size:13px}
+.fz .fzkpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.fz .fzkpi{background:var(--paper);border-radius:12px;padding:11px 13px 12px}
+.fz .fzkpi > span{display:block;font-size:11.5px;color:var(--ink-2)}
+.fz .fzkpi b{display:block;font-size:clamp(20px,1.9vw,26px);margin-top:4px}
+.fz .fzkpi p{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:5px;font-size:10.5px;color:var(--ink-3)}
+.fz .diagramm-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:16px}
+.fz .diagramm-kopf b{font-size:12.5px;font-weight:600}
+.fz .legende{display:flex;gap:11px;flex-wrap:wrap;font-size:11px;color:var(--ink-2)}
+.fz .legende i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}
+.fz .saeulen{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:end;height:140px;margin-top:8px;padding-top:18px;border-bottom:1px solid var(--line)}
+.fz .saeule{position:relative;display:flex;flex-direction:column-reverse;gap:1.5px;height:var(--h);transform-origin:bottom center}
+.fz .saeule i{display:block;border-radius:2px}
+.fz .saeule i:last-child{border-radius:5px 5px 2px 2px}
+.fz .saeule .is{background:var(--is24)}
+.fz .saeule .iw{background:var(--iw)}
+.fz .saeule .ka{background:var(--ka)}
+.fz .saeule em{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-4px);font-style:normal;font-size:10px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fz .saeule.jetzt em{color:var(--ink);font-weight:600}
+.fz .achse{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:5px;font-size:10px;color:var(--ink-3);text-align:center;font-variant-numeric:tabular-nums}
+.fz .achse span:last-child{color:var(--ink);font-weight:500}
+.fz .portale{display:grid;gap:9px}
+.fz .portal-kopf{display:flex;justify-content:space-between;gap:10px;font-size:12px}
+.fz .portal-kopf span:first-child{display:flex;align-items:center;gap:7px;font-weight:500}
+.fz .portal-kopf i{display:inline-block;width:8px;height:8px;border-radius:50%}
+.fz .portal-kopf span:last-child{color:var(--ink-2);font-variant-numeric:tabular-nums}
+.fz .portal .balken{height:6px;margin-top:5px}
+.fz .leute{margin-top:12px}
+.fz .leute li{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.fz .leute li:first-child{border-top:0}
+.fz .leute li.offen{display:block;background:var(--paper);border:0;border-radius:12px;padding:10px 12px 11px;margin-bottom:3px}
+.fz .leute li.offen + li{border-top:0}
+.fz .l-kopf{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fz .leute .punkt{width:26px;height:26px;border-radius:50%;background:var(--paper-2);display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:500;color:var(--ink-2);flex:none}
+.fz .leute li.offen .punkt{background:var(--sage-soft);color:var(--sage-deep)}
+.fz .leute .l-text{flex:1;min-width:0}
+.fz .leute b{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;font-weight:500}
+.fz .leute b .fzchip{padding:0 7px;font-size:10px;border:1px solid var(--sage)}
+.fz .leute small{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-2);margin-top:1px}
+.fz .leute small .sym{color:var(--tint)}
+.fz .leute li > .fzchip{padding:2px 9px;font-size:10.5px}
+.fz .schalter{display:inline-flex;background:var(--paper-2);border-radius:999px;padding:2px;font-size:10.5px;white-space:nowrap;flex:none}
+.fz .schalter span{padding:4px 9px;border-radius:999px;color:var(--ink-2)}
+.fz .schalter span.an{background:var(--sage);color:#fff;font-weight:500}
+.fz .weg6{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:11px}
+.fz .weg6::before,.fz .weg6::after{content:"";position:absolute;top:3.5px;height:2px;left:8.33%;border-radius:2px}
+.fz .weg6::before{right:8.33%;background:#dcd8cf}
+.fz .weg6::after{width:33.33%;background:var(--sage-deep);transform-origin:left center}
+.fz .weg6 > span{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;font-size:10px;line-height:1.25;color:var(--ink-2);text-align:center;hyphens:manual}
+.fz .weg6 > span::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff;border:1.5px solid #cfcac0;box-sizing:border-box;margin-bottom:5px}
+.fz .weg6 > span.ja::before{background:var(--sage-deep);border-color:var(--sage-deep)}
+.fz .weg6 > span.jetzt{color:var(--ink);font-weight:500}
+.fz .weg6 > span.jetzt::before{width:17px;height:17px;margin:-4px 0 1px;border:3px solid var(--sage-deep)}
+.fz .weg6 .l-kurz{display:none}
+.fz .l-status{font-size:11.5px;margin-top:7px}
+.fz .l-status span{color:var(--ink-2)}
+.fz .l-bewertung{display:flex;align-items:center;flex-wrap:wrap;gap:5px 9px;background:var(--sage-soft);border-radius:10px;padding:7px 10px;margin-top:8px;font-size:11px;color:var(--ink-2)}
+.fz .l-bewertung .fzchip{background:#fff;padding:1px 8px;font-size:10.5px}
+.fz .l-noten{color:var(--ink)}
+.fz .sterne{color:#efbf3a;letter-spacing:1px;font-size:12.5px}
+.fz .sterne i{font-style:normal;color:#d9d5cb}
+.fz .urteil{display:flex;align-items:baseline;gap:7px;margin-top:8px}
+.fz .urteil .sterne{font-size:15px}
+.fz .urteil b{font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}
+.fz .urteil span:last-child{font-size:12px;color:var(--ink-2)}
+.fz .noten{display:grid;gap:6px;margin-top:8px}
+.fz .fznote{display:grid;grid-template-columns:64px minmax(0,1fr) 12px;align-items:center;gap:10px;font-size:12px}
+.fz .fznote b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.fz .gefallen{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:10px;font-size:11.5px}
+.fz .gefallen > span:first-child{color:var(--tint);margin-right:2px}
+.fz .gefallen .fzchip{padding:2px 9px;font-size:10.5px;background:var(--sage-soft);color:var(--sage-deep)}
+.fz .zeile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:center;max-width:1060px;margin:0 auto;padding-top:120px}
+.fz .zeile.um .text{order:2}
+.fz .nr{font-size:13px;font-weight:600;color:var(--tint);text-transform:uppercase;letter-spacing:.09em;font-variant-numeric:tabular-nums}
+.fz .zeile .text h3{font-size:clamp(27px,2.6vw,36px);line-height:1.12;letter-spacing:-.03em;font-weight:700;margin-top:14px;text-wrap:balance}
+.fz .zeile .text > p:not(.nr){font-size:18px;line-height:1.55;color:var(--ink-2);margin-top:16px;text-wrap:pretty}
+.fz .punkte{margin-top:24px;display:grid;gap:12px}
+.fz .punkte li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.45}
+.fz .punkte .sym{color:var(--tint);margin-top:3px}
+html.js:not(.ruhig) .fz [data-wisch]{will-change:clip-path}
+html.js:not(.ruhig) .fz [data-wisch="links"]{clip-path:inset(0 100% 0 0 round 22px)}
+html.js:not(.ruhig) .fz [data-wisch="rechts"]{clip-path:inset(0 0 0 100% round 22px)}
+html.js:not(.ruhig) .fz [data-wisch="unten"]{clip-path:inset(100% 0 0 0 round 22px)}
+html.js:not(.ruhig) .fz [data-wisch="oben"]{clip-path:inset(0 0 100% 0 round 22px)}
+html.js:not(.ruhig) .fz [data-wisch] > .innen{transform:scale(1.06)}
+html.js:not(.ruhig) .fz .el .balken i,html.js:not(.ruhig) .fz .el .stufen5 i,html.js:not(.ruhig) .fz .el .weg6::after{transition:transform 1.2s var(--sanft) .45s}
+html.js:not(.ruhig) .fz .el:not(.da) .balken i,html.js:not(.ruhig) .fz .el:not(.da) .stufen5 i,html.js:not(.ruhig) .fz .el:not(.da) .weg6::after{transform:scaleX(0)}
+html.js:not(.ruhig) .fz .el .saeule{transition:transform 1s var(--sanft);transition-delay:calc(.35s + var(--j) * 80ms)}
+html.js:not(.ruhig) .fz .el:not(.da) .saeule{transform:scaleY(0)}
+html.js:not(.ruhig) .fz .el .saeule em{transition:opacity .6s ease;transition-delay:calc(.9s + var(--j) * 80ms)}
+html.js:not(.ruhig) .fz .el:not(.da) .saeule em{opacity:0}
+html.js:not(.ruhig) .fz .el .stufe-p{transition:opacity .5s ease,transform .7s var(--sanft);transition-delay:calc(.8s + var(--j) * 120ms)}
+html.js:not(.ruhig) .fz .el:not(.da) .stufe-p{opacity:0;transform:scale(.3)}
+html.js:not(.ruhig) .fz .el .strat{transition:opacity .7s var(--sanft),transform .7s var(--sanft);transition-delay:calc(.9s + var(--j) * 90ms)}
+html.js:not(.ruhig) .fz .el:not(.da) .strat{opacity:0;transform:translateY(12px)}
+html.js:not(.ruhig) .fz .el .ring .bogen{transition:stroke-dashoffset 1.8s var(--sanft) .5s}
+html.js:not(.ruhig) .fz .el:not(.da) .ring .bogen{stroke-dashoffset:326.73}
+html.js:not(.ruhig) .fz .el .zweit,html.js:not(.ruhig) .fz .el .schwebe{transition:opacity .9s var(--sanft),transform .9s var(--sanft);transition-delay:.7s}
+html.js:not(.ruhig) .fz .el:not(.da) .zweit{opacity:0;transform:translateY(36px)}
+html.js:not(.ruhig) .fz .el:not(.da) .schwebe{opacity:0;transform:translateY(24px) scale(.96)}
+html.js:not(.ruhig) .fz .held .karte{animation:auftritt 1.3s var(--sanft) .25s both}
+html.js:not(.ruhig) .fz .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s both}
+@keyframes auftritt{from{clip-path:inset(100% 0 0 0 round 22px)}to{clip-path:inset(0 0 0 0 round 22px)}}
+@keyframes ruhe{from{transform:scale(1.06)}to{transform:none}}
+@media (max-width:1180px){
+.fz .s-foto{right:16px}
+}
+@media (max-width:980px){
+.fz .nav-links{display:none}
+.fz .zeile{grid-template-columns:1fr;gap:40px;padding-top:104px;max-width:560px}
+.fz .zeile.um .text{order:0}
+.fz .extras{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fz .zahlen{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+.fz .held-kacheln{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:700px){
+.fz .wrap,.fz .nav-in{padding:0 20px}
+.fz .logo .zusatz{display:none}
+.fz .nav-in{gap:10px}
+.fz .nav .btn{display:none}
+.fz .buehne{padding-top:56px}
+.fz .btn{white-space:normal;height:auto;min-height:48px;padding:12px 22px;line-height:1.25;text-align:center}
+.fz .held{margin-top:44px}
+.fz .held-gruss{grid-template-columns:1fr;gap:18px;padding:24px 20px 24px}
+.fz .ring{width:136px;height:136px;order:-1}
+.fz .ring-mitte b{font-size:38px}
+.fz .ring-mitte b small{font-size:15px}
+.fz .ring-mitte > span{font-size:11.5px;margin-top:3px}
+.fz .held-satz{font-size:15px}
+.fz .held-kacheln{gap:8px;padding:12px}
+.fz .kachel{padding:13px 12px 13px}
+.fz .kachel p{font-size:14px}
+.fz .kachel span{font-size:12px}
+.fz .schwebe{padding:9px 13px 9px 9px;gap:9px}
+.fz .schwebe .rund{width:30px;height:30px;font-size:15px}
+.fz .schwebe b{font-size:13px}
+.fz .s-foto{right:10px}
+.fz .innen{padding:18px 16px 20px}
+.fz .k-kopf{flex-direction:column;gap:8px}
+.fz .zweit,.fz .zweit.breit{width:auto;margin:-26px 10px 0 10px;padding:14px 14px 16px}
+.fz .zweit.links{margin:-26px 10px 0 10px}
+.fz .karte:has(+ .zweit) > .innen{padding-bottom:44px}
+.fz .zweit-kopf{flex-direction:column;align-items:flex-start;gap:8px}
+.fz .blaetter{grid-template-columns:1fr}
+.fz .blatt dl{grid-template-columns:auto 1fr;gap:2px 10px;align-items:center}
+.fz .blatt dd{margin:0}
+.fz .pt-zeile{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:4px 6px;font-size:11.5px}
+.fz .qr{flex-wrap:wrap}
+.fz .qr .m-btn{margin-left:43px}
+.fz .zu-buchen small{display:block;margin-left:0}
+.fz .l-kopf .l-text{flex-basis:calc(100% - 36px)}
+.fz .termin{grid-template-columns:22px 34px minmax(0,1fr)}
+.fz .t-art{grid-column:3;justify-self:start;margin-top:5px}
+.fz .preis-zwei{grid-template-columns:1fr}
+.fz .leiter-text span:last-child{max-width:60%}
+.fz .strat-kopfzeile{display:none}
+.fz .strat,.fz .strat-kopfzeile{grid-template-columns:14px minmax(0,1fr) auto;row-gap:1px}
+.fz .s-dauer{grid-column:2}
+.fz .s-erg{grid-column:3;grid-row:2}
+.fz .s-dauer,.fz .s-erg{font-size:11px}
+.fz .fzkpi p .vw{display:none}
+.fz .saeulen{gap:5px;height:130px}
+.fz .achse{gap:5px;font-size:9px}
+.fz .saeule em{display:none}
+.fz .saeule.jetzt em{display:block}
+.fz .schalter{margin-left:36px}
+.fz .weg6 > span{font-size:9px}
+.fz .weg6 .l-lang{display:none}
+.fz .zahlen{gap:32px 20px;margin-top:88px}
+.fz .zahl span{font-size:14px}
+.fz .s{padding-top:100px}
+.fz .zeile .text > p:not(.nr){font-size:17px}
+.fz .extras{grid-template-columns:1fr;margin-top:96px}
+.fz .schritte{grid-template-columns:1fr;gap:32px}
+.fz .schritte::before{left:22px;right:auto;top:22px;bottom:22px;width:1px;height:auto}
+.fz .schritt{padding-left:66px}
+.fz .schritt i{position:absolute;left:0;top:0}
+.fz .schritt h3{margin-top:8px}
+.fz .fragen{grid-template-columns:1fr}
+.fz .fragen summary{padding:20px 22px;font-size:17px}
+.fz .fragen .a{padding:0 22px 22px}
+.fz .schluss{margin-top:100px;padding:64px 22px;border-radius:22px}
+.fz footer a{margin:0 14px 0 0}
+}
+
+/* ---------- Sieben Phasen mit Dashboard-Dias (Julija 14.12.): Bausteine und Bewegung der Eigentümerdashboard-Seite, eingegrenzt auf .fz ---------- */
+.fz .head{margin-bottom:0}
+.fz .zeile{padding-top:96px}
+.fz .text .nr{color:var(--tint)}
+.fz .text h3{color:var(--ink)}
+.fz .text p b{color:var(--ink);font-weight:600}
+.fz .werkzeug{font-size:15px;color:var(--ink-2);margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.fz .werkzeug b{color:var(--ink);font-weight:500}
+.fz .dia-innen{min-height:480px}
+.fz .dia-folie > .karte{display:flex;flex-direction:column}
+.fz .dia-folie > .karte > .innen{flex:1}
+.fz .verlauf em{font-style:normal}
+.fz .fz-note{margin-top:40px}
+@media (max-width:980px){.fz .zeile{padding-top:72px}}
+@media (max-width:700px){.fz .dia-innen{min-height:580px}}
 </style>
 </head>
 <body id="top">
@@ -787,93 +1257,299 @@ footer a:hover{color:var(--ink)}
     </div>
   </div>
 </section>
-<!-- ============ DASHBOARD ============ -->
-<section class="s" id="dashboard">
+<!-- ============ DASHBOARD + FAHRPLAN: sieben Phasen mit Dashboard-Dias ============ -->
+<section class="s fz" id="dashboard">
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Dein Dashboard</p>
-      <h2 class="h2">Alles, was zwischen den Terminen passiert, <span class="soft">passiert hier.</span></h2>
-      <p class="sub">Anfragen, Status jedes Interessenten, Termine, Unterlagen, Zahlen. Du liest keine einzige Mail, du triffst nur Entscheidungen.</p>
-    </div>
-    <div class="dash">
-      <div class="dk">
-        <div class="dk-h"><h3>Interessenten</h3><span class="more">9 Anfragen · 3 noch ungeprüft</span></div>
-        <ul class="lead-list">
-          <li><span class="av n">I9</span><div><div class="t">Interessent 9</div><div class="u">Exposé geöffnet · als Nächstes: Selbstauskunft</div></div><span class="chip neu">Neu</span></li>
-          <li><span class="av">I8</span><div><div class="t">Interessent 8</div><div class="u">Selbstauskunft vollständig · Finanzierung bestätigt</div></div><span class="mini">Einladen</span></li>
-          <li><span class="av">I7</span><div><div class="t">Interessent 7</div><div class="u">Besichtigung Sa 11:00 · als Nächstes: Rückmeldung</div></div><span class="chip ok">Termin</span></li>
-          <li><span class="av">I5</span><div><div class="t">Interessent 5</div><div class="u">Besichtigt, Rückmeldung „sehr interessiert“ · als Nächstes: <span data-kauf="Kaufangebot" data-miete="Mietvertrag">Kaufangebot</span></div></div><span class="chip warn">Angebot</span></li>
-          <li><span class="av n">I3</span><div><div class="t">Interessent 3</div><div class="u">Abgesagt · Grund: Finanzierung nicht möglich</div></div><span class="chip">Absage</span></li>
-        </ul>
-        <p class="dk-f">Interessenten erscheinen ohne Klarnamen, bis du sie zu einem Termin einlädst.</p>
-      </div>
-      <div class="dk">
-        <div class="dk-h"><h3>Zahlen und Berichte</h3><span class="more">alle Portale</span></div>
-        <div class="kpis vier">
-          <div class="kpi"><div class="n">1.284</div><div class="l">Aufrufe gesamt</div></div>
-          <div class="kpi"><div class="n">37</div><div class="l">auf Merklisten</div></div>
-          <div class="kpi"><div class="n">9</div><div class="l">Anfragen</div><div class="d">3 noch ungeprüft</div></div>
-          <div class="kpi"><div class="n">2</div><div class="l">Finanzierung bestätigt</div></div>
-        </div>
-        <div class="bars-t">Aufrufe je Woche · Freitag bis Freitag</div>
-        <div class="bars" aria-hidden="true">
-          <div style="height:38%" data-d="KW 45" data-v="156"></div><div style="height:52%" data-d="KW 46" data-v="214"></div><div style="height:47%" data-d="KW 47" data-v="193"></div><div style="height:72%" data-d="KW 48" data-v="298"></div><div class="hi" style="height:100%" data-d="KW 49" data-v="412"></div><div style="height:30%" data-d="läuft" data-v="124"></div>
-        </div>
-        <div class="empf"><b>Vermarktungsbericht 3</b> · 28.11. bis 5.12.: 412 Aufrufe (+18 % zum Zeitraum davor), 37 Merklisten, 9 Anfragen, mit unserer Einschätzung. Als PDF und per E-Mail.</div>
-      </div>
-      <div class="dk s4">
-        <div class="dk-h"><h3>Termine und nächste Schritte</h3><span class="more">Kalender</span></div>
-        <ul class="term">
-          <li><div class="d"><b>6.</b><span>Sa</span></div><div><div class="t">11:00 · Besichtigung</div><div class="u">Interessent 7 und Interessent 8 · Gästeliste steht</div></div></li>
-          <li><div class="d"><b>7.</b><span>So</span></div><div><div class="t">14:00 · Besichtigung</div><div class="u">Interessent 5, zweiter Termin mit Gutachter</div></div></li>
-          <li><div class="d"><b>9.</b><span>Di</span></div><div><div class="t">17:00 · Beratung per Video</div><div class="u">30 Minuten, Preis und Rückmeldungen</div></div></li>
-          <li><div class="d"><b>12.</b><span>Fr</span></div><div><div class="t">Vermarktungsbericht 4</div><div class="u">kommt als PDF und per E-Mail</div></div></li>
-          <li><div class="d"><b>31.</b><span>Jan</span></div><div><div class="t">Laufzeit Werkbank</div><div class="u">noch 7 Wochen, danach monatlich kündbar</div></div></li>
-        </ul>
-        <div class="ph-btns dk-b"><span>Termin anfragen</span></div>
-      </div>
-      <div class="dk s4">
-        <div class="dk-h"><h3>Unterlagen</h3><span class="more">4 von 5 Pflichtunterlagen</span></div>
-        <div class="prog" style="margin:0 0 12px"><i></i></div>
-        <ul class="docs">
-          <li><span class="st ok">✓</span>Grundbuchauszug<span class="r">liegt vor · geschwärzt</span></li>
-          <li><span class="st ok">✓</span>Grundriss<span class="r">liegt vor</span></li>
-          <li><span class="st ok">✓</span>Energieausweis<span class="r">gültig bis 2034</span></li>
-          <li><span class="st du">!</span>Teilungserklärung<span class="r">du bist dran</span></li>
-          <li><span class="st ok">✓</span>Wohnflächenberechnung<span class="r">besorgen wir</span></li>
-        </ul>
-        <p class="dk-f">🔒 Bevor Interessenten eine Unterlage sehen, schwärzen wir Namen, Geburtsdaten und Bankangaben. Das Original bleibt bei uns.</p>
-      </div>
-      <div class="dk s4">
-        <div class="dk-h"><h3>Als Nächstes</h3><span class="more">Phase 4 von 7</span></div>
-        <div class="offer">
-          <div class="n sm">Sa, 6. Dez., 11:00 Uhr</div><div class="u">Besichtigung · Interessent 7 und Interessent 8</div>
-          <ul><li>3 Anfragen warten auf Prüfung</li><li>Teilungserklärung hochladen</li><li>Rückmeldung von Interessent 5 lesen</li></ul>
-        </div>
-        <div class="dk-sub">Was zuletzt passiert ist</div>
-        <ul class="log">
-          <li><span>heute 09:12</span>Interessent 9 hat das Exposé geöffnet</li>
-          <li><span>gestern</span>Selbstauskunft von Interessent 8 vollständig</li>
-          <li><span>Di 18:40</span>Rückmeldung von Interessent 5 eingegangen</li>
-        </ul>
-      </div>
-    </div>
-    <p class="wisch" aria-hidden="true"><span><i>←</i> Wischen für die nächste Karte <i>→</i></span></p>
-    <p class="note">Beispielhafte Darstellung. Interessenten erscheinen im Dashboard ohne Klarnamen, bis sie zu einem Termin eingeladen sind.</p>
-  </div>
-</section>
-<!-- ============ ABLAUF ============ -->
-<section class="s" id="ablauf">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">Dein Fahrplan</p>
       <h2 class="h2">Sieben Phasen. <span class="soft" data-kauf="Bis der Notar unterschreibt." data-miete="Bis der Mietvertrag unterschrieben ist.">Bis der Notar unterschreibt.</span></h2>
       <p class="sub">Jede Phase zeigt, was du machst und was das Dashboard übernimmt. Dazu das Werkzeug, das dort am meisten bringt.</p>
     </div>
-    <div class="fp">
-      <div class="fp-l"><div class="fp-list"><button type="button" class="fp-item on" data-i="0" onclick="fahrplan(0)" aria-pressed="true"><span class="z">1</span><span class="fp-t"><b>Den richtigen Preis finden</b><span>Preis</span></span></button><button type="button" class="fp-item" data-i="1" onclick="fahrplan(1)" aria-pressed="false"><span class="z">2</span><span class="fp-t"><b>Unterlagen und Bilder</b><span>Vorbereitung</span></span></button><button type="button" class="fp-item" data-i="2" onclick="fahrplan(2)" aria-pressed="false"><span class="z">3</span><span class="fp-t"><b>Auf drei Portalen online</b><span>Sichtbar</span></span></button><button type="button" class="fp-item" data-i="3" onclick="fahrplan(3)" aria-pressed="false"><span class="z">4</span><span class="fp-t"><b>Die richtigen Interessenten</b><span>Anfragen</span></span></button><button type="button" class="fp-item" data-i="4" onclick="fahrplan(4)" aria-pressed="false"><span class="z">5</span><span class="fp-t"><b>Du zeigst dein Zuhause</b><span>Besichtigungen</span></span></button><button type="button" class="fp-item" data-i="5" onclick="fahrplan(5)" aria-pressed="false"><span class="z">6</span><span class="fp-t"><b data-kauf="Entscheiden und beurkunden" data-miete="Entscheiden und unterschreiben">Entscheiden und beurkunden</b><span data-kauf="Angebot und Notar" data-miete="Mietvertrag">Angebot und Notar</span></span></button><button type="button" class="fp-item" data-i="6" onclick="fahrplan(6)" aria-pressed="false"><span class="z">7</span><span class="fp-t"><b>Schlüssel übergeben</b><span>Übergabe</span></span></button></div><p class="fp-tool" data-i="0">Werkzeug dazu: <b>Preis und Strategie</b> mit Bewertung, Marktanalyse und Startpreis.</p><p class="fp-tool" data-i="1" hidden>Werkzeuge dazu: <b>Unterlagen komplett</b>, <b>Profi-Fotos</b>, Extra <b>Bildpflege</b>.</p><p class="fp-tool" data-i="2" hidden>Extras dazu: <b>Flyer und Nachbarschaftsbriefe</b>, <b data-kauf="Verkaufsschild" data-miete="Vermietungsschild">Verkaufsschild</b>.</p><p class="fp-tool" data-i="3" hidden>Werkzeug dazu: <b>Betreuung</b> mit monatlichem Resonanzgespräch.</p><p class="fp-tool" data-i="4" hidden>Werkzeug dazu: <b>Workshop Besichtigung und Verhandlung</b>, 90 Minuten per Video.</p><p class="fp-tool" data-i="5" hidden>Werkzeug dazu: <b data-kauf="Angebot und Notar" data-miete="Mietvertrag und Übergabe">Angebot und Notar</b>. <span data-kauf="Wir prüfen auf Plausibilität, nicht rechtlich. Den Vertrag prüft der Notar." data-miete="Mietvertrag aus geprüfter Vorlage mit deinen Daten, rechtlich prüft ihn nur ein Anwalt.">Wir prüfen auf Plausibilität, nicht rechtlich. Den Vertrag prüft der Notar.</span></p><p class="fp-tool" data-i="6" hidden>Extra dazu: <b>Übergabeprotokoll online</b>.</p></div>
-      <div class="phone-wrap" aria-label="Beispielhafte Darstellung des Fahrplans im Eigentümerdashboard"><div class="phone"><div class="phone-screen"><div class="phone-notch"></div><div class="ph-top"><span class="ph-logo"><b>FAIRkaufs</b>WERKSTATT</span><span class="ph-av">SK</span></div><div class="ph-body fp-scr" data-i="0"><div class="ph-card"><div class="ph-eyebrow" data-kauf="Dein Verkaufsfahrplan" data-miete="Dein Vermietungsfahrplan">Dein Verkaufsfahrplan</div><div class="ph-h">Phase 1: Den richtigen Preis finden</div><div class="ph-ring"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="35" fill="none" stroke="#e7efed" stroke-width="9"/><circle cx="42" cy="42" r="35" fill="none" stroke="#394746" stroke-width="9" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="189" transform="rotate(-90 42 42)"/><text x="42" y="47" text-anchor="middle" font-size="17" fill="#1d2524" font-family="-apple-system,Segoe UI,Inter,sans-serif" font-weight="600">14%</text></svg><div><div class="big">Phase 1 von 7</div><div class="small">Preis</div><div class="ph-steps"><span class="now">1</span><span class="todo">2</span><span class="todo">3</span><span class="todo">4</span><span class="todo">5</span><span class="todo">6</span><span class="todo">7</span></div></div></div></div><div class="ph-card"><div class="ph-eyebrow">Das machst du</div><div class="ph-row"><span class="ico"><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div><div class="t">Startpreis festgelegt</div><div class="u">Du trägst deine Immobilie ein und entscheidest den Startpreis.</div></div></div></div><div class="ph-card phdb"><div class="ph-eyebrow">Das macht das Dashboard</div><div class="ph-row"><span class="ico"><svg class="sym" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><div class="t">Vergleichsangebote · 14 Objekte</div><div class="u">Zeigt dir Vergleichsangebote aus der Umgebung und legt deinen Fahrplan an.</div></div></div></div></div><div class="ph-body fp-scr" data-i="1" hidden><div class="ph-card"><div class="ph-eyebrow" data-kauf="Dein Verkaufsfahrplan" data-miete="Dein Vermietungsfahrplan">Dein Verkaufsfahrplan</div><div class="ph-h">Phase 2: Unterlagen und Bilder</div><div class="ph-ring"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="35" fill="none" stroke="#e7efed" stroke-width="9"/><circle cx="42" cy="42" r="35" fill="none" stroke="#394746" stroke-width="9" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="157" transform="rotate(-90 42 42)"/><text x="42" y="47" text-anchor="middle" font-size="17" fill="#1d2524" font-family="-apple-system,Segoe UI,Inter,sans-serif" font-weight="600">29%</text></svg><div><div class="big">Phase 2 von 7</div><div class="small">Vorbereitung</div><div class="ph-steps"><span class="">✓</span><span class="now">2</span><span class="todo">3</span><span class="todo">4</span><span class="todo">5</span><span class="todo">6</span><span class="todo">7</span></div></div></div></div><div class="ph-card"><div class="ph-eyebrow">Das machst du</div><div class="ph-row"><span class="ico"><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div><div class="t">Unterlagen 9 von 11</div><div class="u">Fotos hochladen, Unterlagen sammeln oder die Vollmacht erteilen.</div></div></div></div><div class="ph-card phdb"><div class="ph-eyebrow">Das macht das Dashboard</div><div class="ph-row"><span class="ico"><svg class="sym" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><div class="t">Exposé und Landingpage erstellt</div><div class="u">Checkliste mit Ampel, Exposé und Landingpage entstehen automatisch aus deinen Angaben.</div></div></div></div></div><div class="ph-body fp-scr" data-i="2" hidden><div class="ph-card"><div class="ph-eyebrow" data-kauf="Dein Verkaufsfahrplan" data-miete="Dein Vermietungsfahrplan">Dein Verkaufsfahrplan</div><div class="ph-h">Phase 3: Auf drei Portalen online</div><div class="ph-ring"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="35" fill="none" stroke="#e7efed" stroke-width="9"/><circle cx="42" cy="42" r="35" fill="none" stroke="#394746" stroke-width="9" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="126" transform="rotate(-90 42 42)"/><text x="42" y="47" text-anchor="middle" font-size="17" fill="#1d2524" font-family="-apple-system,Segoe UI,Inter,sans-serif" font-weight="600">43%</text></svg><div><div class="big">Phase 3 von 7</div><div class="small">Sichtbar</div><div class="ph-steps"><span class="">✓</span><span class="">✓</span><span class="now">3</span><span class="todo">4</span><span class="todo">5</span><span class="todo">6</span><span class="todo">7</span></div></div></div></div><div class="ph-card"><div class="ph-eyebrow">Das machst du</div><div class="ph-row"><span class="ico"><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div><div class="t">Online auf drei Portalen</div><div class="u">Du gibst das Inserat frei. Mehr nicht.</div></div></div></div><div class="ph-card phdb"><div class="ph-eyebrow">Das macht das Dashboard</div><div class="ph-row"><span class="ico"><svg class="sym" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><div class="t">Wochenbericht · 412 Aufrufe</div><div class="u">Inserate auf ImmoScout24, Immowelt und Kleinanzeigen über unseren Zugang, jede Woche ein Bericht mit Empfehlung.</div></div></div></div></div><div class="ph-body fp-scr" data-i="3" hidden><div class="ph-card"><div class="ph-eyebrow" data-kauf="Dein Verkaufsfahrplan" data-miete="Dein Vermietungsfahrplan">Dein Verkaufsfahrplan</div><div class="ph-h">Phase 4: Die richtigen Interessenten</div><div class="ph-ring"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="35" fill="none" stroke="#e7efed" stroke-width="9"/><circle cx="42" cy="42" r="35" fill="none" stroke="#394746" stroke-width="9" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="94" transform="rotate(-90 42 42)"/><text x="42" y="47" text-anchor="middle" font-size="17" fill="#1d2524" font-family="-apple-system,Segoe UI,Inter,sans-serif" font-weight="600">57%</text></svg><div><div class="big">Phase 4 von 7</div><div class="small">Anfragen</div><div class="ph-steps"><span class="">✓</span><span class="">✓</span><span class="">✓</span><span class="now">4</span><span class="todo">5</span><span class="todo">6</span><span class="todo">7</span></div></div></div></div><div class="ph-card"><div class="ph-eyebrow">Das machst du</div><div class="ph-row"><span class="ico"><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div><div class="t">7 Anfragen, 3 mit Selbstauskunft</div><div class="u">Du schaust dir die Liste an und entscheidest, wen du einlädst.</div></div></div></div><div class="ph-card phdb"><div class="ph-eyebrow">Das macht das Dashboard</div><div class="ph-row"><span class="ico"><svg class="sym" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><div class="t">Interessent 7 möchte besichtigen</div><div class="u">Jeder Interessent bekommt Exposé und Unterlagen, füllt die Selbstauskunft aus und fragt den Termin an.</div></div></div></div></div><div class="ph-body fp-scr" data-i="4" hidden><div class="ph-card"><div class="ph-eyebrow" data-kauf="Dein Verkaufsfahrplan" data-miete="Dein Vermietungsfahrplan">Dein Verkaufsfahrplan</div><div class="ph-h">Phase 5: Du zeigst dein Zuhause</div><div class="ph-ring"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="35" fill="none" stroke="#e7efed" stroke-width="9"/><circle cx="42" cy="42" r="35" fill="none" stroke="#394746" stroke-width="9" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="63" transform="rotate(-90 42 42)"/><text x="42" y="47" text-anchor="middle" font-size="17" fill="#1d2524" font-family="-apple-system,Segoe UI,Inter,sans-serif" font-weight="600">71%</text></svg><div><div class="big">Phase 5 von 7</div><div class="small">Besichtigungen</div><div class="ph-steps"><span class="">✓</span><span class="">✓</span><span class="">✓</span><span class="">✓</span><span class="now">5</span><span class="todo">6</span><span class="todo">7</span></div></div></div></div><div class="ph-card"><div class="ph-eyebrow">Das machst du</div><div class="ph-row"><span class="ico"><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div><div class="t">Sa 11:00 · 2 Gäste</div><div class="u">Du führst die Besichtigungen selbst. Niemand kennt die Immobilie besser.</div></div></div></div><div class="ph-card phdb"><div class="ph-eyebrow">Das macht das Dashboard</div><div class="ph-row"><span class="ico"><svg class="sym" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><div class="t">Feedbackbogen nach dem Termin</div><div class="u">Termine mit Gästeliste, Erinnerungen, Absagen und der Feedbackbogen nach dem Termin.</div></div></div></div></div><div class="ph-body fp-scr" data-i="5" hidden><div class="ph-card"><div class="ph-eyebrow" data-kauf="Dein Verkaufsfahrplan" data-miete="Dein Vermietungsfahrplan">Dein Verkaufsfahrplan</div><div class="ph-h">Phase 6: Entscheiden und beurkunden</div><div class="ph-ring"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="35" fill="none" stroke="#e7efed" stroke-width="9"/><circle cx="42" cy="42" r="35" fill="none" stroke="#394746" stroke-width="9" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="31" transform="rotate(-90 42 42)"/><text x="42" y="47" text-anchor="middle" font-size="17" fill="#1d2524" font-family="-apple-system,Segoe UI,Inter,sans-serif" font-weight="600">86%</text></svg><div><div class="big">Phase 6 von 7</div><div class="small" data-kauf="Angebot und Notar" data-miete="Mietvertrag">Angebot und Notar</div><div class="ph-steps"><span class="">✓</span><span class="">✓</span><span class="">✓</span><span class="">✓</span><span class="">✓</span><span class="now">6</span><span class="todo">7</span></div></div></div></div><div class="ph-card"><div class="ph-eyebrow">Das machst du</div><div class="ph-row"><span class="ico"><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div><div class="t">2 Angebote mit Finanzierungsnachweis</div><div class="u" data-kauf="Du nimmst ein Angebot an und gehst zum Notar." data-miete="Du wählst deinen Mieter und unterschreibst den Mietvertrag.">Du nimmst ein Angebot an und gehst zum Notar.</div></div></div></div><div class="ph-card phdb"><div class="ph-eyebrow">Das macht das Dashboard</div><div class="ph-row"><span class="ico"><svg class="sym" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><div class="t" data-kauf="Notar-Checkliste 5 von 8" data-miete="Vertrags-Checkliste 5 von 8">Notar-Checkliste 5 von 8</div><div class="u">Sammelt die Angebote mit Finanzierungsnachweis und führt die Checkliste für den Notar.</div></div></div></div></div><div class="ph-body fp-scr" data-i="6" hidden><div class="ph-card"><div class="ph-eyebrow" data-kauf="Dein Verkaufsfahrplan" data-miete="Dein Vermietungsfahrplan">Dein Verkaufsfahrplan</div><div class="ph-h">Phase 7: Schlüssel übergeben</div><div class="ph-ring"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="35" fill="none" stroke="#e7efed" stroke-width="9"/><circle cx="42" cy="42" r="35" fill="none" stroke="#394746" stroke-width="9" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="0" transform="rotate(-90 42 42)"/><text x="42" y="47" text-anchor="middle" font-size="17" fill="#1d2524" font-family="-apple-system,Segoe UI,Inter,sans-serif" font-weight="600">100%</text></svg><div><div class="big">Phase 7 von 7</div><div class="small">Übergabe</div><div class="ph-steps"><span class="">✓</span><span class="">✓</span><span class="">✓</span><span class="">✓</span><span class="">✓</span><span class="">✓</span><span class="now">7</span></div></div></div></div><div class="ph-card"><div class="ph-eyebrow">Das machst du</div><div class="ph-row"><span class="ico"><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div><div class="t">Übergabe am 14. März</div><div class="u">Du übergibst selbst, mit Protokoll in der Hand.</div></div></div></div><div class="ph-card phdb"><div class="ph-eyebrow">Das macht das Dashboard</div><div class="ph-row"><span class="ico"><svg class="sym" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><div class="t">Protokoll und Mappe als PDF</div><div class="u">Übergabeprotokoll online ausfüllen, als PDF samt Dokumentationsmappe herunterladen.</div></div></div></div></div><div class="ph-tabs"><span class="on"><svg class="sym" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Übersicht</span><span><svg class="sym" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Anfragen</span><span><svg class="sym" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Termine</span><span><svg class="sym" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Unterlagen</span><span><svg class="sym" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg>Werkbank</span></div></div></div></div>
+    <div class="zeile">
+      <div class="text" data-reihe>
+        <p class="nr">Phase 1 von 7 · Preis</p>
+        <h3>Den richtigen Preis finden</h3>
+        <p><b>Das machst du.</b> Du trägst deine Immobilie ein und entscheidest den Startpreis.</p>
+        <p><b>Das macht das Dashboard.</b> Zeigt dir Vergleichsangebote aus der Umgebung und legt deinen Fahrplan an.</p>
+        <p class="werkzeug">Werkzeug dazu: <b>Preis und Strategie</b> mit Bewertung, Marktanalyse und Startpreis.</p>
+      </div>
+      <figure class="el dia" role="group" aria-roledescription="Diashow" aria-label="Beispiel, wechselnde Ansichten: Preisstrategien A bis E mit Dauer und erwartetem Ergebnis; Nachfrage, Wunschpreis und drei Vergleichsangebote">
+        <div class="dia-buehne" data-wisch="rechts"><div class="dia-innen">
+<div class="dia-folie an"><div class="karte salbei"><div class="innen">
+<div class="k-kopf"><div><p class="k-klein">Preis &amp; Bewertung</p><p class="k-titel">Unsere Preisempfehlung</p></div><span class="m-btn dunkel klein">Bewertungsdokument als PDF</span></div>
+            <div class="strategie oben">
+              <p class="strategie-titel">Preisstrategie: wie der Startpreis wirkt</p>
+              <div class="leiter" aria-hidden="true">
+                <div class="leiter-spur"><i></i><i></i><i></i></div>
+                <span class="stufe-p" style="left:9%;--j:0">A</span><span class="stufe-p" style="left:27%;--j:1">B</span><span class="stufe-p gewaehlt" style="left:41.4%;--j:2">C</span><span class="stufe-p" style="left:55.8%;--j:3">D</span><span class="stufe-p" style="left:81%;--j:4">E</span>
+                <span class="mw">Marktwert</span>
+              </div>
+              <div class="leiter-text"><span>← schneller verkauft</span><span>höherer Startpreis, längere Vermarktung, mehr Nachlass-Risiko →</span></div>
+              <div class="strats">
+                <div class="strat-kopfzeile"><span></span><span>Startpreis</span><span>Dauer</span><span>Ergebnis</span></div>
+                <div class="strat" style="--j:0"><span class="s-bu">A</span><span class="s-preis"><b>432.000 €</b><i>−5 %</i></span><span class="s-dauer">3–8 Wochen</span><span class="s-erg gut">446–469 Tsd. €</span></div>
+                <div class="strat" style="--j:1"><span class="s-bu">B</span><span class="s-preis"><b>455.000 €</b><i>0 %</i></span><span class="s-dauer">6–12 Wochen</span><span class="s-erg gut">450–464 Tsd. €</span></div>
+                <div class="strat gewaehlt" style="--j:2"><span class="s-bu">C</span><span class="s-preis"><b>473.000 €</b><i>+4 %</i> <span class="fzchip gelb">Empfehlung</span></span><span class="s-dauer">10–16 Wochen</span><span class="s-erg gut">446–460 Tsd. €</span></div>
+                <div class="strat" style="--j:3"><span class="s-bu">D</span><span class="s-preis"><b>491.000 €</b><i>+8 %</i></span><span class="s-dauer">16–26 Wochen</span><span class="s-erg knapp">437–455 Tsd. €</span></div>
+                <div class="strat" style="--j:4"><span class="s-bu">E</span><span class="s-preis"><b>523.000 €</b><i>+15 %</i></span><span class="s-dauer">26–40 Wochen</span><span class="s-erg knapp">418–441 Tsd. €</span></div>
+              </div>
+            </div>
+          </div></div></div>
+<div class="dia-folie" aria-hidden="true"><div class="karte salbei"><div class="innen">
+<div class="k-kopf"><div><p class="k-klein">Preis &amp; Bewertung</p><p class="k-titel">Dein Wunschpreis im Vergleich</p></div></div>
+            <div class="preis-zwei">
+              <div class="fzbox"><p class="box-titel info">Nachfrage in deiner Lage</p><div class="box-zeile"><b>durchschnittlich</b><span class="stufen5"><i class="an"></i><i class="an"></i><i class="an"></i><i></i><i></i></span></div><p>Normale Nachfrage – Anfragen kommen in üblichem Tempo.</p></div>
+              <div class="fzbox"><p class="box-titel">Dein gespeicherter Wunschpreis</p><div class="box-zeile"><b class="wunsch">480.000 €</b><span class="fzchip fzok">5 % über Marktwert</span></div><p class="link">→ Wunschpreis prüfen</p></div>
+            </div>
+            <div class="strategie">
+              <p class="strategie-titel">Konkurrenzanalyse</p>
+              <p class="t-sub eng">Vergleichbare Angebote, die deine Interessenten gerade auch sehen.</p>
+              <ul class="vergleich">
+            <li><span class="v-ico"><svg class="sym" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><div><b>Einfamilienhaus</b><span>130 m² · 5 Zi. · Bj. 1985</span></div><span class="v-rechts"><em>3.838 €/m²</em><span class="fzchip fzok">+8 %</span></span></li>
+            <li><span class="v-ico"><svg class="sym" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><div><b>Reihenendhaus</b><span>121 m² · 4 Zi. · Bj. 1979</span></div><span class="v-rechts"><em>3.711 €/m²</em><span class="fzchip fzok">+4 %</span></span></li>
+            <li><span class="v-ico"><svg class="sym" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><div><b>Doppelhaushälfte</b><span>136 m² · 5 Zi. · Bj. 1998</span></div><span class="v-rechts"><em>3.493 €/m²</em><span class="fzchip">−2 %</span></span></li>
+          </ul>
+            </div>
+          </div></div></div>
+        </div></div>
+      </figure>
     </div>
+    <div class="zeile um">
+      <div class="text" data-reihe>
+        <p class="nr">Phase 2 von 7 · Vorbereitung</p>
+        <h3>Unterlagen und Bilder</h3>
+        <p><b>Das machst du.</b> Fotos hochladen, Unterlagen sammeln oder die Vollmacht erteilen.</p>
+        <p><b>Das macht das Dashboard.</b> Checkliste mit Ampel, Exposé und Landingpage entstehen automatisch aus deinen Angaben.</p>
+        <p class="werkzeug">Werkzeuge dazu: <b>Unterlagen komplett</b>, <b>Profi-Fotos</b>, Extra <b>Bildpflege</b>.</p>
+      </div>
+      <figure class="el dia" role="group" aria-roledescription="Diashow" aria-label="Beispiel, wechselnde Ansichten: 6 von 8 Pflichtunterlagen liegen vor, eine besorgen wir; hochgeladene Dateien werden automatisch zugeordnet">
+        <div class="dia-buehne" data-wisch="links"><div class="dia-innen">
+<div class="dia-folie an"><div class="karte"><div class="innen">
+            <div class="k-kopf"><div><p class="k-klein">Unterlagen</p><p class="k-titel">Pflichtunterlagen</p></div><span class="fzchip gelb">2 fehlen noch</span></div>
+            <div class="ul-zahl"><b class="zahl-gross"><span data-zahl="6">6</span> von 8</b><span>liegen vor</span></div>
+            <div class="balken salbei ul-balken"><i style="--w:75%"></i></div>
+            <ul class="dok">
+              <li><div><b>Grundbuchauszug</b><small><svg class="sym" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>grundbuch_scan.pdf · automatisch zugeordnet</small></div><span class="fzchip fzok">Liegt vor</span></li>
+              <li><div><b>Flurkarte / Liegenschaftskarte</b></div><span class="fzchip fzok">Liegt vor</span></li>
+              <li><div><b>Energieausweis</b></div><span class="fzchip fzok">Liegt vor</span></li>
+              <li><div><b>Grundrisse</b></div><span class="fzchip fzok">Liegt vor</span></li>
+              <li><div><b>Auszug aus dem Baulastenverzeichnis</b></div><span class="fzchip fzok">Liegt vor</span></li>
+              <li><div><b>Auskunft aus dem Altlastenkataster</b></div><span class="fzchip fzok">Liegt vor</span></li>
+              <li><div><b>Wohnflächenberechnung</b></div><span class="fzchip gelb">Noch offen</span></li>
+              <li><div><b>Baubeschreibung / Baugenehmigung</b><small>mit deiner Vollmacht beim Bauamt angefordert</small></div><span class="fzchip">Wir besorgen sie</span></li>
+            </ul>
+          </div></div></div>
+<div class="dia-folie" aria-hidden="true"><div class="karte"><div class="innen">
+<div class="k-kopf"><div><p class="k-klein">Unterlagen</p><p class="k-titel">Hochladen – wir ordnen zu</p></div></div>
+            <div class="ablage"><svg class="sym" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 20h14"/></svg><b>Lad deine Dateien einfach hoch – wir ordnen sie für dich zu!</b><span>PDF, JPG, PNG oder HEIC · bis 20 MB · mehrere auf einmal möglich</span></div>
+            <p class="monat">Gerade hochgeladen</p>
+            <ul class="dateien">
+              <li><svg class="sym" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><div><b>grundbuch_scan.pdf</b><span>→ Grundbuchauszug</span></div><span class="fzchip fzok">automatisch zugeordnet</span></li>
+              <li><svg class="sym" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><div><b>energieausweis_2019.pdf</b><span>→ Energieausweis</span></div><span class="fzchip fzok">automatisch zugeordnet</span></li>
+              <li><svg class="sym" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><div><b>IMG_2231.HEIC</b><span>→ Grundrisse</span></div><span class="fzchip gelb">bitte kurz prüfen</span></li>
+              <li><svg class="sym" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><div><b>scan_0042.pdf</b><span>Nicht zugeordnet</span></div><span class="m-btn rand">Unterlage wählen …</span></li>
+            </ul>
+          </div></div></div>
+        </div></div>
+      </figure>
+    </div>
+    <div class="zeile">
+      <div class="text" data-reihe>
+        <p class="nr">Phase 3 von 7 · Sichtbar</p>
+        <h3>Auf drei Portalen online</h3>
+        <p><b>Das machst du.</b> Du gibst das Inserat frei. Mehr nicht.</p>
+        <p><b>Das macht das Dashboard.</b> Inserate auf ImmoScout24, Immowelt und Kleinanzeigen über unseren Zugang, jede Woche ein Bericht mit Empfehlung.</p>
+        <p class="werkzeug">Extras dazu: <b>Flyer und Nachbarschaftsbriefe</b>, <b data-kauf="Verkaufsschild" data-miete="Vermietungsschild">Verkaufsschild</b>.</p>
+      </div>
+      <figure class="el dia" role="group" aria-roledescription="Diashow" aria-label="Beispiel, wechselnde Ansichten: Klickzahlen der Woche mit Vergleich zur Vorwoche und Aufrufe je Woche; Aufrufe, Merklisten und Anfragen je Portal seit Start">
+        <div class="dia-buehne" data-wisch="rechts"><div class="dia-innen">
+<div class="dia-folie an"><div class="karte"><div class="innen">
+            <div class="k-kopf"><div><p class="k-klein">Inserat &amp; Zahlen</p><p class="k-titel">Klickzahlen</p></div><span class="fzchip">Woche 04.12.–11.12.</span></div>
+            <div class="fzkpis">
+              <div class="fzkpi"><span>Aufrufe</span><b class="zahl-gross" data-zahl="2751">2.751</b><p><span class="fzplus">↑ 8 %</span><span class="vw">zur Vorwoche</span></p></div>
+              <div class="fzkpi"><span>Merklisten</span><b class="zahl-gross" data-zahl="78">78</b><p><span class="fzplus">↑ 10 %</span><span class="vw">zur Vorwoche</span></p></div>
+              <div class="fzkpi"><span>Anfragen</span><b class="zahl-gross" data-zahl="5">5</b><p><span class="fzplus">↑ 25 %</span><span class="vw">zur Vorwoche</span></p></div>
+            </div>
+            <div class="diagramm-kopf"><b>Aufrufe je Woche</b><div class="legende"><span><i style="background:var(--is24)"></i>ImmoScout24</span><span><i style="background:var(--iw)"></i>Immowelt</span><span><i style="background:var(--ka)"></i>Kleinanzeigen</span></div></div>
+            <div class="saeulen" aria-hidden="true">
+              <div class="saeule" style="--h:69.4%;--j:0"><i class="is" style="flex:1002"></i><i class="iw" style="flex:379"></i><i class="ka" style="flex:702"></i><em>2.083</em></div>
+              <div class="saeule" style="--h:64.1%;--j:1"><i class="is" style="flex:924"></i><i class="iw" style="flex:350"></i><i class="ka" style="flex:648"></i><em>1.922</em></div>
+              <div class="saeule" style="--h:62.3%;--j:2"><i class="is" style="flex:899"></i><i class="iw" style="flex:340"></i><i class="ka" style="flex:630"></i><em>1.869</em></div>
+              <div class="saeule" style="--h:65.9%;--j:3"><i class="is" style="flex:950"></i><i class="iw" style="flex:360"></i><i class="ka" style="flex:666"></i><em>1.976</em></div>
+              <div class="saeule" style="--h:71.2%;--j:4"><i class="is" style="flex:1027"></i><i class="iw" style="flex:389"></i><i class="ka" style="flex:720"></i><em>2.136</em></div>
+              <div class="saeule" style="--h:78.3%;--j:5"><i class="is" style="flex:1130"></i><i class="iw" style="flex:428"></i><i class="ka" style="flex:791"></i><em>2.349</em></div>
+              <div class="saeule" style="--h:84.5%;--j:6"><i class="is" style="flex:1220"></i><i class="iw" style="flex:462"></i><i class="ka" style="flex:854"></i><em>2.536</em></div>
+              <div class="saeule jetzt" style="--h:91.7%;--j:7"><i class="is" style="flex:1323"></i><i class="iw" style="flex:501"></i><i class="ka" style="flex:927"></i><em>2.751</em></div>
+            </div>
+            <div class="achse" aria-hidden="true"><span>23.10.</span><span>30.10.</span><span>06.11.</span><span>13.11.</span><span>20.11.</span><span>27.11.</span><span>04.12.</span><span>11.12.</span></div>
+          </div></div></div>
+<div class="dia-folie" aria-hidden="true"><div class="karte"><div class="innen">
+<div class="k-kopf"><div><p class="k-klein">Inserat &amp; Zahlen</p><p class="k-titel">Alle drei Portale im Vergleich</p></div><span class="fzchip fzok">online seit 23.10.</span></div>
+            <div class="portal-tab">
+              <div class="pt-zeile pt-kopf"><span>seit Start</span><span>Aufrufe</span><span>Merklisten</span><span>Anfragen</span></div>
+              <div class="pt-zeile"><span><i style="background:var(--is24)"></i>ImmoScout24</span><span>10.858</span><span>186</span><span>22</span><div class="balken"><i style="--w:100%;background:var(--is24)"></i></div></div>
+              <div class="pt-zeile"><span><i style="background:var(--ka)"></i>Kleinanzeigen</span><span>7.626</span><span>121</span><span>10</span><div class="balken"><i style="--w:70.2%;background:var(--ka)"></i></div></div>
+              <div class="pt-zeile"><span><i style="background:var(--iw)"></i>Immowelt</span><span>4.106</span><span>64</span><span>10</span><div class="balken"><i style="--w:37.8%;background:var(--iw)"></i></div></div>
+              <div class="pt-zeile pt-summe"><span>Gesamt</span><span>22.590</span><span>371</span><span>42</span></div>
+            </div>
+            <p class="t-sub">Die Zahlen tragen wir jede Woche für dich ein – immer freitags, mit Vergleich zur Vorwoche.</p>
+          </div></div></div>
+        </div></div>
+      </figure>
+    </div>
+    <div class="zeile um">
+      <div class="text" data-reihe>
+        <p class="nr">Phase 4 von 7 · Anfragen</p>
+        <h3>Die richtigen Interessenten</h3>
+        <p><b>Das machst du.</b> Du schaust dir die Liste an und entscheidest, wen du einlädst.</p>
+        <p><b>Das macht das Dashboard.</b> Jeder Interessent bekommt Exposé und Unterlagen, füllt die Selbstauskunft aus und fragt den Termin an.</p>
+        <p class="werkzeug">Werkzeug dazu: <b>Betreuung</b> mit monatlichem Resonanzgespräch.</p>
+      </div>
+      <figure class="el dia" role="group" aria-roledescription="Diashow" aria-label="Beispiel, wechselnde Ansichten: Interessenten mit Status, Interessent 1 aufgeklappt mit Check-in und Bewertung; für Interessenten sind persönliche Angaben in den Unterlagen geschwärzt">
+        <div class="dia-buehne" data-wisch="links"><div class="dia-innen">
+<div class="dia-folie an"><div class="karte"><div class="innen">
+            <div class="k-kopf"><div><p class="k-klein">Interessenten</p><p class="k-titel">Wer sich für deine Immobilie interessiert</p></div><span class="fzchip">+5 seit letzter Woche</span></div>
+            <ul class="leute">
+              <li class="offen">
+                <div class="l-kopf"><span class="punkt">1</span><div class="l-text"><b>Interessent 1 <span class="fzchip fzok">Eingecheckt</span></b><small><svg class="sym" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2M20 14v6h-4M14 18v2"/></svg>Besichtigt am 05.12., eingecheckt 14:02 Uhr</small></div><span class="schalter"><span class="an">Interessiert</span><span>Nicht interessiert</span></span></div>
+                <div class="weg6"><span class="ja">Anfrage</span><span class="ja">Besichtigt</span><span class="jetzt">Interesse</span><span>Angebot</span><span><span class="l-lang">Finanzierungs&shy;bestätigung</span><span class="l-kurz">Finanzierung</span></span><span>Notartermin</span></div>
+                <p class="l-status">Interessiert nach der Besichtigung <span>· als Nächstes: Kaufangebot</span></p>
+                <div class="l-bewertung"><span>Eigene Bewertung</span><span class="sterne">★★★★★</span><span class="l-noten">Grundriss 4/5 · Lage 5/5</span><span class="fzchip">Guter Grundriss</span><span class="fzchip">Ruhige Lage</span></div>
+              </li>
+              <li><span class="punkt">2</span><div class="l-text"><b>Interessent 2</b><small>Möchte ein Angebot abgeben</small></div><span class="fzchip fzok">Interessiert</span></li>
+              <li><span class="punkt">3</span><div class="l-text"><b>Interessent 3</b><small>Rückmeldung nach der Besichtigung liegt vor</small></div><span class="fzchip">Nicht interessiert</span></li>
+              <li><span class="punkt">4</span><div class="l-text"><b>Interessent 4</b><small>Besichtigung am 19.12.</small></div><span class="fzchip gelb">Steht noch aus</span></li>
+            </ul>
+          </div></div></div>
+<div class="dia-folie" aria-hidden="true"><div class="karte"><div class="innen">
+<div class="k-kopf"><div><p class="k-klein">Unterlagen</p><p class="k-titel">So sehen Interessenten deine Unterlagen</p></div></div>
+            <div class="blaetter">
+              <div class="blatt"><p class="blatt-titel">Original <span>nur bei uns</span></p><p class="blatt-kopf">Grundbuchauszug</p><dl><dt>Eigentümer</dt><dd>Frieda Muster</dd><dt>geboren am</dt><dd>14.03.1968</dd><dt>Abteilung III</dt><dd>Grundschuld 180.000 €</dd></dl></div>
+              <div class="blatt"><p class="blatt-titel">Für Interessenten <span>geschwärzt</span></p><p class="blatt-kopf">Grundbuchauszug</p><dl><dt>Eigentümer</dt><dd><i style="width:74%"></i></dd><dt>geboren am</dt><dd><i style="width:52%"></i></dd><dt>Abteilung III</dt><dd><i style="width:88%"></i></dd></dl></div>
+            </div>
+            <p class="schutz"><svg class="sym" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Persönliche Angaben schwärzen wir, bevor Interessenten etwas sehen – das Original bleibt sicher bei uns.</p>
+            <div class="besorgen"><b>Fehlt etwas?</b><span>Mit deiner Vollmacht fordern wir Unterlagen direkt bei Ämtern und Hausverwaltung an.</span></div>
+          </div></div></div>
+        </div></div>
+      </figure>
+    </div>
+    <div class="zeile">
+      <div class="text" data-reihe>
+        <p class="nr">Phase 5 von 7 · Besichtigungen</p>
+        <h3>Du zeigst dein Zuhause</h3>
+        <p><b>Das machst du.</b> Du führst die Besichtigungen selbst. Niemand kennt die Immobilie besser.</p>
+        <p><b>Das macht das Dashboard.</b> Termine mit Gästeliste, Erinnerungen, Absagen und der Feedbackbogen nach dem Termin.</p>
+        <p class="werkzeug">Werkzeug dazu: <b>Workshop Besichtigung und Verhandlung</b>, 90 Minuten per Video.</p>
+      </div>
+      <figure class="el dia" role="group" aria-roledescription="Diashow" aria-label="Beispiel, wechselnde Ansichten: Besichtigung heute mit Gästeliste, QR-Check-in und Fragen vorab; Stand und Bewertung aller Besichtigten mit Gründen">
+        <div class="dia-buehne" data-wisch="rechts"><div class="dia-innen">
+<div class="dia-folie an"><div class="karte"><div class="innen">
+<div class="k-kopf"><div><p class="k-klein">Besichtigung</p><p class="k-titel">Besichtigung heute</p></div><span class="fzchip gelb">Sa, 19.12.</span></div>
+            <p class="t-sub">11:00–13:00 Uhr · Einzelbesichtigungen à 30 Minuten</p>
+            <ul class="gaeste">
+              <li><span class="g-zeit">11:00</span><b>Interessent 4</b><span class="fzchip fzok"><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> eingecheckt 10:58</span></li>
+              <li><span class="g-zeit">11:30</span><b>Interessent 5</b><span class="fzchip">gebucht</span></li>
+              <li><span class="g-zeit">12:00</span><b>Interessent 6</b><span class="fzchip">gebucht</span></li>
+              <li><span class="g-zeit">12:30</span><b>Interessent 7</b><span class="fzchip">gebucht</span></li>
+            </ul>
+            <div class="qr"><span class="qr-ico"><svg class="sym" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2M20 14v6h-4M14 18v2"/></svg></span><div><b>Check-in an der Tür per QR-Code</b><span>Kommt jemand spontan vorbei, trägst du die Person einfach ein.</span></div><span class="m-btn dunkel klein">Scannen</span></div>
+            <div class="vorab"><p>Fragen vorab – das wollten deine Gäste wissen</p><span>Wie hoch sind die monatlichen Nebenkosten?</span><span>Ist der Dachboden ausgebaut?</span></div>
+          </div></div></div>
+<div class="dia-folie" aria-hidden="true"><div class="karte"><div class="innen">
+<div class="k-kopf"><div><p class="k-klein">Interessenten</p><p class="k-titel">So fanden die Besichtigten deine Immobilie</p></div></div>
+            <p class="t-sub">Eine Bewertung von Interessenten nach der Besichtigung.</p>
+            <div class="m-kpis stand"><div><span>besichtigt</span><b>4</b></div><div><span>interessiert</span><b>3</b></div><div><span>nicht interessiert</span><b class="nein">1</b></div></div>
+            <div class="urteil"><span class="sterne">★★★★<i>★</i></span><b>4</b><span>von 5</span></div>
+          <div class="noten">
+            <div class="fznote"><span>Lage</span><div class="balken"><i style="--w:80%"></i></div><b>4</b></div>
+            <div class="fznote"><span>Grundriss</span><div class="balken"><i style="--w:60%"></i></div><b>3</b></div>
+            <div class="fznote"><span>Zustand</span><div class="balken"><i style="--w:80%"></i></div><b>4</b></div>
+            <div class="fznote"><span>Licht</span><div class="balken"><i style="--w:100%"></i></div><b>5</b></div>
+          </div>
+          <p class="gefallen"><span>Hat gefallen</span><span class="fzchip">Ruhige Lage · 3</span><span class="fzchip">Guter Grundriss · 2</span><span class="fzchip">Heller Wohnbereich · 2</span></p>
+            <p class="gefallen nein"><span>Gründe für ein Nein</span><span class="fzchip">Zu wenig Platz · 1</span></p>
+          </div></div></div>
+        </div></div>
+      </figure>
+    </div>
+    <div class="zeile um">
+      <div class="text" data-reihe>
+        <p class="nr"><span data-kauf="Phase 6 von 7 · Angebot und Notar" data-miete="Phase 6 von 7 · Mietvertrag">Phase 6 von 7 · Angebot und Notar</span></p>
+        <h3><span data-kauf="Entscheiden und beurkunden" data-miete="Entscheiden und unterschreiben">Entscheiden und beurkunden</span></h3>
+        <p><b>Das machst du.</b> <span data-kauf="Du nimmst ein Angebot an und gehst zum Notar." data-miete="Du wählst deinen Mieter und unterschreibst den Mietvertrag.">Du nimmst ein Angebot an und gehst zum Notar.</span></p>
+        <p><b>Das macht das Dashboard.</b> <span data-kauf="Sammelt die Angebote mit Finanzierungsnachweis und führt die Checkliste für den Notar." data-miete="Sammelt die Bewerbungen mit Selbstauskunft und führt die Checkliste für den Mietvertrag.">Sammelt die Angebote mit Finanzierungsnachweis und führt die Checkliste für den Notar.</span></p>
+        <p class="werkzeug">Werkzeug dazu: <b data-kauf="Angebot und Notar" data-miete="Mietvertrag und Übergabe">Angebot und Notar</b>. <span data-kauf="Wir prüfen auf Plausibilität, nicht rechtlich. Den Vertrag prüft der Notar." data-miete="Mietvertrag aus geprüfter Vorlage mit deinen Daten, rechtlich prüft ihn nur ein Anwalt.">Wir prüfen auf Plausibilität, nicht rechtlich. Den Vertrag prüft der Notar.</span></p>
+      </div>
+      <figure class="el dia" role="group" aria-roledescription="Diashow" aria-label="Beispiel, wechselnde Ansichten: Kaufangebote mit Finanzierungsnachweis; Checkliste für den Notartermin, 5 von 8 erledigt">
+        <div class="dia-buehne" data-wisch="links"><div class="dia-innen">
+<div class="dia-folie an"><div class="karte"><div class="innen">
+<div class="k-kopf"><div><p class="k-klein" data-kauf="Angebote" data-miete="Bewerbungen">Angebote</p><p class="k-titel" data-kauf="Kaufangebote mit Finanzierungsnachweis" data-miete="Bewerbungen mit Selbstauskunft">Kaufangebote mit Finanzierungsnachweis</p></div><span class="fzchip gelb">2 neu</span></div>
+<ul class="dok">
+<li><div><b>Interessent 5</b><small data-kauf="468.000 € · Finanzierungsbestätigung liegt vor · Notartermin ab Januar möglich" data-miete="Selbstauskunft vollständig · Einkommensnachweise liegen vor · Einzug ab Februar möglich">468.000 € · Finanzierungsbestätigung liegt vor · Notartermin ab Januar möglich</small></div><span class="fzchip fzok">Prüfen</span></li>
+<li><div><b>Interessent 8</b><small data-kauf="455.000 € · Finanzierungsnachweis angefragt" data-miete="Selbstauskunft vollständig · SCHUFA-Auskunft angefragt">455.000 € · Finanzierungsnachweis angefragt</small></div><span class="fzchip gelb">Nachweis offen</span></li>
+<li><div><b>Interessent 7</b><small data-kauf="Nach der Besichtigung „sehr interessiert“ · Angebot angekündigt" data-miete="Nach der Besichtigung „sehr interessiert“ · Bewerbung angekündigt">Nach der Besichtigung „sehr interessiert“ · Angebot angekündigt</small></div><span class="fzchip">Wartet</span></li>
+<li><div><b>Interessent 3</b><small data-kauf="Abgesagt · Grund: Finanzierung nicht möglich" data-miete="Abgesagt · Grund: zu weit vom Arbeitsplatz">Abgesagt · Grund: Finanzierung nicht möglich</small></div><span class="fzchip">Absage</span></li>
+</ul>
+<div class="hilfe"><span class="avatar">J</span><div><b data-kauf="Angebot annehmen oder verhandeln?" data-miete="Welche Bewerbung passt am besten?">Angebot annehmen oder verhandeln?</b><span data-kauf="Wir prüfen die Angebote mit dir auf Plausibilität. Rechtlich prüft der Notar." data-miete="Wir schauen die Bewerbungen mit dir durch. Rechtlich prüft den Mietvertrag nur ein Anwalt.">Wir prüfen die Angebote mit dir auf Plausibilität. Rechtlich prüft der Notar.</span></div></div>
+</div></div></div>
+<div class="dia-folie" aria-hidden="true"><div class="karte"><div class="innen">
+<div class="k-kopf"><div><p class="k-klein" data-kauf="Notar" data-miete="Mietvertrag">Notar</p><p class="k-titel" data-kauf="Checkliste für den Notartermin" data-miete="Checkliste für den Mietvertrag">Checkliste für den Notartermin</p></div><span class="fzchip fzok">5 von 8</span></div>
+<div class="ul-zahl"><b class="zahl-gross">5 von 8</b><span>erledigt</span></div>
+<div class="balken salbei ul-balken"><i style="--w:62%"></i></div>
+<ul class="dok">
+<li><div><b data-kauf="Kaufangebot angenommen" data-miete="Mieter ausgewählt">Kaufangebot angenommen</b></div><span class="fzchip fzok">Erledigt</span></li>
+<li><div><b data-kauf="Finanzierungsbestätigung geprüft" data-miete="Selbstauskunft und Nachweise geprüft">Finanzierungsbestätigung geprüft</b></div><span class="fzchip fzok">Erledigt</span></li>
+<li><div><b data-kauf="Unterlagen an den Notar" data-miete="Mietvertrag aus geprüfter Vorlage erstellt">Unterlagen an den Notar</b><small data-kauf="Grundbuch, Energieausweis, Teilungserklärung" data-miete="mit deinen Daten, Kaution und Nebenkosten">Grundbuch, Energieausweis, Teilungserklärung</small></div><span class="fzchip fzok">Erledigt</span></li>
+<li><div><b data-kauf="Kaufvertragsentwurf erhalten" data-miete="Vertrag an den Mieter geschickt">Kaufvertragsentwurf erhalten</b></div><span class="fzchip fzok">Erledigt</span></li>
+<li><div><b>Entwurf auf Plausibilität geprüft</b><small data-kauf="Übergabetermin, Fälligkeit, Inventar" data-miete="Einzugstermin, Kaution, Übergabe">Übergabetermin, Fälligkeit, Inventar</small></div><span class="fzchip fzok">Erledigt</span></li>
+<li><div><b data-kauf="Beurkundungstermin" data-miete="Unterschriftstermin">Beurkundungstermin</b><small>Do, 08.01., 10:00 Uhr</small></div><span class="fzchip gelb">Bestätigt</span></li>
+<li><div><b data-kauf="Kaufpreiszahlung bestätigen" data-miete="Kaution und erste Miete bestätigen">Kaufpreiszahlung bestätigen</b></div><span class="fzchip">Später</span></li>
+<li><div><b>Übergabetermin vereinbaren</b></div><span class="fzchip">Später</span></li>
+</ul>
+</div></div></div>
+        </div></div>
+      </figure>
+    </div>
+    <div class="zeile">
+      <div class="text" data-reihe>
+        <p class="nr">Phase 7 von 7 · Übergabe</p>
+        <h3>Schlüssel übergeben</h3>
+        <p><b>Das machst du.</b> Du übergibst selbst, mit Protokoll in der Hand.</p>
+        <p><b>Das macht das Dashboard.</b> Übergabeprotokoll online ausfüllen, als PDF samt Dokumentationsmappe herunterladen.</p>
+        <p class="werkzeug">Extra dazu: <b>Übergabeprotokoll online</b>.</p>
+      </div>
+      <figure class="el dia" role="group" aria-roledescription="Diashow" aria-label="Beispiel, wechselnde Ansichten: Übergabeprotokoll mit Zählerständen, Schlüsseln und Fotos; was zuletzt passiert ist">
+        <div class="dia-buehne" data-wisch="rechts"><div class="dia-innen">
+<div class="dia-folie an"><div class="karte"><div class="innen">
+<div class="k-kopf"><div><p class="k-klein">Übergabe</p><p class="k-titel">Übergabeprotokoll</p></div><span class="fzchip fzok">Sa, 14.03.</span></div>
+<div class="ul-zahl"><b class="zahl-gross">9 von 12</b><span>Positionen erfasst</span></div>
+<div class="balken salbei ul-balken"><i style="--w:75%"></i></div>
+<ul class="dok">
+<li><div><b>Zählerstände</b><small>Strom 48.212 · Gas 9.874 · Wasser 1.203</small></div><span class="fzchip fzok">Erfasst</span></li>
+<li><div><b>Schlüssel</b><small>Haustür 3, Keller 1, Briefkasten 2</small></div><span class="fzchip fzok">Übergeben</span></li>
+<li><div><b>Fotos aller Räume</b><small>12 Fotos, mit Datum und Uhrzeit</small></div><span class="fzchip fzok">Erledigt</span></li>
+<li><div><b>Mängel</b><small>keine festgestellt</small></div><span class="fzchip fzok">Erfasst</span></li>
+<li><div><b>Unterschriften</b><small data-kauf="beide Seiten, direkt am Handy" data-miete="Vermieter und Mieter, direkt am Handy">beide Seiten, direkt am Handy</small></div><span class="fzchip gelb">Noch offen</span></li>
+<li><div><b>Protokoll und Mappe als PDF</b><small>mit allen Unterlagen, für beide Seiten</small></div><span class="fzchip">Danach</span></li>
+</ul>
+</div></div></div>
+<div class="dia-folie" aria-hidden="true"><div class="karte"><div class="innen">
+<div class="k-kopf"><div><p class="k-klein">Jeder Schritt in deinem Fahrplan</p><p class="k-titel">Was zuletzt passiert ist</p></div></div>
+<ul class="verlauf">
+<li><span>14.03.</span><em>Übergabeprotokoll unterschrieben, Mappe als PDF verschickt</em></li>
+<li><span>12.03.</span><em data-kauf="Kaufpreis eingegangen, Übergabe freigegeben" data-miete="Kaution und erste Miete eingegangen, Übergabe freigegeben">Kaufpreis eingegangen, Übergabe freigegeben</em></li>
+<li><span>08.01.</span><em data-kauf="Beurkundung beim Notar" data-miete="Mietvertrag unterschrieben">Beurkundung beim Notar</em></li>
+<li><span>22.12.</span><em data-kauf="Kaufvertragsentwurf auf Plausibilität geprüft" data-miete="Mietvertrag aus geprüfter Vorlage erstellt">Kaufvertragsentwurf auf Plausibilität geprüft</em></li>
+<li><span>19.12.</span><em data-kauf="Angebot von Interessent 5 angenommen" data-miete="Interessent 5 als Mieter ausgewählt">Angebot von Interessent 5 angenommen</em></li>
+<li><span>12.12.</span><em>Zwei Besichtigungen, beide Rückmeldungen „sehr interessiert“</em></li>
+</ul>
+<div class="hilfe"><span class="avatar">J</span><div><b>Fragen zwischendurch?</b><span>Ruf an, schreib per WhatsApp oder buch dir direkt einen Termin bei Julija. Wir sind gern für dich da.</span></div></div>
+<div class="hilfe-knoepfe"><span class="m-btn dunkel klein">Termin buchen</span><span class="m-btn rand">WhatsApp</span><span class="m-btn rand">Anrufen</span></div>
+</div></div></div>
+        </div></div>
+      </figure>
+    </div>
+    <p class="fznote fz-note">Beispielhafte Darstellungen aus dem Eigentümerdashboard. Interessenten erscheinen ohne Klarnamen, bis sie zu einem Termin eingeladen sind.</p>
   </div>
 </section>
 <!-- ============ STIMMEN ============ -->
@@ -1170,8 +1846,6 @@ if (document.getElementById("leadForm")) document.getElementById("leadForm").add
 });
 
 
-/* Fahrplan: Phase links wählen, Handy rechts wechselt */
-function fahrplan(i){ document.querySelectorAll('.fp-item').forEach(b=>{ const on=+b.dataset.i===i; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); if(on && innerWidth<=760 && b.scrollIntoView) b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'}); }); document.querySelectorAll('.fp-scr,.fp-tool').forEach(e=>{ e.hidden = +e.dataset.i!==i; }); }
 /* Hero-Tablet: Bildschirme wechseln von selbst (Übersicht, Anfragen, Zahlen, Termine, Unterlagen) */
 (() => {
   const stage = document.getElementById('heroStage'); if (!stage) return;
@@ -1213,6 +1887,48 @@ if (document.querySelector(".hero-seg") && new URLSearchParams(location.search).
   if(!("IntersectionObserver" in window)){document.querySelectorAll("[data-reihe]").forEach(zeigen);return}
   var b=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;zeigen(e.target);b.unobserve(e.target)})},{rootMargin:"0px 0px -12% 0px",threshold:.15});
   document.querySelectorAll("[data-reihe]").forEach(function(r){b.observe(r)});
+})();
+
+/* Sieben Phasen: Dashboard-Dias (Effekt der Eigentümerdashboard-Seite, 4 Sekunden je Bild) */
+(function(){
+  var ruhig=document.documentElement.classList.contains("ruhig"), fz=document.querySelector(".fz"); if(!fz) return;
+  var els=fz.querySelectorAll(".el");
+  if("IntersectionObserver" in window && !ruhig){
+    var ob=new IntersectionObserver(function(es,b){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add("da");b.unobserve(e.target)})},{rootMargin:"0px 0px -18% 0px",threshold:.3});
+    els.forEach(function(el){ob.observe(el)});
+  } else els.forEach(function(el){el.classList.add("da")});
+  var mitMaus=matchMedia("(hover: hover)").matches;
+  fz.querySelectorAll(".dia").forEach(function(d){
+    var folien=d.querySelectorAll(".dia-folie"), n=0, uhr=null, sichtbar=false, drauf=false;
+    if(folien.length<2||ruhig) return;
+    function zeige(i){
+      var alt=folien[n]; n=(i+folien.length)%folien.length;
+      if(alt!==folien[n]){ alt.classList.add("geht"); clearTimeout(alt.weg); alt.weg=setTimeout(function(){alt.classList.remove("geht")},1600); }
+      folien.forEach(function(f,j){ f.classList.toggle("an",j===n); if(j===n) f.removeAttribute("aria-hidden"); else f.setAttribute("aria-hidden","true"); });
+    }
+    function takt(){ clearTimeout(uhr); if(sichtbar&&!drauf) uhr=setTimeout(function(){zeige(n+1);takt()},4000); }
+    if(mitMaus){ d.addEventListener("mouseenter",function(){drauf=true;takt()}); d.addEventListener("mouseleave",function(){drauf=false;takt()}); }
+    if("IntersectionObserver" in window) new IntersectionObserver(function(es){es.forEach(function(e){sichtbar=e.isIntersecting;takt()})},{threshold:.55}).observe(d); else { sichtbar=true; takt(); }
+  });
+  var karten=Array.prototype.slice.call(fz.querySelectorAll("[data-wisch]"));
+  if(ruhig||!karten.length) return;
+  var stand=karten.map(function(){return 0}), laeuft=false;
+  function zeichnen(){
+    laeuft=false; var vh=innerHeight;
+    karten.forEach(function(b,i){
+      if(stand[i]>=1) return;
+      var r=b.getBoundingClientRect(), p=Math.max(0,Math.min(1,(vh*.96-r.top)/(vh*.52)));
+      if(p<=stand[i]) return;
+      stand[i]=p;
+      var e=1-Math.pow(1-p,3), rest=((1-e)*100).toFixed(2)+"%", ri=b.getAttribute("data-wisch");
+      var inset=ri==="links"?"0 "+rest+" 0 0":ri==="rechts"?"0 0 0 "+rest:ri==="unten"?rest+" 0 0 0":"0 0 "+rest+" 0";
+      b.style.clipPath="inset("+inset+" round 22px)";
+      b.firstElementChild.style.transform="scale("+(1.06-.06*e).toFixed(4)+")";
+      if(p>=1){ b.style.clipPath="none"; b.firstElementChild.style.transform="none"; }
+    });
+  }
+  function anstossen(){ if(!laeuft){ laeuft=true; requestAnimationFrame(zeichnen); } }
+  addEventListener("scroll",anstossen,{passive:true}); addEventListener("resize",anstossen); anstossen();
 })();
 </script>
 </body>

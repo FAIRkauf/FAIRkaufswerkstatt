@@ -1276,18 +1276,18 @@ html.js:not(.ruhig) .fz .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .
       <figure class="el dia" role="group" aria-label="Beispielansicht: Nachfrage, Wunschpreis und drei Vergleichsangebote">
         <div class="dia-buehne" data-wisch="rechts"><div class="dia-innen">
 <div class="dia-folie an"><div class="karte salbei"><div class="innen">
-<div class="k-kopf"><div><p class="k-klein">Preis &amp; Bewertung</p><p class="k-titel">Dein Wunschpreis im Vergleich</p></div></div>
+<div class="k-kopf"><div><p class="k-klein" data-kauf="Preis &amp; Bewertung" data-miete="Miete &amp; Bewertung">Preis &amp; Bewertung</p><p class="k-titel" data-kauf="Dein Wunschpreis im Vergleich" data-miete="Deine Wunschmiete im Vergleich">Dein Wunschpreis im Vergleich</p></div></div>
             <div class="preis-zwei">
               <div class="fzbox"><p class="box-titel info">Nachfrage in deiner Lage</p><div class="box-zeile"><b>durchschnittlich</b><span class="stufen5"><i class="an"></i><i class="an"></i><i class="an"></i><i></i><i></i></span></div><p>Normale Nachfrage – Anfragen kommen in üblichem Tempo.</p></div>
-              <div class="fzbox"><p class="box-titel">Dein gespeicherter Wunschpreis</p><div class="box-zeile"><b class="wunsch">480.000 €</b><span class="fzchip fzok">5 % über Marktwert</span></div><p class="link">→ Wunschpreis prüfen</p></div>
+              <div class="fzbox"><p class="box-titel" data-kauf="Dein gespeicherter Wunschpreis" data-miete="Deine gespeicherte Wunschmiete">Dein gespeicherter Wunschpreis</p><div class="box-zeile"><b class="wunsch" data-kauf="480.000 €" data-miete="1.450 €">480.000 €</b><span class="fzchip fzok" data-kauf="5 % über Marktwert" data-miete="5 % über Marktmiete">5 % über Marktwert</span></div><p class="link" data-kauf="→ Wunschpreis prüfen" data-miete="→ Wunschmiete prüfen">→ Wunschpreis prüfen</p></div>
             </div>
             <div class="strategie">
               <p class="strategie-titel">Konkurrenzanalyse</p>
               <p class="t-sub eng">Vergleichbare Angebote, die deine Interessenten gerade auch sehen.</p>
               <ul class="vergleich">
-            <li><span class="v-ico"><svg class="sym" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><div><b>Einfamilienhaus</b><span>130 m² · 5 Zi. · Bj. 1985</span></div><span class="v-rechts"><em>3.838 €/m²</em><span class="fzchip fzok">+8 %</span></span></li>
-            <li><span class="v-ico"><svg class="sym" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><div><b>Reihenendhaus</b><span>121 m² · 4 Zi. · Bj. 1979</span></div><span class="v-rechts"><em>3.711 €/m²</em><span class="fzchip fzok">+4 %</span></span></li>
-            <li><span class="v-ico"><svg class="sym" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><div><b>Doppelhaushälfte</b><span>136 m² · 5 Zi. · Bj. 1998</span></div><span class="v-rechts"><em>3.493 €/m²</em><span class="fzchip">−2 %</span></span></li>
+            <li><span class="v-ico"><svg class="sym" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><div><b>Einfamilienhaus</b><span>130 m² · 5 Zi. · Bj. 1985</span></div><span class="v-rechts"><em data-kauf="3.838 €/m²" data-miete="12,40 €/m²">3.838 €/m²</em><span class="fzchip fzok">+8 %</span></span></li>
+            <li><span class="v-ico"><svg class="sym" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><div><b>Reihenendhaus</b><span>121 m² · 4 Zi. · Bj. 1979</span></div><span class="v-rechts"><em data-kauf="3.711 €/m²" data-miete="11,90 €/m²">3.711 €/m²</em><span class="fzchip fzok">+4 %</span></span></li>
+            <li><span class="v-ico"><svg class="sym" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><div><b>Doppelhaushälfte</b><span>136 m² · 5 Zi. · Bj. 1998</span></div><span class="v-rechts"><em data-kauf="3.493 €/m²" data-miete="11,20 €/m²">3.493 €/m²</em><span class="fzchip">−2 %</span></span></li>
           </ul>
             </div>
           </div></div></div>
@@ -1591,6 +1591,10 @@ function setModus(m){
   if (hint) hint.textContent = m === "miete" ? "Zieh den Regler auf deine Kaltmiete." : "Zieh den Regler auf deinen Kaufpreis.";
   setSize(D.std);
   zeige(1);
+  // alle Verkaufen/Vermieten-Texte der Seite mitziehen (Kacheln, Phasen, Hero-Schalter)
+  document.querySelectorAll("[data-kauf]").forEach(el => { el.textContent = el.dataset[m]; });
+  document.querySelectorAll(".hero-seg button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
+  if (typeof heroLink === "function") heroLink(m);
 }
 function zeige(n){
   schritt = n;
@@ -1769,16 +1773,20 @@ if (document.getElementById("leadForm")) document.getElementById("leadForm").add
 (function(){var nav=document.getElementById("nav");function navTief(){nav.classList.toggle("tief",scrollY>8)}addEventListener("scroll",navTief,{passive:true});navTief()})();
 </script>
 <script>
+function heroLink(m){
+  const a = document.querySelector(".hero-cta .btn-p");
+  if (!a) return;
+  if (!a.dataset.basis) a.dataset.basis = a.getAttribute("href");
+  const b = a.dataset.basis;
+  if (b.startsWith("#")) a.setAttribute("href", b);
+  else a.setAttribute("href", m === "miete" ? b + (b.includes("?") ? "&" : "?") + "modus=miete" : b);
+}
 function heroModus(m){
+  // mit Werkbank auf der Seite übernimmt setModus alles (Schalter, Texte, Link); sonst hier
+  if (typeof setModus === "function" && document.getElementById("sizes")) { setModus(m); return; }
   document.querySelectorAll(".hero-seg button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
   document.querySelectorAll("[data-kauf]").forEach(el => { el.textContent = el.dataset[m]; });
-  const a = document.querySelector(".hero-cta .btn-p");
-  if (a) {
-    if (!a.dataset.basis) a.dataset.basis = a.getAttribute("href");
-    const b = a.dataset.basis;
-    if (b.startsWith("#")) { a.setAttribute("href", b); if (m === "miete" && typeof setModus === "function" && document.getElementById("sizes")) setModus("miete"); }
-    else a.setAttribute("href", m === "miete" ? b + (b.includes("?") ? "&" : "?") + "modus=miete" : b);
-  }
+  heroLink(m);
 }
 if (document.querySelector(".hero-seg") && new URLSearchParams(location.search).get("modus") === "miete") heroModus("miete");
 (function(){

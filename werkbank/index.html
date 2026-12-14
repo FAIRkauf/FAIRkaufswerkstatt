@@ -1294,6 +1294,10 @@ function setModus(m){
   if (hint) hint.textContent = m === "miete" ? "Zieh den Regler auf deine Kaltmiete." : "Zieh den Regler auf deinen Kaufpreis.";
   setSize(D.std);
   zeige(1);
+  // alle Verkaufen/Vermieten-Texte der Seite mitziehen (Kacheln, Phasen, Hero-Schalter)
+  document.querySelectorAll("[data-kauf]").forEach(el => { el.textContent = el.dataset[m]; });
+  document.querySelectorAll(".hero-seg button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
+  if (typeof heroLink === "function") heroLink(m);
 }
 function zeige(n){
   schritt = n;
@@ -1472,16 +1476,20 @@ if (document.getElementById("leadForm")) document.getElementById("leadForm").add
 (function(){var nav=document.getElementById("nav");function navTief(){nav.classList.toggle("tief",scrollY>8)}addEventListener("scroll",navTief,{passive:true});navTief()})();
 </script>
 <script>
+function heroLink(m){
+  const a = document.querySelector(".hero-cta .btn-p");
+  if (!a) return;
+  if (!a.dataset.basis) a.dataset.basis = a.getAttribute("href");
+  const b = a.dataset.basis;
+  if (b.startsWith("#")) a.setAttribute("href", b);
+  else a.setAttribute("href", m === "miete" ? b + (b.includes("?") ? "&" : "?") + "modus=miete" : b);
+}
 function heroModus(m){
+  // mit Werkbank auf der Seite übernimmt setModus alles (Schalter, Texte, Link); sonst hier
+  if (typeof setModus === "function" && document.getElementById("sizes")) { setModus(m); return; }
   document.querySelectorAll(".hero-seg button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
   document.querySelectorAll("[data-kauf]").forEach(el => { el.textContent = el.dataset[m]; });
-  const a = document.querySelector(".hero-cta .btn-p");
-  if (a) {
-    if (!a.dataset.basis) a.dataset.basis = a.getAttribute("href");
-    const b = a.dataset.basis;
-    if (b.startsWith("#")) { a.setAttribute("href", b); if (m === "miete" && typeof setModus === "function" && document.getElementById("sizes")) setModus("miete"); }
-    else a.setAttribute("href", m === "miete" ? b + (b.includes("?") ? "&" : "?") + "modus=miete" : b);
-  }
+  heroLink(m);
 }
 if (document.querySelector(".hero-seg") && new URLSearchParams(location.search).get("modus") === "miete") heroModus("miete");
 (function(){

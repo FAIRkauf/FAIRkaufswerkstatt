@@ -317,6 +317,8 @@ html.js:not(.ruhig) [data-reihe].da > *{opacity:1;transform:none}
 .insight .sub{max-width:600px;margin:18px auto 0}
 .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:32px}
 .pills li{padding:10px 18px;border-radius:999px;background:var(--sage-soft);font-size:15px;font-weight:500;color:var(--sage-deep)}
+.so-lead{margin-top:26px;font-size:clamp(19px,1.8vw,23px);font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+.so-lead + .sub{margin-top:12px}
 .closing{margin-top:30px;font-size:clamp(19px,1.8vw,23px);font-weight:600;letter-spacing:-.015em;color:var(--ink)}
 @media(max-width:760px){.insight{padding:48px 0}.pills li{font-size:13px;padding:8px 13px}}
 
@@ -1084,7 +1086,8 @@ html.js:not(.ruhig) .fz .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .
 .fz .werkzeug summary b{color:var(--ink);font-weight:600}
 .fz .werkzeug summary::after{content:"";width:8px;height:8px;border-right:1.5px solid var(--ink-3);border-bottom:1.5px solid var(--ink-3);transform:translateY(-2px) rotate(45deg);flex:none;margin-right:6px;transition:transform .3s var(--sanft)}
 .fz .werkzeug[open] summary::after{transform:translateY(2px) rotate(-135deg)}
-.fz .werkzeug > p{margin:0;padding:0 0 16px;line-height:1.5}
+.fz .werkzeug > p{margin:0;padding:0 0 14px;line-height:1.5}
+.fz .werkzeug > p b{color:var(--ink);font-weight:600}
 .fz .werkzeug summary:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .fz .dia-innen{min-height:480px}
 .fz .dia-folie > .karte{display:flex;flex-direction:column}
@@ -1240,8 +1243,9 @@ html.js:not(.ruhig) .fz .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">So funktioniert es</p>
-      <h2 class="h2">Drei Dinge, die <span data-kauf="deinen Privatverkauf" data-miete="deine private Vermietung">deinen Privatverkauf</span> erfolgreich machen.</h2>
-      <p class="sub">Du behältst das Steuer und die Provision. Die Werkstatt liefert Reichweite, Werkzeug und ein Dashboard, das die Arbeit zwischen den Terminen erledigt.</p>
+      <h2 class="h2"><span class="strike">Du brauchst einen Makler.</span><br>Du brauchst <span class="soft">Maklerwissen.</span></h2>
+      <p class="so-lead"><span data-kauf="Du verkaufst." data-miete="Du vermietest.">Du verkaufst.</span> Wir machen es dir leichter.</p>
+      <p class="sub">Professionelle Reichweite, smarte Werkzeuge und persönliches Immobilienwissen. Genau die Unterstützung, die du brauchst. Mit dir am Steuer und uns an deiner Seite.</p>
     </div>
     <div class="tiles">
       <div class="tile"><div class="ico"><svg class="sym" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></div>
@@ -1250,18 +1254,6 @@ html.js:not(.ruhig) .fz .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .
         <h3>Überblick statt Mailflut</h3><p>Dein Dashboard bündelt alle Anfragen, versendet automatisch relevante Unterlagen und übernimmt die Terminorganisation. Du stellst lediglich Besichtigungstermine bereit und beantwortest bei Bedarf Fragen.</p></div>
       <div class="tile"><div class="ico"><svg class="sym" viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
         <h3>Festpreis statt Provision</h3><p>Du zahlst einen festen Preis für die Leistungen, die du brauchst. <span data-kauf="Was dein Verkauf mit uns kostet, weißt du von Anfang an. Ohne Maklerprovision für dich oder deine Käufer. Für einen Verkauf, der finanziell transparent und planbar bleibt." data-miete="Was deine Vermietung mit uns kostet, weißt du von Anfang an. Ohne Maklerprovision für dich oder deine Mieter. Für eine Vermietung, die finanziell transparent und planbar bleibt.">Was dein Verkauf mit uns kostet, weißt du von Anfang an. Ohne Maklerprovision für dich oder deine Käufer. Für einen Verkauf, der finanziell transparent und planbar bleibt.</span></p></div>
-    </div>
-  </div>
-</section>
-<!-- ============ MAKLERWISSEN ============ -->
-<section class="s" id="maklerwissen">
-  <div class="wrap">
-    <div class="insight">
-      <p class="eyebrow">Genau dafür gibt es die FAIRkaufswerkstatt</p>
-      <h2 class="h2"><span class="strike">Du brauchst einen Makler.</span><br>Du brauchst <span class="mark">Maklerwissen.</span></h2>
-      <p class="sub">Wissen, Werkzeuge und Profi-Unterstützung.<br>Genau dort, wo du sie brauchst.</p>
-      <ul class="pills"><li>Wertermittlung</li><li>Unterlagen</li><li>Exposé</li><li>Portale</li><li>Interessenten-Check</li><li>Verhandlung</li><li data-kauf="Notartermin" data-miete="Mietvertrag">Notartermin</li></ul>
-      <p class="closing">Du zeigst deine Immobilie.<br>Wir machen den Rest – im Hintergrund.</p>
     </div>
   </div>
 </section>
@@ -1278,8 +1270,8 @@ html.js:not(.ruhig) .fz .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .
         <p class="nr">Phase 1 von 7 · Preis</p>
         <h3>Den richtigen Preis finden</h3>
         <p><b>Das machst du.</b> <span data-kauf="Du hinterlegst die vermarktungsrelevanten Angaben zu deiner Immobilie und wählst deine Vermarktungsstrategie." data-miete="Du hinterlegst die vermarktungsrelevanten Angaben zu deiner Immobilie und wählst deine Vermietungsstrategie.">Du hinterlegst die vermarktungsrelevanten Angaben zu deiner Immobilie und wählst deine Vermarktungsstrategie.</span></p>
-        <p><b>Das macht das Dashboard.</b> <span data-kauf="Wir erstellen deine Immobilienbewertung, analysieren Markt und Wettbewerb in deiner Region und geben dir eine Preisempfehlung." data-miete="Wir erstellen deine Mietwertermittlung, analysieren Markt und Wettbewerb in deiner Region und geben dir eine Mietpreisempfehlung.">Wir erstellen deine Immobilienbewertung, analysieren Markt und Wettbewerb in deiner Region und geben dir eine Preisempfehlung.</span></p>
-        <details class="werkzeug"><summary><span>Werkzeug dazu: <b>Preis und Strategie</b></span></summary><p><span data-kauf="Fundierte Bewertung mit anschaulichen Diagrammen, regionaler Marktanalyse und strategischer Preisempfehlung. Als Dokument zum Download und Gesprächsgrundlage für deine Interessenten." data-miete="Fundierte Mietwertermittlung mit anschaulichen Diagrammen, regionaler Marktanalyse und strategischer Mietpreisempfehlung. Als Dokument zum Download und Gesprächsgrundlage für deine Interessenten.">Fundierte Bewertung mit anschaulichen Diagrammen, regionaler Marktanalyse und strategischer Preisempfehlung. Als Dokument zum Download und Gesprächsgrundlage für deine Interessenten.</span></p></details>
+        <details class="werkzeug"><summary><span>Das Dashboard und dein Werkzeug: <b>Preis und Strategie</b></span></summary><p><b>Das macht das Dashboard.</b> <span data-kauf="Wir erstellen deine Immobilienbewertung, analysieren Markt und Wettbewerb in deiner Region und geben dir eine Preisempfehlung." data-miete="Wir erstellen deine Mietwertermittlung, analysieren Markt und Wettbewerb in deiner Region und geben dir eine Mietpreisempfehlung.">Wir erstellen deine Immobilienbewertung, analysieren Markt und Wettbewerb in deiner Region und geben dir eine Preisempfehlung.</span></p><p><b>Werkzeug dazu: <b>Preis und Strategie</b>.</b> <span data-kauf="Fundierte Bewertung mit anschaulichen Diagrammen, regionaler Marktanalyse und strategischer Preisempfehlung. Als Dokument zum Download und Gesprächsgrundlage für deine Interessenten." data-miete="Fundierte Mietwertermittlung mit anschaulichen Diagrammen, regionaler Marktanalyse und strategischer Mietpreisempfehlung. Als Dokument zum Download und Gesprächsgrundlage für deine Interessenten.">Fundierte Bewertung mit anschaulichen Diagrammen, regionaler Marktanalyse und strategischer Preisempfehlung. Als Dokument zum Download und Gesprächsgrundlage für deine Interessenten.</span></p></details>
+        
       </div>
       <figure class="el dia" role="group" aria-roledescription="Diashow" aria-label="Beispiel, wechselnde Ansichten: Preisstrategien A bis E mit Dauer und erwartetem Ergebnis; Nachfrage, Wunschpreis und drei Vergleichsangebote">
         <div class="dia-buehne" data-wisch="rechts"><div class="dia-innen">
@@ -1327,8 +1319,8 @@ html.js:not(.ruhig) .fz .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .
         <p class="nr">Phase 2 von 7 · Vorbereitung</p>
         <h3>Unterlagen und Bilder</h3>
         <p><b>Das machst du.</b> Du lädst deine Immobilienfotos hoch und stellst die Unterlagen anhand unserer Checkliste bereit.</p>
-        <p><b>Das macht das Dashboard.</b> Wir prüfen und schwärzen deine Unterlagen und erfassen alle relevanten Angaben für dein Exposé. Fehlende Dokumente beauftragst du direkt über uns.</p>
-        <details class="werkzeug"><summary><span>Werkzeuge dazu: <b>Unterlagen komplett</b>, <b>Profi-Fotos</b>, <b>Bildpflege</b></span></summary><p>Wir beschaffen deine Unterlagen, optimieren vorhandene Bilder oder organisieren ein professionelles Fotoshooting mit 10 Fotos.</p></details>
+        <details class="werkzeug"><summary><span>Das Dashboard und deine Werkzeuge: <b>Unterlagen komplett</b>, <b>Profi-Fotos</b>, <b>Bildpflege</b></span></summary><p><b>Das macht das Dashboard.</b> Wir prüfen und schwärzen deine Unterlagen und erfassen alle relevanten Angaben für dein Exposé. Fehlende Dokumente beauftragst du direkt über uns.</p><p><b>Werkzeuge dazu: <b>Unterlagen komplett</b>, <b>Profi-Fotos</b>, <b>Bildpflege</b>.</b> Wir beschaffen deine Unterlagen, optimieren vorhandene Bilder oder organisieren ein professionelles Fotoshooting mit 10 Fotos.</p></details>
+        
       </div>
       <figure class="el dia" role="group" aria-roledescription="Diashow" aria-label="Beispiel, wechselnde Ansichten: 6 von 8 Pflichtunterlagen liegen vor, eine besorgen wir; hochgeladene Dateien werden automatisch zugeordnet">
         <div class="dia-buehne" data-wisch="links"><div class="dia-innen">
@@ -1366,8 +1358,8 @@ html.js:not(.ruhig) .fz .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .
         <p class="nr">Phase 3 von 7 · Sichtbar</p>
         <h3>Auf drei Portalen online</h3>
         <p><b>Das machst du.</b> Du prüfst dein Exposé, übermittelst Änderungswünsche im Dashboard und gibst dein Inserat frei. Innerhalb von 24 Stunden bist du online.</p>
-        <p><b>Das macht das Dashboard.</b> Professionelles Exposé mit eigener Landingpage. Wir präsentieren deine Immobilie auf Immowelt, ImmoScout24 und Kleinanzeigen, mit wöchentlichem Vermarktungsbericht und Handlungsempfehlung.</p>
-        <details class="werkzeug"><summary><span>Extras dazu: <b>Flyer und Nachbarschaftsbriefe</b>, <b data-kauf="Verkaufsschild" data-miete="Vermietungsschild">Verkaufsschild</b></span></summary><p>Für zusätzliche Sichtbarkeit abseits der Immobilienportale, direkt in deiner Nachbarschaft.</p></details>
+        <details class="werkzeug"><summary><span>Das Dashboard und deine Extras: <b>Flyer und Nachbarschaftsbriefe</b>, <b data-kauf="Verkaufsschild" data-miete="Vermietungsschild">Verkaufsschild</b></span></summary><p><b>Das macht das Dashboard.</b> Professionelles Exposé mit eigener Landingpage. Wir präsentieren deine Immobilie auf Immowelt, ImmoScout24 und Kleinanzeigen, mit wöchentlichem Vermarktungsbericht und Handlungsempfehlung.</p><p><b>Extras dazu: <b>Flyer und Nachbarschaftsbriefe</b>, <b data-kauf="Verkaufsschild" data-miete="Vermietungsschild">Verkaufsschild</b>.</b> Für zusätzliche Sichtbarkeit abseits der Immobilienportale, direkt in deiner Nachbarschaft.</p></details>
+        
       </div>
       <figure class="el dia" role="group" aria-roledescription="Diashow" aria-label="Beispiel, wechselnde Ansichten: Klickzahlen der Woche mit Vergleich zur Vorwoche und Aufrufe je Woche; Aufrufe, Merklisten und Anfragen je Portal seit Start">
         <div class="dia-buehne" data-wisch="rechts"><div class="dia-innen">
@@ -1410,8 +1402,8 @@ html.js:not(.ruhig) .fz .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .
         <p class="nr">Phase 4 von 7 · Anfragen</p>
         <h3>Die richtigen Interessenten</h3>
         <p><b>Das machst du.</b> Du gibst deine freien Besichtigungszeiten frei und beantwortest bei Bedarf Rückfragen.</p>
-        <p><b>Das macht das Dashboard.</b> Es bündelt alle Portalanfragen, versendet automatisch Exposé und Unterlagen und lässt Interessenten mit Selbstauskunft direkt in deine Termine buchen. Du sprichst nur mit ernsthaften, vorqualifizierten Interessenten.</p>
-        <details class="werkzeug"><summary><span>Werkzeug dazu: <b>Betreuung</b></span></summary><p>Monatliches Resonanzgespräch: Wir werten die Rückmeldungen aus und prüfen mit dir, ob Preis und Strategie noch passen.</p></details>
+        <details class="werkzeug"><summary><span>Das Dashboard und dein Werkzeug: <b>Betreuung</b></span></summary><p><b>Das macht das Dashboard.</b> Es bündelt alle Portalanfragen, versendet automatisch Exposé und Unterlagen und lässt Interessenten mit Selbstauskunft direkt in deine Termine buchen. Du sprichst nur mit ernsthaften, vorqualifizierten Interessenten.</p><p><b>Werkzeug dazu: <b>Betreuung</b>.</b> Monatliches Resonanzgespräch: Wir werten die Rückmeldungen aus und prüfen mit dir, ob Preis und Strategie noch passen.</p></details>
+        
       </div>
       <figure class="el dia" role="group" aria-roledescription="Diashow" aria-label="Beispiel, wechselnde Ansichten: Interessenten mit Status, Interessent 1 aufgeklappt mit Check-in und Bewertung; für Interessenten sind persönliche Angaben in den Unterlagen geschwärzt">
         <div class="dia-buehne" data-wisch="links"><div class="dia-innen">
@@ -1446,8 +1438,8 @@ html.js:not(.ruhig) .fz .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .
         <p class="nr">Phase 5 von 7 · Besichtigungen</p>
         <h3>Du zeigst dein Zuhause</h3>
         <p><b>Das machst du.</b> Du führst die Besichtigungen selbst, denn niemand kennt deine Immobilie besser. Mit der Gästeliste weißt du vorab, wer kommt.</p>
-        <p><b>Das macht das Dashboard.</b> Es organisiert Termine mit Gästeliste und Check-in, erinnert Interessenten automatisch und verwaltet Absagen. Rückmeldungen und Bewertungen landen übersichtlich an einem Ort.</p>
-        <details class="werkzeug"><summary><span>Werkzeug dazu: <b>Workshop Besichtigung und Verhandlung</b></span></summary><p><span data-kauf="90 Minuten per Video: souverän präsentieren, kritische Fragen beantworten und in der Verhandlung den besten Preis erzielen." data-miete="90 Minuten per Video: souverän präsentieren, kritische Fragen beantworten und den passenden Mieter erkennen.">90 Minuten per Video: souverän präsentieren, kritische Fragen beantworten und in der Verhandlung den besten Preis erzielen.</span></p></details>
+        <details class="werkzeug"><summary><span>Das Dashboard und dein Werkzeug: <b>Workshop Besichtigung und Verhandlung</b></span></summary><p><b>Das macht das Dashboard.</b> Es organisiert Termine mit Gästeliste und Check-in, erinnert Interessenten automatisch und verwaltet Absagen. Rückmeldungen und Bewertungen landen übersichtlich an einem Ort.</p><p><b>Werkzeug dazu: <b>Workshop Besichtigung und Verhandlung</b>.</b> <span data-kauf="90 Minuten per Video: souverän präsentieren, kritische Fragen beantworten und in der Verhandlung den besten Preis erzielen." data-miete="90 Minuten per Video: souverän präsentieren, kritische Fragen beantworten und den passenden Mieter erkennen.">90 Minuten per Video: souverän präsentieren, kritische Fragen beantworten und in der Verhandlung den besten Preis erzielen.</span></p></details>
+        
       </div>
       <figure class="el dia" role="group" aria-roledescription="Diashow" aria-label="Beispiel, wechselnde Ansichten: Besichtigung heute mit Gästeliste, QR-Check-in und Fragen vorab; Stand und Bewertung aller Besichtigten mit Gründen">
         <div class="dia-buehne" data-wisch="rechts"><div class="dia-innen">
@@ -1485,8 +1477,8 @@ html.js:not(.ruhig) .fz .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .
         <p class="nr"><span data-kauf="Phase 6 von 7 · Angebot und Notar" data-miete="Phase 6 von 7 · Mietvertrag">Phase 6 von 7 · Angebot und Notar</span></p>
         <h3><span data-kauf="Entscheiden und beurkunden" data-miete="Entscheiden und unterschreiben">Entscheiden und beurkunden</span></h3>
         <p><b>Das machst du.</b> <span data-kauf="Du vergleichst die Angebote in Ruhe, wählst deinen Käufer und nimmst den Notartermin wahr. Die Entscheidung bleibt bei dir." data-miete="Du vergleichst die Bewerbungen in Ruhe, wählst deinen Mieter und unterschreibst den Mietvertrag. Die Entscheidung bleibt bei dir.">Du vergleichst die Angebote in Ruhe, wählst deinen Käufer und nimmst den Notartermin wahr. Die Entscheidung bleibt bei dir.</span></p>
-        <p><b>Das macht das Dashboard.</b> <span data-kauf="Es sammelt alle Kaufangebote mit Finanzierungsnachweis an einem Ort und führt dich per Checkliste Schritt für Schritt bis zum Notartermin." data-miete="Es sammelt alle Bewerbungen mit Selbstauskunft an einem Ort und führt dich per Checkliste Schritt für Schritt bis zum Mietvertrag.">Es sammelt alle Kaufangebote mit Finanzierungsnachweis an einem Ort und führt dich per Checkliste Schritt für Schritt bis zum Notartermin.</span></p>
-        <details class="werkzeug"><summary><span>Werkzeug dazu: <b data-kauf="Angebot und Notar" data-miete="Mietvertrag und Übergabe">Angebot und Notar</b></span></summary><p><span data-kauf="Wir prüfen die Angebote mit dir auf Plausibilität, stellen die Notarunterlagen zusammen und gehen den Kaufvertragsentwurf mit dir durch. Die rechtliche Prüfung übernimmt der Notar." data-miete="Wir gehen die Bewerbungen mit dir durch und erstellen deinen Mietvertrag aus einer geprüften Vorlage. Die rechtliche Prüfung übernimmt ein Anwalt.">Wir prüfen die Angebote mit dir auf Plausibilität, stellen die Notarunterlagen zusammen und gehen den Kaufvertragsentwurf mit dir durch. Die rechtliche Prüfung übernimmt der Notar.</span></p></details>
+        <details class="werkzeug"><summary><span>Das Dashboard und dein Werkzeug: <b data-kauf="Angebot und Notar" data-miete="Mietvertrag und Übergabe">Angebot und Notar</b></span></summary><p><b>Das macht das Dashboard.</b> <span data-kauf="Es sammelt alle Kaufangebote mit Finanzierungsnachweis an einem Ort und führt dich per Checkliste Schritt für Schritt bis zum Notartermin." data-miete="Es sammelt alle Bewerbungen mit Selbstauskunft an einem Ort und führt dich per Checkliste Schritt für Schritt bis zum Mietvertrag.">Es sammelt alle Kaufangebote mit Finanzierungsnachweis an einem Ort und führt dich per Checkliste Schritt für Schritt bis zum Notartermin.</span></p><p><b>Werkzeug dazu: <b data-kauf="Angebot und Notar" data-miete="Mietvertrag und Übergabe">Angebot und Notar</b>.</b> <span data-kauf="Wir prüfen die Angebote mit dir auf Plausibilität, stellen die Notarunterlagen zusammen und gehen den Kaufvertragsentwurf mit dir durch. Die rechtliche Prüfung übernimmt der Notar." data-miete="Wir gehen die Bewerbungen mit dir durch und erstellen deinen Mietvertrag aus einer geprüften Vorlage. Die rechtliche Prüfung übernimmt ein Anwalt.">Wir prüfen die Angebote mit dir auf Plausibilität, stellen die Notarunterlagen zusammen und gehen den Kaufvertragsentwurf mit dir durch. Die rechtliche Prüfung übernimmt der Notar.</span></p></details>
+        
       </div>
       <figure class="el dia" role="group" aria-roledescription="Diashow" aria-label="Beispiel, wechselnde Ansichten: Kaufangebote mit Finanzierungsnachweis; Checkliste für den Notartermin, 5 von 8 erledigt">
         <div class="dia-buehne" data-wisch="links"><div class="dia-innen">
@@ -1523,7 +1515,7 @@ html.js:not(.ruhig) .fz .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .
         <p class="nr">Phase 7 von 7 · Übergabe</p>
         <h3>Schlüssel übergeben</h3>
         <p><b>Das machst du.</b> Du übergibst deine Immobilie persönlich und gehst mit dem Protokoll Raum für Raum durch, ohne etwas zu vergessen.</p>
-        <p><b>Das macht das Dashboard.</b> Du füllst das Übergabeprotokoll online aus, mit Zählerständen, Schlüsseln und Fotos. Beide Seiten unterschreiben am Handy und erhalten Protokoll und Dokumentationsmappe als PDF.</p>
+        <details class="werkzeug"><summary><span>Das macht das <b>Dashboard</b></span></summary><p>Du füllst das Übergabeprotokoll online aus, mit Zählerständen, Schlüsseln und Fotos. Beide Seiten unterschreiben am Handy und erhalten Protokoll und Dokumentationsmappe als PDF.</p></details>
       </div>
       <figure class="el dia" role="group" aria-roledescription="Diashow" aria-label="Beispiel, wechselnde Ansichten: Übergabeprotokoll mit Zählerständen, Schlüsseln und Fotos; was zuletzt passiert ist">
         <div class="dia-buehne" data-wisch="rechts"><div class="dia-innen">
@@ -1902,11 +1894,11 @@ if (document.querySelector(".hero-seg") && new URLSearchParams(location.search).
   var ruhig=document.documentElement.classList.contains("ruhig");
   document.querySelectorAll("[data-reihe]").forEach(function(r){Array.prototype.forEach.call(r.children,function(k,i){k.style.setProperty("--i",i)})});
   function hochzaehlen(el){
-    var ziel=+el.getAttribute("data-zahl"),von=+(el.getAttribute("data-von")||0),stellen=+(el.getAttribute("data-stellen")||0),start=performance.now(),dauer=von?2200:1300;
+    var ziel=+el.getAttribute("data-zahl"),von=+(el.getAttribute("data-von")||0),stellen=+(el.getAttribute("data-stellen")||0),start=performance.now(),dauer=2400;
     function f(w,st){return w.toLocaleString("de-DE",{minimumFractionDigits:st,maximumFractionDigits:st})}
     if(ruhig||(ziel<2&&!von)){el.textContent=f(ziel,0);return}
-    var warte=von?700:0; if(von) el.textContent=f(von,stellen);
-    (function schritt(jetzt){var p=Math.min(1,Math.max(0,(jetzt-start-warte))/dauer),e=von?(p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2):1-Math.pow(1-p,3);el.textContent=p<1?f(von+(ziel-von)*e,stellen):f(ziel,0);if(p<1)requestAnimationFrame(schritt)})(start);
+    var warte=0; if(von) el.textContent=f(von,stellen);
+    (function schritt(jetzt){var p=Math.min(1,Math.max(0,(jetzt-start-warte))/dauer),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;el.textContent=p<1?f(von+(ziel-von)*e,stellen):f(ziel,0);if(p<1)requestAnimationFrame(schritt)})(start);
   }
   function zeigen(r){r.classList.add("da");r.querySelectorAll("[data-zahl]").forEach(hochzaehlen)}
   if(!("IntersectionObserver" in window)){document.querySelectorAll("[data-reihe]").forEach(zeigen);return}

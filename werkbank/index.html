@@ -1477,10 +1477,11 @@ if (document.querySelector(".hero-seg") && new URLSearchParams(location.search).
   var ruhig=document.documentElement.classList.contains("ruhig");
   document.querySelectorAll("[data-reihe]").forEach(function(r){Array.prototype.forEach.call(r.children,function(k,i){k.style.setProperty("--i",i)})});
   function hochzaehlen(el){
-    var ziel=+el.getAttribute("data-zahl"),von=+(el.getAttribute("data-von")||0),stellen=+(el.getAttribute("data-stellen")||0),start=performance.now(),dauer=von?1900:1300;
+    var ziel=+el.getAttribute("data-zahl"),von=+(el.getAttribute("data-von")||0),stellen=+(el.getAttribute("data-stellen")||0),start=performance.now(),dauer=von?2200:1300;
     function f(w,st){return w.toLocaleString("de-DE",{minimumFractionDigits:st,maximumFractionDigits:st})}
     if(ruhig||(ziel<2&&!von)){el.textContent=f(ziel,0);return}
-    (function schritt(jetzt){var p=Math.min(1,(jetzt-start)/dauer),e=1-Math.pow(1-p,3);el.textContent=p<1?f(von+(ziel-von)*e,stellen):f(ziel,0);if(p<1)requestAnimationFrame(schritt)})(start);
+    var warte=von?700:0; if(von) el.textContent=f(von,stellen);
+    (function schritt(jetzt){var p=Math.min(1,Math.max(0,(jetzt-start-warte))/dauer),e=von?(p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2):1-Math.pow(1-p,3);el.textContent=p<1?f(von+(ziel-von)*e,stellen):f(ziel,0);if(p<1)requestAnimationFrame(schritt)})(start);
   }
   function zeigen(r){r.classList.add("da");r.querySelectorAll("[data-zahl]").forEach(hochzaehlen)}
   if(!("IntersectionObserver" in window)){document.querySelectorAll("[data-reihe]").forEach(zeigen);return}

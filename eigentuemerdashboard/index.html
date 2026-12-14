@@ -1095,7 +1095,7 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
     }
     function takt(){
       clearTimeout(uhr);
-      if(sichtbar && !drauf) uhr = setTimeout(function(){ zeige(n + 1); takt(); }, 5500);
+      if(sichtbar && !drauf) uhr = setTimeout(function(){ zeige(n + 1); takt(); }, 3000);   // Julija 14.12.: 3 Sekunden je Bild
     }
     if(mitMaus){
       d.addEventListener("mouseenter", function(){ drauf = true; takt(); });

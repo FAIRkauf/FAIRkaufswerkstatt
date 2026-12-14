@@ -1076,8 +1076,14 @@ html.js:not(.ruhig) .fz .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .
 .fz .text .nr{color:var(--tint)}
 .fz .text h3{color:var(--ink)}
 .fz .text p b{color:var(--ink);font-weight:600}
-.fz .werkzeug{font-size:15px;color:var(--ink-2);margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-.fz .werkzeug b{color:var(--ink);font-weight:500}
+.fz .werkzeug{font-size:15px;color:var(--ink-2);margin-top:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fz .werkzeug summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;color:var(--ink-2);-webkit-tap-highlight-color:transparent}
+.fz .werkzeug summary::-webkit-details-marker{display:none}
+.fz .werkzeug summary b{color:var(--ink);font-weight:600}
+.fz .werkzeug summary::after{content:"";width:8px;height:8px;border-right:1.5px solid var(--ink-3);border-bottom:1.5px solid var(--ink-3);transform:translateY(-2px) rotate(45deg);flex:none;margin-right:6px;transition:transform .3s var(--sanft)}
+.fz .werkzeug[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.fz .werkzeug > p{margin:0;padding:0 0 16px;line-height:1.5}
+.fz .werkzeug summary:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .fz .dia-innen{min-height:480px}
 .fz .dia-folie > .karte{display:flex;flex-direction:column}
 .fz .dia-folie > .karte > .innen{flex:1}

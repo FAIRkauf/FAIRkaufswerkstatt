@@ -475,7 +475,9 @@ html.js:not(.ruhig) .el:not(.da) :is(.m-flaeche,.m-prognose,.m-punkt),html.js:no
 .schritte::before{content:"";position:absolute;left:22px;right:22px;top:22px;height:1px;background:var(--line)}
 .schritt{position:relative}
 .schritt i{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--butter);font-style:normal;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
-.schritt:nth-child(n+2) i{background:var(--card);border:1px solid var(--line)}
+.schritt i{background:var(--card);border:1px solid var(--line);transition:background .5s var(--sanft),border-color .5s var(--sanft)}
+.schritt.aktiv i{background:var(--butter);border-color:var(--butter)}
+html:not(.js) .schritt i,html.ruhig .schritt i{background:var(--butter);border-color:var(--butter)}
 .schritt h3{font-size:22px;letter-spacing:-.02em;font-weight:600;margin-top:22px;line-height:1.25;text-wrap:balance}
 .schritt p{font-size:16px;line-height:1.55;color:var(--ink-2);margin-top:10px;text-wrap:pretty}
 
@@ -1093,6 +1095,20 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
   document.querySelectorAll(".el").forEach(function(el){
     if(elemente && !ruhig) elemente.observe(el); else el.classList.add("da");
   });
+
+  // Schritte 01–03: Kreise werden beim Scrollen nacheinander gelb (am Handy je Schritt, am Laptop versetzt)
+  var schritte = document.querySelectorAll(".schritt");
+  if("IntersectionObserver" in window && !ruhig){
+    var kreise = new IntersectionObserver(function(es, b){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return;
+        var el = e.target, i = Array.prototype.indexOf.call(schritte, el);
+        b.unobserve(el);
+        setTimeout(function(){ el.classList.add("aktiv"); }, 150 + i * 350);
+      });
+    }, {rootMargin:"0px 0px -20% 0px", threshold:.5});
+    schritte.forEach(function(el){ kreise.observe(el); });
+  } else schritte.forEach(function(el){ el.classList.add("aktiv"); });
 
   // Diashow je Rubrik: Ansichten blenden nacheinander ein, endlos; nur wenn sichtbar, Maus darüber hält an
   var mitMaus = matchMedia("(hover: hover)").matches;

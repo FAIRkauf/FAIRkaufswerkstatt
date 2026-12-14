@@ -1642,7 +1642,7 @@ const WERKZEUGE = [
   {id:"fo", k:2, p:249, t:"Profi-Fotos", u:"Fototermin durch Partnerfotografen, 10 professionelle, bearbeitete Fotos"},
   {id:"be", k:1, p:179, t:"Betreuung, drei Monate", u:"Monatliches Resonanzgespräch, Inserat und Preis nachschärfen, Antworten binnen eines Werktags"},
   {id:"ws", k:1, p:149, t:"Workshop Besichtigung und Verhandlung", u:"90 Minuten per Video vor der ersten Besichtigung"},
-  {id:"an", k:2, nur:"L", p:229, t:"Angebot und Notar", u:"Angebote auf Plausibilität prüfen, Inhalte für den Notar, Unterlagen für beide Seiten"},
+  {id:"an", k:2, p:229, t:"Angebot und Notar", u:"Angebote auf Plausibilität prüfen, Inhalte für den Notar, Unterlagen für beide Seiten"},
 ];
 const EXTRAS = [
   {id:"flyer", k:1, p:29, t:"Flyer und Nachbarschaftsbriefe"},
@@ -1662,8 +1662,8 @@ const vbasis2 = VBASIS_START + VBASIS_MONAT; // 188, zwei Monate
 const GROESSEN = [
   {id:"basis", k:"", n:"Nur Werkbank", d:["Inserate, Exposé, Dashboard","Werkzeuge und Extras einzeln dazu"], preis:null, nw:0, nx:0, kl:3, preset:{w:[], x:[]}},
   {id:"S", k:"S", n:"Selbst und sichtbar", d:["1 Werkzeug aus Klasse 1 nach Wahl","1 Extra aus Klasse 1 nach Wahl"], preis:498, nw:1, nx:1, kl:1, kw:1, preset:{w:["ps"], x:["bild"]}},
-  {id:"M", k:"M", n:"Gut vorbereitet", d:["3 Werkzeuge aus Klasse 1 und 2 nach Wahl","2 Extras aus Klasse 1 und 2 nach Wahl"], preis:898, nw:3, nx:2, kl:2, kw:2, preset:{w:["ps","ul","ws"], x:["env","bild"]}, tag:"Meistgewählt"},
-  {id:"L", k:"L", n:"Bis zum Notar", d:["Alle 6 Werkzeuge, auch Angebot und Notar","3 Extras aus allen Klassen nach Wahl"], preis:1398, nw:6, nx:3, kl:3, kw:2, preset:{w:["ps","ul","fo","be","ws","an"], x:["rund","env","ueb"]}},
+  {id:"M", k:"M", n:"Gut vorbereitet", d:["Alle 3 Werkzeuge aus Klasse 1","2 Extras aus Klasse 1 und 2 nach Wahl"], preis:898, nw:3, nx:2, kl:2, kw:1, preset:{w:["ps","be","ws"], x:["env","bild"]}, tag:"Meistgewählt"},
+  {id:"L", k:"L", n:"Bis zum Notar", d:["Alle 6 Werkzeuge aus Klasse 1 und 2","3 Extras aus allen Klassen nach Wahl"], preis:1398, nw:6, nx:3, kl:3, kw:2, preset:{w:["ps","ul","fo","be","ws","an"], x:["rund","env","ueb"]}},
 ];
 /* Vermietung: dieselbe Werkbank, kleiner portioniert – eine Koffergröße, eigene Werkzeuge, Extras ohne Mietvertrag/Übergabe */
 const V_WERKZEUGE = [
@@ -1741,9 +1741,10 @@ function selWPutzen(){ selW = selW.filter(id => wzFrei(wz(id))); }
 
 const wz = id => D.W.find(w => w.id === id), ex = id => D.X.find(x => x.id === id);
 const KOFFER_MIT = {1: "nur im Koffer M und L", 2: "nur im Koffer L", 3: ""};
-// Werkzeuge in zwei Klassen (Julija 14.12.): Klasse 1 Preis/Betreuung/Workshop, Klasse 2 Unterlagen/Fotos/Angebot und Notar; Angebot und Notar nur im Koffer L
-const wzKlasse = w => w.k || 1, wzFrei = w => !size.preis || ((wzKlasse(w) <= (size.kw ?? 3)) && (!w.nur || w.nur === size.id));
-const wzSperre = w => !wzFrei(w) ? (w.nur && wzKlasse(w) <= (size.kw ?? 3) ? "nur im Koffer " + w.nur : KOFFER_MIT[size.kw ?? 3]) : "";
+// Werkzeuge in zwei Klassen (Julija 14.12.): Klasse 1 Preis/Betreuung/Workshop (S und M), Klasse 2 Unterlagen/Fotos/Angebot und Notar (nur Koffer L)
+const WZ_MIT = {1: "nur im Koffer L", 2: "", 3: ""};
+const wzKlasse = w => w.k || 1, wzFrei = w => !size.preis || wzKlasse(w) <= (size.kw ?? 3);
+const wzSperre = w => wzFrei(w) ? "" : WZ_MIT[size.kw ?? 3];
 function calc(){
   // Im Koffer: die ersten nw gewählten Werkzeuge und die ersten nx Extras, alles inklusive; der Rest zum Einzelpreis
   selWPutzen();
@@ -1780,7 +1781,7 @@ function render(){
   const klassen = [...new Set(D.W.map(wzKlasse))].sort();
   document.getElementById("tools").innerHTML = klassen.length > 1 ? klassen.map(k => {
     const gruppe = D.W.filter(w => wzKlasse(w) === k), zu = size.preis && k > (size.kw ?? 3);
-    return `<div class="xgroup"><div class="g">Klasse ${k}${zu ? ` <span class="lock">· ${KOFFER_MIT[size.kw ?? 3]}</span>` : ""}</div><div class="tools">${gruppe.map(wzKarte).join("")}</div></div>`;
+    return `<div class="xgroup"><div class="g">Klasse ${k}${zu ? ` <span class="lock">· ${WZ_MIT[size.kw ?? 3]}</span>` : ""}</div><div class="tools">${gruppe.map(wzKarte).join("")}</div></div>`;
   }).join("") : `<div class="tools">${D.W.map(wzKarte).join("")}</div>`;
   const dots = (n, voll) => n ? `<span class="dots">${Array.from({length: n}, (_, i) => `<i class="${i < voll ? "on" : ""}"></i>`).join("")}</span>` : "";
   document.getElementById("cntTools").innerHTML = size.preis ? dots(size.nw, c.inklW.length) + `${c.inklW.length} von ${size.nw} im Koffer${c.extraW.length ? `<br>${c.extraW.length} einzeln dazu` : ""}${(size.kw ?? 3) < 2 ? "<br>Klasse 1" : ""}` : (selW.length ? `${selW.length} einzeln dazu` : "einzeln dazu");

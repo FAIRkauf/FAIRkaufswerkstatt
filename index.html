@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://www.fairkaufswerkstatt.de/og-image.jpg">
 <style>
 /* ============================================================
-   FAIRkaufswerkstatt – Seite „start“ (Quelle: Claude Code/fkw-neu/index.html, gebaut mit werkzeug/seiten_bauen.py am 2026-12-11)
+   FAIRkaufswerkstatt – Seite „start“ (Quelle: Claude Code/fkw-neu/index.html, gebaut mit werkzeug/seiten_bauen.py am 2026-12-14)
    Bildwelt: Werkbank · Werkzeuge · Extras, Koffer S / M / L
    v8 Feinschliff: Schrift, Gewichte und Grade wie v7 (Julija), eine Tinte,
    ein Akzent, Haarlinien statt Schatten, drei Radien, 8er-Raster.
@@ -98,17 +98,18 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 .note{font-size:13px;color:var(--ink-3);margin-top:16px;text-align:center;text-wrap:pretty}
 
 /* ---------- Navigation ---------- */
-.nav{position:sticky;top:0;z-index:50;background:rgba(251,247,232,.8);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px)}
-.nav-in{max-width:var(--w);margin:0 auto;padding:0 32px;display:flex;align-items:center;gap:20px;height:64px}
-.logo{font-size:19px;letter-spacing:-.02em;color:var(--ink);font-weight:400;margin-right:auto}
+.nav{position:sticky;top:0;z-index:50;background:rgba(246,245,240,.82);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);transition:box-shadow .3s}
+.nav.tief{box-shadow:0 1px 0 var(--card-line)}
+.nav-in{max-width:var(--w);margin:0 auto;padding:0 32px;display:flex;align-items:center;gap:18px;height:64px}
+.logo{font-size:19px;letter-spacing:-.02em;color:var(--ink);font-weight:400;display:flex;align-items:center;gap:12px;margin-right:auto;white-space:nowrap}
 .logo b{font-weight:700}
 .nav-links{display:flex;gap:2px}
 .nav-links a{padding:8px 12px;border-radius:999px;font-size:15px;font-weight:500;color:var(--ink-2);transition:color .15s,background .15s}
 .nav-links a:hover{color:var(--ink);background:var(--ink-4)}
-.nav-links a.nav-login{margin-left:10px;color:var(--ink);font-weight:600;display:inline-flex;align-items:center;gap:6px}
-.nav-links a.nav-login span{font-weight:400}
+.nav-anmelden{font-size:15px;font-weight:600;padding:8px 6px;color:var(--ink)}
+.nav-anmelden:hover{color:var(--tint)}
 .nav-burger{display:none;width:40px;height:40px;border-radius:999px;align-items:center;justify-content:center;font-size:20px}
-@media(max-width:900px){.nav-links{display:none}.nav-burger{display:inline-flex}.nav .btn{display:none}.nav-in{padding:0 20px}
+@media(max-width:900px){.nav-links{display:none}.nav-burger{display:inline-flex}.nav .btn{display:none}.nav-in{padding:0 20px;gap:10px}.nav-anmelden{padding:8px 4px}
   .nav-in.open{height:auto;flex-wrap:wrap;padding:12px 20px 16px}
   .nav-in.open .nav-links{display:flex;flex-direction:column;width:100%;order:3}
   .nav-in.open .nav-links a{padding:12px 4px;border-bottom:1px solid var(--line);border-radius:0;font-size:16px}
@@ -493,7 +494,7 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
 
 /* ---------- Standard seit 09.12.: Papier statt Eierschale, Karten mit Haarlinie und weichem Schatten (ehemals Variante B) ---------- */
 :root{--paper:#f6f5f0;--paper-2:#efede6;--line:#ded9cf;--shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(20,40,38,.08)}
-.nav{background:rgba(246,245,240,.8)}
+
 .fab{background:rgba(246,245,240,.88)}
 .tile,.f,.q{border:1px solid var(--line)}
 .tile,.f{background:var(--card);box-shadow:var(--shadow)}
@@ -609,12 +610,13 @@ footer a{margin-right:16px;font-weight:500;color:var(--ink-2)}
 <body id="top">
 
 
-<header class="nav">
+<header class="nav" id="nav">
   <div class="nav-in" id="navIn">
-    <a class="logo" href="#top" aria-label="FAIRkaufswerkstatt – zum Seitenanfang"><b>FAIRkaufs</b>WERKSTATT</a>
+    <a class="logo" href="#top" aria-label="FAIRkaufswerkstatt – zum Seitenanfang"><span class="marke"><b>FAIRkaufs</b>WERKSTATT</span></a>
     <nav class="nav-links" aria-label="Hauptnavigation">
-      <a href="/werkbank/">Werkbank</a><a href="#faq">Hilfe</a><a href="/kontakt/">Kontakt</a><a class="nav-login" href="https://portal.fairkaufswerkstatt.de/" rel="nofollow"><span aria-hidden="true">⟶</span> Login Dashboard</a>
+      <a href="/werkbank/">Werkbank</a><a href="#faq">Hilfe</a><a href="/kontakt/">Kontakt</a>
     </nav>
+    <a class="nav-anmelden" href="https://portal.fairkaufswerkstatt.de/" rel="nofollow">Anmelden</a>
     <a class="btn btn-p btn-sm" href="/werkbank/">Werkbank starten</a>
     <button class="nav-burger" type="button" aria-label="Menü öffnen" onclick="document.getElementById('navIn').classList.toggle('open')">☰</button>
   </div>
@@ -1165,6 +1167,7 @@ function fahrplan(i){ document.querySelectorAll('.fp-item').forEach(b=>{ const o
   if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : stopp()), {threshold: .3}).observe(stage); else start();
   document.addEventListener('visibilitychange', () => document.hidden ? stopp() : start());
 })();
+(function(){var nav=document.getElementById("nav");function navTief(){nav.classList.toggle("tief",scrollY>8)}addEventListener("scroll",navTief,{passive:true});navTief()})();
 </script>
 <script>
 function heroModus(m){

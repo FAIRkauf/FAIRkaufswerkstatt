@@ -69,8 +69,11 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 .buehne{padding:92px 0 0;text-align:center}
 .eyebrow{font-size:13px;font-weight:600;color:var(--tint);text-transform:uppercase;letter-spacing:.09em}
 .buehne h1{font-size:clamp(44px,6.4vw,84px);line-height:1.02;letter-spacing:-.04em;font-weight:700;margin-top:18px;text-wrap:balance}
-.soft{color:var(--tint)}   /* Julija 14.12.: zweiter Überschriftenteil in dunklem Mintgrün (Variante C) statt Grau */
-.h2 .soft{display:block}
+.soft{color:var(--ink);background:linear-gradient(transparent 60%,var(--butter) 60%,var(--butter) 92%,transparent 92%);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}   /* Julija 14.12.: zweiter Überschriftenteil schwarz mit buttergelbem Textmarker wie „Maklerwissen.“ auf der Startseite */
+.h2 .soft{display:inline}
+/* Wort-für-Wort-Überschriften: Marker je Wort, damit er mit dem Wort einblendet und nicht vorher dasteht */
+[data-woerter] .soft{background:none;padding:0}
+[data-woerter] .soft .w{background:linear-gradient(transparent 60%,var(--butter) 60%,var(--butter) 92%,transparent 92%);padding:0 .14em;margin:0 -.14em}
 .lead{font-size:clamp(18px,1.7vw,22px);line-height:1.45;color:var(--ink-2);max-width:720px;margin:22px auto 0;text-wrap:pretty}
 .cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:32px}
 .fakten{display:flex;gap:14px 26px;flex-wrap:wrap;justify-content:center;margin-top:26px;font-size:15px;color:var(--ink-2);font-weight:500}
@@ -987,7 +990,7 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
   <div class="wrap">
     <div class="kopf">
       <p class="eyebrow">So startest du</p>
-      <h2 class="h2" data-woerter>Einfach mal anfangen. <span class="soft">Ganz ohne Verpflichtungen.</span></h2>
+      <h2 class="h2" data-woerter>Einfach mal anfangen.<br><span class="soft">Ganz ohne Verpflichtungen.</span></h2>
       <p class="sub">Du musst heute noch keine Entscheidung über deinen Immobilienverkauf treffen.<br>Lern uns und dein Dashboard erst einmal kennen.</p>
     </div>
     <div class="schritte" data-reihe>
@@ -1001,7 +1004,7 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
 <section class="s" id="fragen">
   <div class="wrap">
     <div class="kopf">
-      <h2 class="h2" data-woerter>Gut zu wissen. <span class="soft">Weil Vertrauen mit Antworten beginnt.</span></h2>
+      <h2 class="h2" data-woerter>Gut zu wissen.<br><span class="soft">Weil Vertrauen mit Antworten beginnt.</span></h2>
     </div>
     <div class="fragen">
       <details><summary>Was kostet mich das Eigentümerdashboard?</summary><p class="a">Das Kennenlernen kostet dich keinen Cent. Dein Konto ist kostenlos. Sobald du mit deinem Verkauf richtig loslegen möchtest, stehen dir mit deiner Werkbank ab 199 € alle Dashboard-Funktionen zur Verfügung. Keine prozentuale Maklerprovision, sondern ein klarer Festpreis.</p></details>

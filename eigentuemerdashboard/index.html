@@ -483,12 +483,15 @@ html.js:not(.ruhig) .el:not(.da) :is(.m-flaeche,.m-prognose,.m-punkt),html.js:no
 .fragen details[open] summary::after{content:"–"}
 .fragen .a{padding:0 28px 26px;color:var(--ink-2);font-size:16px;line-height:1.55;text-wrap:pretty}
 
-.schluss{margin:140px 0 0;padding:96px 32px;border-radius:28px;background:var(--sage-deep);color:#fff;text-align:center}
-.schluss .h2{color:#fff;margin-top:0}
-.schluss .sub{color:rgba(255,255,255,.78);max-width:640px;margin-left:auto;margin-right:auto}
-.schluss .sub + .sub{margin-top:14px;color:#fff}
-.schluss-wege{margin-top:24px;font-size:15px;color:rgba(255,255,255,.72)}
-.schluss-wege a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:500;white-space:nowrap}
+/* Julija 14.12.: Schlussblock nicht mehr dunkelgrün → helles Mint wie die Dashboard-Karte, dunkle Schrift */
+.schluss{margin:140px 0 0;padding:96px 32px;border-radius:28px;background:var(--sage-soft);color:var(--ink);text-align:center}
+.schluss .h2{color:var(--ink);margin-top:0}
+.schluss .sub{color:var(--ink-2);max-width:640px;margin-left:auto;margin-right:auto}
+.schluss .sub + .sub{margin-top:14px}
+.schluss .sub strong{color:var(--ink);font-weight:600}
+.zus{white-space:nowrap}
+.schluss-wege{margin-top:24px;font-size:15px;color:var(--ink-2)}
+.schluss-wege a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:500;white-space:nowrap}
 
 footer{padding:48px 0 56px;font-size:14px;color:var(--ink-3)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -1011,9 +1014,10 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
 
 <div class="wrap">
   <section class="schluss">
-    <h2 class="h2" data-woerter>Dein Immobilienverkauf darf sich auch gut anfühlen.</h2>
-    <p class="sub">Selbst verkaufen bedeutet bei uns nicht, auf dich allein gestellt zu sein. Du behältst die Entscheidungen, wir geben dir das Werkzeug, das Wissen und die persönliche Unterstützung dazu.</p>
-    <p class="sub">Lern dein Eigentümerdashboard kennen. Kostenlos, unverbindlich und ganz in deinem Tempo.</p>
+    <h2 class="h2" data-woerter>Immobilien verkaufen, wie es zu dir passt.</h2>
+    <p class="sub">Mit uns verkaufst du selbstbestimmt, aber niemals allein. Wir geben dir die richtigen Werkzeuge, fundiertes Immobilienwissen und persönliche Unterstützung – genau dann, wenn du sie brauchst.</p>
+    <p class="sub">Entdecke dein persönliches Eigentümerdashboard.</p>
+    <p class="sub"><strong>Kostenlos. Unverbindlich. <span class="zus">Von Anfang an an deiner Seite.</span></strong></p>
     <div class="cta">
       <a class="btn btn-p" href="https://portal.fairkaufswerkstatt.de/#registrieren" rel="nofollow">Jetzt mein kostenloses Dashboard entdecken</a>
     </div>

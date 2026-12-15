@@ -27,7 +27,7 @@
 </script>
 <style>
 /* ============================================================
-   FAIRkaufswerkstatt – Seite „kontakt“ (Quelle: Claude Code/fkw-neu/index.html, gebaut mit werkzeug/seiten_bauen.py am 2026-12-14)
+   FAIRkaufswerkstatt – Seite „kontakt“ (Quelle: Claude Code/fkw-neu/index.html, gebaut mit werkzeug/seiten_bauen.py am 2026-12-15)
    Bildwelt: Werkbank · Werkzeuge · Extras, Koffer S / M / L
    v8 Feinschliff: Schrift, Gewichte und Grade wie v7 (Julija), eine Tinte,
    ein Akzent, Haarlinien statt Schatten, drei Radien, 8er-Raster.
@@ -1468,12 +1468,13 @@ if (document.getElementById("leadForm")) document.getElementById("leadForm").add
 </script>
 <script>
 function heroLink(m){
-  const a = document.querySelector(".hero-cta .btn-p");
-  if (!a) return;
-  if (!a.dataset.basis) a.dataset.basis = a.getAttribute("href");
-  const b = a.dataset.basis;
-  if (b.startsWith("#")) a.setAttribute("href", b);
-  else a.setAttribute("href", m === "miete" ? b + (b.includes("?") ? "&" : "?") + "modus=miete" : b);
+  // Hero-Knöpfe und die schwebende Leiste: Werkbank- und Live-Demo-Link tragen den Modus mit
+  document.querySelectorAll(".hero-cta a, .fab a").forEach(a => {
+    if (!a.dataset.basis) a.dataset.basis = a.getAttribute("href");
+    const b = a.dataset.basis;
+    if (b.startsWith("#") || !/werkbank|eigentuemerdashboard/.test(b)) a.setAttribute("href", b);
+    else a.setAttribute("href", m === "miete" ? b + (b.includes("?") ? "&" : "?") + "modus=miete" : b);
+  });
 }
 function heroModus(m){
   // mit Werkbank auf der Seite übernimmt setModus alles (Schalter, Texte, Link); sonst hier

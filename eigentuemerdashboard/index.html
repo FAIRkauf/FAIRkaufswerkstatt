@@ -68,6 +68,12 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* Bühne */
 .buehne{padding:92px 0 0;text-align:center}
 .eyebrow{font-size:13px;font-weight:600;color:var(--tint);text-transform:uppercase;letter-spacing:.09em}
+.hero-seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px;margin-top:18px}
+.hero-seg button{border:0;background:transparent;font:inherit;font-size:15px;font-weight:600;color:var(--ink-2);padding:9px 18px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+.hero-seg button:hover{background:var(--paper)}
+.hero-seg button.on{background:var(--sage-soft);color:var(--sage-deep);box-shadow:inset 0 0 0 1px var(--sage-deep)}
+.hero-seg button:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+.verlauf li span.t{color:inherit;font-variant-numeric:normal}
 .buehne h1{font-size:clamp(44px,6.4vw,84px);line-height:1.02;letter-spacing:-.04em;font-weight:700;margin-top:18px;text-wrap:balance}
 .soft{color:var(--ink);background:linear-gradient(transparent 60%,var(--butter) 60%,var(--butter) 92%,transparent 92%);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}   /* Julija 14.12.: zweiter Überschriftenteil schwarz mit buttergelbem Textmarker wie „Maklerwissen.“ auf der Startseite */
 .h2 .soft{display:inline}
@@ -633,8 +639,9 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
 <section class="buehne">
   <div class="wrap">
     <p class="eyebrow">Dein Eigentümerdashboard</p>
-    <h1 data-woerter>Dein Verkauf. <span class="soft">Auf einen Blick.</span></h1>
-    <p class="lead">Vom ersten Schritt bis zum passenden Käufer: Du weißt jederzeit, wo du im Verkaufsprozess stehst, was gerade passiert und was als Nächstes ansteht.<br>Und wenn du uns brauchst, sind wir da.</p>
+    <div class="hero-seg" role="group" aria-label="Verkaufen oder vermieten"><button type="button" class="on" data-m="kauf" onclick="setModus('kauf')">Verkaufen</button><button type="button" data-m="miete" onclick="setModus('miete')">Vermieten</button></div>
+    <h1 data-woerter><span data-kauf="Dein Verkauf." data-miete="Deine Vermietung.">Dein Verkauf.</span> <span class="soft">Auf einen Blick.</span></h1>
+    <p class="lead"><span data-kauf="Vom ersten Schritt bis zum passenden Käufer: Du weißt jederzeit, wo du im Verkaufsprozess stehst, was gerade passiert und was als Nächstes ansteht." data-miete="Vom ersten Schritt bis zum passenden Mieter: Du weißt jederzeit, wo du im Vermietungsprozess stehst, was gerade passiert und was als Nächstes ansteht.">Vom ersten Schritt bis zum passenden Käufer: Du weißt jederzeit, wo du im Verkaufsprozess stehst, was gerade passiert und was als Nächstes ansteht.</span><br>Und wenn du uns brauchst, sind wir da.</p>
     <div class="cta">
       <a class="btn btn-p" href="https://portal.fairkaufswerkstatt.de/#registrieren" rel="nofollow">Kostenlos loslegen</a>
       <a class="btn btn-s" href="https://portal.fairkaufswerkstatt.de/" rel="nofollow">Bereits registriert? Anmelden</a>
@@ -674,7 +681,7 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
     <div class="zahlen" data-reihe>
       <div class="zahl"><b data-zahl="7">7</b><span>klar strukturierte Schritte bis zur Vermarktung deiner Immobilie.</span></div>
       <div class="zahl"><b data-zahl="3">3</b><span>große Immobilienportale für die Sichtbarkeit deiner Immobilie.</span></div>
-      <div class="zahl"><b data-zahl="46">46</b><span>Vorlagen und Anleitungen, die dir das Verkaufen leichter machen.</span></div>
+      <div class="zahl"><b data-zahl="46">46</b><span data-kauf="Vorlagen und Anleitungen, die dir das Verkaufen leichter machen." data-miete="Vorlagen und Anleitungen, die dir das Vermieten leichter machen.">Vorlagen und Anleitungen, die dir das Verkaufen leichter machen.</span></div>
       <div class="zahl"><b data-zahl="1">1</b><span>feste Ansprechpartnerin, die dich und deine Immobilie kennt.</span></div>
     </div>
   </div>
@@ -684,16 +691,16 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
   <div class="wrap">
     <div class="kopf">
       <p class="eyebrow">Einblicke</p>
-      <h2 class="h2" data-woerter>So fühlt sich Immobilienverkauf mit Durchblick an.</h2>
-      <p class="sub">Ein Immobilienverkauf bringt viele Fragen mit sich. Deshalb haben wir für dich einen Ort geschaffen, an dem alles zusammenkommt, was für deinen Verkauf wichtig ist. Zentral organisiert, intuitiv gestaltet und von Anfang an durchdacht.</p>
-      <p class="sub-2">Schau selbst, wie dein Verkauf bei uns aussehen könnte.</p>
+      <h2 class="h2" data-woerter data-kauf="So fühlt sich Immobilienverkauf mit Durchblick an." data-miete="So fühlt sich Vermietung mit Durchblick an.">So fühlt sich Immobilienverkauf mit Durchblick an.</h2>
+      <p class="sub" data-kauf="Ein Immobilienverkauf bringt viele Fragen mit sich. Deshalb haben wir für dich einen Ort geschaffen, an dem alles zusammenkommt, was für deinen Verkauf wichtig ist. Zentral organisiert, intuitiv gestaltet und von Anfang an durchdacht." data-miete="Eine Vermietung bringt viele Fragen mit sich. Deshalb haben wir für dich einen Ort geschaffen, an dem alles zusammenkommt, was für deine Vermietung wichtig ist. Zentral organisiert, intuitiv gestaltet und von Anfang an durchdacht.">Ein Immobilienverkauf bringt viele Fragen mit sich. Deshalb haben wir für dich einen Ort geschaffen, an dem alles zusammenkommt, was für deinen Verkauf wichtig ist. Zentral organisiert, intuitiv gestaltet und von Anfang an durchdacht.</p>
+      <p class="sub-2" data-kauf="Schau selbst, wie dein Verkauf bei uns aussehen könnte." data-miete="Schau selbst, wie deine Vermietung bei uns aussehen könnte.">Schau selbst, wie dein Verkauf bei uns aussehen könnte.</p>
     </div>
 
     <div class="zeile">
       <div class="text" data-reihe>
         <p class="nr">01 – Übersicht</p>
-        <h3>Du musst nicht wissen, wie man eine Immobilie verkauft. Dafür hast du uns.</h3>
-        <p>Was ist schon erledigt? Was fehlt noch? Und womit fängst du überhaupt an? Dein persönlicher Verkaufsfahrplan führt dich Schritt für Schritt durch die Vorbereitung deiner Vermarktung.</p>
+        <h3 data-kauf="Du musst nicht wissen, wie man eine Immobilie verkauft. Dafür hast du uns." data-miete="Du musst nicht wissen, wie man eine Immobilie vermietet. Dafür hast du uns.">Du musst nicht wissen, wie man eine Immobilie verkauft. Dafür hast du uns.</h3>
+        <p data-kauf="Was ist schon erledigt? Was fehlt noch? Und womit fängst du überhaupt an? Dein persönlicher Verkaufsfahrplan führt dich Schritt für Schritt durch die Vorbereitung deiner Vermarktung." data-miete="Was ist schon erledigt? Was fehlt noch? Und womit fängst du überhaupt an? Dein persönlicher Vermietungsfahrplan führt dich Schritt für Schritt durch die Vorbereitung deiner Vermarktung.">Was ist schon erledigt? Was fehlt noch? Und womit fängst du überhaupt an? Dein persönlicher Verkaufsfahrplan führt dich Schritt für Schritt durch die Vorbereitung deiner Vermarktung.</p>
         <ul class="punkte">
           <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Ein klarer Fahrplan, an dem du dich jederzeit orientieren kannst</li>
           <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Dein Fortschritt jederzeit sichtbar</li>
@@ -707,7 +714,7 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
             <div class="balken fp-balken"><i style="--w:28.6%"></i></div>
             <ol class="fp">
               <li class="fertig"><span class="fp-nr"><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Immobiliendaten vervollständigen</b><span>erledigt</span></div></li>
-              <li class="fertig"><span class="fp-nr"><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Preisempfehlung &amp; Strategie</b><span>erledigt</span></div></li>
+              <li class="fertig"><span class="fp-nr"><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div><b data-kauf="Preisempfehlung &amp; Strategie" data-miete="Mietempfehlung &amp; Strategie">Preisempfehlung &amp; Strategie</b><span>erledigt</span></div></li>
               <li class="dran"><span class="fp-nr">3</span><div><b>Unterlagen</b><span>jetzt dran</span><div class="fp-mehr"><p>6 von 8 Pflichtunterlagen liegen vor</p><span class="m-btn dunkel klein">Jetzt öffnen</span></div></div></li>
               <li class="dran"><span class="fp-nr">4</span><div><b>Fotos</b><span>jetzt dran · Fototermin am 15.12.</span></div></li>
               <li><span class="fp-nr">5</span><div><b>Exposé</b><span>als Nächstes</span></div></li>
@@ -729,9 +736,9 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
 <div class="k-kopf"><div><p class="k-klein">Jeder Schritt in deinem Fahrplan</p><p class="k-titel">Was zuletzt passiert ist</p></div></div>
             <ul class="verlauf">
               <li><span>11.12.</span>Fototermin bestätigt: Di, 15.12., 14:30 Uhr</li>
-              <li><span>10.12.</span>Grundbuchauszug hochgeladen und automatisch zugeordnet</li>
-              <li><span>09.12.</span>Dein Wunschpreis ist gespeichert</li>
-              <li><span>08.12.</span>Preisempfehlung &amp; Strategie freigeschaltet</li>
+              <li><span>10.12.</span><span class="t" data-kauf="Grundbuchauszug hochgeladen und automatisch zugeordnet" data-miete="Nebenkostenabrechnung hochgeladen und automatisch zugeordnet">Grundbuchauszug hochgeladen und automatisch zugeordnet</span></li>
+              <li><span>09.12.</span><span class="t" data-kauf="Dein Wunschpreis ist gespeichert" data-miete="Deine Wunschmiete ist gespeichert">Dein Wunschpreis ist gespeichert</span></li>
+              <li><span>08.12.</span><span class="t" data-kauf="Preisempfehlung &amp; Strategie freigeschaltet" data-miete="Mietempfehlung &amp; Strategie freigeschaltet">Preisempfehlung &amp; Strategie freigeschaltet</span></li>
               <li><span>03.12.</span>Beratung mit Julija · 90 Min.</li>
               <li><span>01.12.</span>Immobiliendaten vollständig</li>
             </ul>
@@ -744,60 +751,60 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
 
     <div class="zeile um">
       <div class="text" data-reihe>
-        <p class="nr">02 – Preis &amp; Bewertung</p>
+        <p class="nr" data-kauf="02 – Preis &amp; Bewertung" data-miete="02 – Miete &amp; Bewertung">02 – Preis &amp; Bewertung</p>
         <h3>Dein Bauchgefühl ist wichtig. Die richtigen Zahlen auch.</h3>
-        <p>Was ist deine Immobilie wirklich wert? Und mit welchem Preis solltest du an den Markt gehen? Wir geben dir eine fundierte Einschätzung, zeigen dir vergleichbare Immobilienangebote und sprechen offen mit dir darüber, was realistisch ist. Entscheiden darfst du selbst.</p>
+        <p data-kauf="Was ist deine Immobilie wirklich wert? Und mit welchem Preis solltest du an den Markt gehen? Wir geben dir eine fundierte Einschätzung, zeigen dir vergleichbare Immobilienangebote und sprechen offen mit dir darüber, was realistisch ist. Entscheiden darfst du selbst." data-miete="Welche Miete ist für deine Immobilie realistisch? Und mit welcher Miete solltest du an den Markt gehen? Wir geben dir eine fundierte Einschätzung, zeigen dir vergleichbare Mietangebote und sprechen offen mit dir darüber, was realistisch ist. Entscheiden darfst du selbst.">Was ist deine Immobilie wirklich wert? Und mit welchem Preis solltest du an den Markt gehen? Wir geben dir eine fundierte Einschätzung, zeigen dir vergleichbare Immobilienangebote und sprechen offen mit dir darüber, was realistisch ist. Entscheiden darfst du selbst.</p>
         <ul class="punkte">
-          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Eine nachvollziehbare Preisempfehlung</li>
+          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span data-kauf="Eine nachvollziehbare Preisempfehlung" data-miete="Eine nachvollziehbare Mietempfehlung">Eine nachvollziehbare Preisempfehlung</span></li>
           <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Ein Blick auf vergleichbare Angebote in deiner Umgebung</li>
-          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Eine ehrliche Einschätzung deines Wunschpreises</li>
+          <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span data-kauf="Eine ehrliche Einschätzung deines Wunschpreises" data-miete="Eine ehrliche Einschätzung deiner Wunschmiete">Eine ehrliche Einschätzung deines Wunschpreises</span></li>
         </ul>
       </div>
       <figure class="el dia" role="group" aria-roledescription="Diashow" aria-label="Beispiel, wechselnde Ansichten: Preisstrategien A bis E mit Dauer und erwartetem Ergebnis; Nachfrage, Wunschpreis und drei Vergleichsangebote; Entwicklung der Kaufpreise in der Umgebung">
         <div class="dia-buehne" data-wisch="unten"><div class="dia-innen">
           <div class="dia-folie an"><div class="karte salbei"><div class="innen">
-<div class="k-kopf"><div><p class="k-klein">Preis &amp; Bewertung</p><p class="k-titel">Unsere Preisempfehlung</p></div><span class="m-btn dunkel klein">Bewertungsdokument als PDF</span></div>
+<div class="k-kopf"><div><p class="k-klein" data-kauf="Preis &amp; Bewertung" data-miete="Miete &amp; Bewertung">Preis &amp; Bewertung</p><p class="k-titel" data-kauf="Unsere Preisempfehlung" data-miete="Unsere Mietempfehlung">Unsere Preisempfehlung</p></div><span class="m-btn dunkel klein">Bewertungsdokument als PDF</span></div>
             <div class="strategie oben">
-              <p class="strategie-titel">Preisstrategie: wie der Startpreis wirkt</p>
+              <p class="strategie-titel" data-kauf="Preisstrategie: wie der Startpreis wirkt" data-miete="Mietstrategie: wie die Startmiete wirkt">Preisstrategie: wie der Startpreis wirkt</p>
               <div class="leiter" aria-hidden="true">
                 <div class="leiter-spur"><i></i><i></i><i></i></div>
                 <span class="stufe-p" style="left:9%;--j:0">A</span><span class="stufe-p" style="left:27%;--j:1">B</span><span class="stufe-p gewaehlt" style="left:41.4%;--j:2">C</span><span class="stufe-p" style="left:55.8%;--j:3">D</span><span class="stufe-p" style="left:81%;--j:4">E</span>
-                <span class="mw">Marktwert</span>
+                <span class="mw" data-kauf="Marktwert" data-miete="Marktmiete">Marktwert</span>
               </div>
-              <div class="leiter-text"><span>← schneller verkauft</span><span>höherer Startpreis, längere Vermarktung, mehr Nachlass-Risiko →</span></div>
+              <div class="leiter-text"><span data-kauf="← schneller verkauft" data-miete="← schneller vermietet">← schneller verkauft</span><span data-kauf="höherer Startpreis, längere Vermarktung, mehr Nachlass-Risiko →" data-miete="höhere Startmiete, längere Vermarktung, mehr Leerstandsrisiko →">höherer Startpreis, längere Vermarktung, mehr Nachlass-Risiko →</span></div>
               <div class="strats">
-                <div class="strat-kopfzeile"><span></span><span>Startpreis</span><span>Dauer</span><span>Ergebnis</span></div>
-                <div class="strat" style="--j:0"><span class="s-bu">A</span><span class="s-preis"><b>432.000 €</b><i>−5 %</i></span><span class="s-dauer">3–8 Wochen</span><span class="s-erg gut">446–469 Tsd. €</span></div>
-                <div class="strat" style="--j:1"><span class="s-bu">B</span><span class="s-preis"><b>455.000 €</b><i>0 %</i></span><span class="s-dauer">6–12 Wochen</span><span class="s-erg gut">450–464 Tsd. €</span></div>
-                <div class="strat gewaehlt" style="--j:2"><span class="s-bu">C</span><span class="s-preis"><b>473.000 €</b><i>+4 %</i> <span class="chip gelb">Empfehlung</span></span><span class="s-dauer">10–16 Wochen</span><span class="s-erg gut">446–460 Tsd. €</span></div>
-                <div class="strat" style="--j:3"><span class="s-bu">D</span><span class="s-preis"><b>491.000 €</b><i>+8 %</i></span><span class="s-dauer">16–26 Wochen</span><span class="s-erg knapp">437–455 Tsd. €</span></div>
-                <div class="strat" style="--j:4"><span class="s-bu">E</span><span class="s-preis"><b>523.000 €</b><i>+15 %</i></span><span class="s-dauer">26–40 Wochen</span><span class="s-erg knapp">418–441 Tsd. €</span></div>
+                <div class="strat-kopfzeile"><span></span><span data-kauf="Startpreis" data-miete="Startmiete">Startpreis</span><span>Dauer</span><span>Ergebnis</span></div>
+                <div class="strat" style="--j:0"><span class="s-bu">A</span><span class="s-preis"><b data-kauf="432.000 €" data-miete="1.310 €">432.000 €</b><i>−5 %</i></span><span class="s-dauer" data-kauf="3–8 Wochen" data-miete="1–2 Wochen">3–8 Wochen</span><span class="s-erg gut" data-kauf="446–469 Tsd. €" data-miete="1.310–1.330 €">446–469 Tsd. €</span></div>
+                <div class="strat" style="--j:1"><span class="s-bu">B</span><span class="s-preis"><b data-kauf="455.000 €" data-miete="1.380 €">455.000 €</b><i>0 %</i></span><span class="s-dauer" data-kauf="6–12 Wochen" data-miete="2–4 Wochen">6–12 Wochen</span><span class="s-erg gut" data-kauf="450–464 Tsd. €" data-miete="1.370–1.380 €">450–464 Tsd. €</span></div>
+                <div class="strat gewaehlt" style="--j:2"><span class="s-bu">C</span><span class="s-preis"><b data-kauf="473.000 €" data-miete="1.435 €">473.000 €</b><i>+4 %</i> <span class="chip gelb">Empfehlung</span></span><span class="s-dauer" data-kauf="10–16 Wochen" data-miete="3–6 Wochen">10–16 Wochen</span><span class="s-erg gut" data-kauf="446–460 Tsd. €" data-miete="1.400–1.435 €">446–460 Tsd. €</span></div>
+                <div class="strat" style="--j:3"><span class="s-bu">D</span><span class="s-preis"><b data-kauf="491.000 €" data-miete="1.490 €">491.000 €</b><i>+8 %</i></span><span class="s-dauer" data-kauf="16–26 Wochen" data-miete="6–10 Wochen">16–26 Wochen</span><span class="s-erg knapp" data-kauf="437–455 Tsd. €" data-miete="1.400–1.450 €">437–455 Tsd. €</span></div>
+                <div class="strat" style="--j:4"><span class="s-bu">E</span><span class="s-preis"><b data-kauf="523.000 €" data-miete="1.590 €">523.000 €</b><i>+15 %</i></span><span class="s-dauer" data-kauf="26–40 Wochen" data-miete="10–16 Wochen">26–40 Wochen</span><span class="s-erg knapp" data-kauf="418–441 Tsd. €" data-miete="1.380–1.450 €">418–441 Tsd. €</span></div>
               </div>
             </div>
           </div></div></div>
           <div class="dia-folie" aria-hidden="true"><div class="karte salbei"><div class="innen">
-<div class="k-kopf"><div><p class="k-klein">Preis &amp; Bewertung</p><p class="k-titel">Dein Wunschpreis im Vergleich</p></div></div>
+<div class="k-kopf"><div><p class="k-klein" data-kauf="Preis &amp; Bewertung" data-miete="Miete &amp; Bewertung">Preis &amp; Bewertung</p><p class="k-titel" data-kauf="Dein Wunschpreis im Vergleich" data-miete="Deine Wunschmiete im Vergleich">Dein Wunschpreis im Vergleich</p></div></div>
             <div class="preis-zwei">
               <div class="box"><p class="box-titel info">Nachfrage in deiner Lage</p><div class="box-zeile"><b>durchschnittlich</b><span class="stufen5"><i class="an"></i><i class="an"></i><i class="an"></i><i></i><i></i></span></div><p>Normale Nachfrage – Anfragen kommen in üblichem Tempo.</p></div>
-              <div class="box"><p class="box-titel">Dein gespeicherter Wunschpreis</p><div class="box-zeile"><b class="wunsch">480.000 €</b><span class="chip ok">5 % über Marktwert</span></div><p class="link">→ Wunschpreis prüfen</p></div>
+              <div class="box"><p class="box-titel" data-kauf="Dein gespeicherter Wunschpreis" data-miete="Deine gespeicherte Wunschmiete">Dein gespeicherter Wunschpreis</p><div class="box-zeile"><b class="wunsch" data-kauf="480.000 €" data-miete="1.450 €">480.000 €</b><span class="chip ok" data-kauf="5 % über Marktwert" data-miete="5 % über Marktmiete">5 % über Marktwert</span></div><p class="link" data-kauf="→ Wunschpreis prüfen" data-miete="→ Wunschmiete prüfen">→ Wunschpreis prüfen</p></div>
             </div>
             <div class="strategie">
               <p class="strategie-titel">Konkurrenzanalyse</p>
               <p class="t-sub eng">Vergleichbare Angebote, die deine Interessenten gerade auch sehen.</p>
               <ul class="vergleich">
-            <li><span class="v-ico"><svg class="sym" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><div><b>Einfamilienhaus</b><span>130 m² · 5 Zi. · Bj. 1985</span></div><span class="v-rechts"><em>3.838 €/m²</em><span class="chip ok">+8 %</span></span></li>
-            <li><span class="v-ico"><svg class="sym" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><div><b>Reihenendhaus</b><span>121 m² · 4 Zi. · Bj. 1979</span></div><span class="v-rechts"><em>3.711 €/m²</em><span class="chip ok">+4 %</span></span></li>
-            <li><span class="v-ico"><svg class="sym" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><div><b>Doppelhaushälfte</b><span>136 m² · 5 Zi. · Bj. 1998</span></div><span class="v-rechts"><em>3.493 €/m²</em><span class="chip">−2 %</span></span></li>
+            <li><span class="v-ico"><svg class="sym" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><div><b>Einfamilienhaus</b><span>130 m² · 5 Zi. · Bj. 1985</span></div><span class="v-rechts"><em data-kauf="3.838 €/m²" data-miete="12,40 €/m²">3.838 €/m²</em><span class="chip ok">+8 %</span></span></li>
+            <li><span class="v-ico"><svg class="sym" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><div><b>Reihenendhaus</b><span>121 m² · 4 Zi. · Bj. 1979</span></div><span class="v-rechts"><em data-kauf="3.711 €/m²" data-miete="11,90 €/m²">3.711 €/m²</em><span class="chip ok">+4 %</span></span></li>
+            <li><span class="v-ico"><svg class="sym" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><div><b>Doppelhaushälfte</b><span>136 m² · 5 Zi. · Bj. 1998</span></div><span class="v-rechts"><em data-kauf="3.493 €/m²" data-miete="11,20 €/m²">3.493 €/m²</em><span class="chip">−2 %</span></span></li>
           </ul>
             </div>
           </div></div></div>
           <div class="dia-folie" aria-hidden="true"><div class="karte salbei"><div class="innen">
-<div class="k-kopf"><div><p class="k-klein">Preis &amp; Bewertung</p><p class="k-titel">Wie sich die Preise entwickeln</p></div></div>
+<div class="k-kopf"><div><p class="k-klein" data-kauf="Preis &amp; Bewertung" data-miete="Miete &amp; Bewertung">Preis &amp; Bewertung</p><p class="k-titel" data-kauf="Wie sich die Preise entwickeln" data-miete="Wie sich die Mieten entwickeln">Wie sich die Preise entwickeln</p></div></div>
             <div class="strategie">
-              <p class="strategie-titel">Kaufpreise für Einfamilienhäuser in deiner Umgebung</p>
-              <div class="m-kpis"><div><span>12 Monate</span><b>+2,6 %</b></div><div><span>10 Jahre</span><b>+46 %</b></div><div><span>Prognose</span><b>+1,8 %</b></div></div>
-              <svg class="markt" viewBox="0 0 400 140" aria-hidden="true"><line x1="34" x2="396" y1="96.0" y2="96.0" class="m-gitter"/><text x="28" y="99.0" text-anchor="end" class="m-achse">2.500</text><line x1="34" x2="396" y1="59.3" y2="59.3" class="m-gitter"/><text x="28" y="62.3" text-anchor="end" class="m-achse">3.000</text><line x1="34" x2="396" y1="22.7" y2="22.7" class="m-gitter"/><text x="28" y="25.7" text-anchor="end" class="m-achse">3.500</text><text x="34.0" y="134" text-anchor="middle" class="m-achse">2016</text><text x="99.8" y="134" text-anchor="middle" class="m-achse">2018</text><text x="165.6" y="134" text-anchor="middle" class="m-achse">2020</text><text x="231.5" y="134" text-anchor="middle" class="m-achse">2022</text><text x="297.3" y="134" text-anchor="middle" class="m-achse">2024</text><text x="363.1" y="134" text-anchor="middle" class="m-achse">2026</text><path d="M34.0,103.3 L42.2,100.3 L50.5,97.2 L58.7,94.0 L66.9,90.8 L75.1,87.6 L83.4,84.3 L91.6,80.9 L99.8,77.5 L108.0,74.0 L116.3,70.4 L124.5,66.8 L132.7,63.1 L141.0,59.4 L149.2,55.6 L157.4,51.7 L165.6,47.8 L173.9,43.8 L182.1,39.7 L190.3,35.5 L198.5,31.3 L206.8,27.0 L215.0,22.7 L223.2,25.2 L231.5,27.7 L239.7,30.2 L247.9,32.6 L256.1,35.1 L264.4,37.6 L272.6,40.1 L280.8,38.6 L289.0,37.0 L297.3,35.5 L305.5,33.9 L313.7,32.3 L322.0,30.7 L330.2,29.1 L338.4,27.5 L346.6,25.9 L354.9,24.3 L363.1,22.6 L363.1,118 L34.0,118 Z" class="m-flaeche"/><path d="M34.0,103.3 L42.2,100.3 L50.5,97.2 L58.7,94.0 L66.9,90.8 L75.1,87.6 L83.4,84.3 L91.6,80.9 L99.8,77.5 L108.0,74.0 L116.3,70.4 L124.5,66.8 L132.7,63.1 L141.0,59.4 L149.2,55.6 L157.4,51.7 L165.6,47.8 L173.9,43.8 L182.1,39.7 L190.3,35.5 L198.5,31.3 L206.8,27.0 L215.0,22.7 L223.2,25.2 L231.5,27.7 L239.7,30.2 L247.9,32.6 L256.1,35.1 L264.4,37.6 L272.6,40.1 L280.8,38.6 L289.0,37.0 L297.3,35.5 L305.5,33.9 L313.7,32.3 L322.0,30.7 L330.2,29.1 L338.4,27.5 L346.6,25.9 L354.9,24.3 L363.1,22.6" class="m-linie" pathLength="1"/><path d="M363.1,22.6 L371.3,21.5 L379.5,20.3 L387.8,19.2 L396.0,18.0" class="m-prognose"/><circle cx="363.1" cy="22.6" r="3.5" class="m-punkt"/></svg>
-              <p class="t-sub eng">Die Kurve zeigt eine typische Vergleichsimmobilie – nicht den Wert deiner Immobilie. Prognose: eine Vorausschau, keine Garantie.</p>
+              <p class="strategie-titel" data-kauf="Kaufpreise für Einfamilienhäuser in deiner Umgebung" data-miete="Mieten für Einfamilienhäuser in deiner Umgebung">Kaufpreise für Einfamilienhäuser in deiner Umgebung</p>
+              <div class="m-kpis"><div><span>12 Monate</span><b data-kauf="+2,6 %" data-miete="+3,1 %">+2,6 %</b></div><div><span>10 Jahre</span><b data-kauf="+46 %" data-miete="+38 %">+46 %</b></div><div><span>Prognose</span><b data-kauf="+1,8 %" data-miete="+2,2 %">+1,8 %</b></div></div>
+              <svg class="markt" viewBox="0 0 400 140" aria-hidden="true"><line x1="34" x2="396" y1="96.0" y2="96.0" class="m-gitter"/><text x="28" y="99.0" text-anchor="end" class="m-achse" data-kauf="2.500" data-miete="9,00">2.500</text><line x1="34" x2="396" y1="59.3" y2="59.3" class="m-gitter"/><text x="28" y="62.3" text-anchor="end" class="m-achse" data-kauf="3.000" data-miete="10,50">3.000</text><line x1="34" x2="396" y1="22.7" y2="22.7" class="m-gitter"/><text x="28" y="25.7" text-anchor="end" class="m-achse" data-kauf="3.500" data-miete="12,00">3.500</text><text x="34.0" y="134" text-anchor="middle" class="m-achse">2016</text><text x="99.8" y="134" text-anchor="middle" class="m-achse">2018</text><text x="165.6" y="134" text-anchor="middle" class="m-achse">2020</text><text x="231.5" y="134" text-anchor="middle" class="m-achse">2022</text><text x="297.3" y="134" text-anchor="middle" class="m-achse">2024</text><text x="363.1" y="134" text-anchor="middle" class="m-achse">2026</text><path d="M34.0,103.3 L42.2,100.3 L50.5,97.2 L58.7,94.0 L66.9,90.8 L75.1,87.6 L83.4,84.3 L91.6,80.9 L99.8,77.5 L108.0,74.0 L116.3,70.4 L124.5,66.8 L132.7,63.1 L141.0,59.4 L149.2,55.6 L157.4,51.7 L165.6,47.8 L173.9,43.8 L182.1,39.7 L190.3,35.5 L198.5,31.3 L206.8,27.0 L215.0,22.7 L223.2,25.2 L231.5,27.7 L239.7,30.2 L247.9,32.6 L256.1,35.1 L264.4,37.6 L272.6,40.1 L280.8,38.6 L289.0,37.0 L297.3,35.5 L305.5,33.9 L313.7,32.3 L322.0,30.7 L330.2,29.1 L338.4,27.5 L346.6,25.9 L354.9,24.3 L363.1,22.6 L363.1,118 L34.0,118 Z" class="m-flaeche"/><path d="M34.0,103.3 L42.2,100.3 L50.5,97.2 L58.7,94.0 L66.9,90.8 L75.1,87.6 L83.4,84.3 L91.6,80.9 L99.8,77.5 L108.0,74.0 L116.3,70.4 L124.5,66.8 L132.7,63.1 L141.0,59.4 L149.2,55.6 L157.4,51.7 L165.6,47.8 L173.9,43.8 L182.1,39.7 L190.3,35.5 L198.5,31.3 L206.8,27.0 L215.0,22.7 L223.2,25.2 L231.5,27.7 L239.7,30.2 L247.9,32.6 L256.1,35.1 L264.4,37.6 L272.6,40.1 L280.8,38.6 L289.0,37.0 L297.3,35.5 L305.5,33.9 L313.7,32.3 L322.0,30.7 L330.2,29.1 L338.4,27.5 L346.6,25.9 L354.9,24.3 L363.1,22.6" class="m-linie" pathLength="1"/><path d="M363.1,22.6 L371.3,21.5 L379.5,20.3 L387.8,19.2 L396.0,18.0" class="m-prognose"/><circle cx="363.1" cy="22.6" r="3.5" class="m-punkt"/></svg>
+              <p class="t-sub eng" data-kauf="Die Kurve zeigt eine typische Vergleichsimmobilie – nicht den Wert deiner Immobilie. Prognose: eine Vorausschau, keine Garantie." data-miete="Die Kurve zeigt eine typische Vergleichsimmobilie – nicht die Miete deiner Immobilie. Prognose: eine Vorausschau, keine Garantie.">Die Kurve zeigt eine typische Vergleichsimmobilie – nicht den Wert deiner Immobilie. Prognose: eine Vorausschau, keine Garantie.</p>
             </div>
           </div></div></div>
         </div></div>
@@ -822,14 +829,14 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
             <div class="ul-zahl"><b class="zahl-gross"><span data-zahl="6">6</span> von 8</b><span>liegen vor</span></div>
             <div class="balken salbei ul-balken"><i style="--w:75%"></i></div>
             <ul class="dok">
-              <li><div><b>Grundbuchauszug</b><small><svg class="sym" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>grundbuch_scan.pdf · automatisch zugeordnet</small></div><span class="chip ok">Liegt vor</span></li>
-              <li><div><b>Flurkarte / Liegenschaftskarte</b></div><span class="chip ok">Liegt vor</span></li>
-              <li><div><b>Energieausweis</b></div><span class="chip ok">Liegt vor</span></li>
-              <li><div><b>Grundrisse</b></div><span class="chip ok">Liegt vor</span></li>
-              <li><div><b>Auszug aus dem Baulastenverzeichnis</b></div><span class="chip ok">Liegt vor</span></li>
-              <li><div><b>Auskunft aus dem Altlastenkataster</b></div><span class="chip ok">Liegt vor</span></li>
-              <li><div><b>Wohnflächenberechnung</b></div><span class="chip gelb">Noch offen</span></li>
-              <li><div><b>Baubeschreibung / Baugenehmigung</b><small>mit deiner Vollmacht beim Bauamt angefordert</small></div><span class="chip">Wir besorgen sie</span></li>
+              <li><div><b data-kauf="Grundbuchauszug" data-miete="Energieausweis">Grundbuchauszug</b><small><svg class="sym" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span data-kauf="grundbuch_scan.pdf · automatisch zugeordnet" data-miete="energieausweis_2019.pdf · automatisch zugeordnet">grundbuch_scan.pdf · automatisch zugeordnet</span></small></div><span class="chip ok">Liegt vor</span></li>
+              <li><div><b data-kauf="Flurkarte / Liegenschaftskarte" data-miete="Grundrisse">Flurkarte / Liegenschaftskarte</b></div><span class="chip ok">Liegt vor</span></li>
+              <li><div><b data-kauf="Energieausweis" data-miete="Wohnflächenberechnung">Energieausweis</b></div><span class="chip ok">Liegt vor</span></li>
+              <li><div><b data-kauf="Grundrisse" data-miete="Nebenkostenabrechnung 2025">Grundrisse</b></div><span class="chip ok">Liegt vor</span></li>
+              <li><div><b data-kauf="Auszug aus dem Baulastenverzeichnis" data-miete="Gebäudeversicherung">Auszug aus dem Baulastenverzeichnis</b></div><span class="chip ok">Liegt vor</span></li>
+              <li><div><b data-kauf="Auskunft aus dem Altlastenkataster" data-miete="Wartungsprotokoll Heizung">Auskunft aus dem Altlastenkataster</b></div><span class="chip ok">Liegt vor</span></li>
+              <li><div><b data-kauf="Wohnflächenberechnung" data-miete="Protokoll Schornsteinfeger">Wohnflächenberechnung</b></div><span class="chip gelb">Noch offen</span></li>
+              <li><div><b data-kauf="Baubeschreibung / Baugenehmigung" data-miete="Mietspiegel-Auszug">Baubeschreibung / Baugenehmigung</b><small data-kauf="mit deiner Vollmacht beim Bauamt angefordert" data-miete="fordern wir für dich bei der Stadt an">mit deiner Vollmacht beim Bauamt angefordert</small></div><span class="chip">Wir besorgen sie</span></li>
             </ul>
           </div></div></div>
           <div class="dia-folie" aria-hidden="true"><div class="karte"><div class="innen">
@@ -837,7 +844,7 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
             <div class="ablage"><svg class="sym" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 20h14"/></svg><b>Lad deine Dateien einfach hoch – wir ordnen sie für dich zu!</b><span>PDF, JPG, PNG oder HEIC · bis 20 MB · mehrere auf einmal möglich</span></div>
             <p class="monat">Gerade hochgeladen</p>
             <ul class="dateien">
-              <li><svg class="sym" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><div><b>grundbuch_scan.pdf</b><span>→ Grundbuchauszug</span></div><span class="chip ok">automatisch zugeordnet</span></li>
+              <li><svg class="sym" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><div><b data-kauf="grundbuch_scan.pdf" data-miete="nebenkosten_2025.pdf">grundbuch_scan.pdf</b><span data-kauf="→ Grundbuchauszug" data-miete="→ Nebenkostenabrechnung">→ Grundbuchauszug</span></div><span class="chip ok">automatisch zugeordnet</span></li>
               <li><svg class="sym" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><div><b>energieausweis_2019.pdf</b><span>→ Energieausweis</span></div><span class="chip ok">automatisch zugeordnet</span></li>
               <li><svg class="sym" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><div><b>IMG_2231.HEIC</b><span>→ Grundrisse</span></div><span class="chip gelb">bitte kurz prüfen</span></li>
               <li><svg class="sym" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><div><b>scan_0042.pdf</b><span>Nicht zugeordnet</span></div><span class="m-btn rand">Unterlage wählen …</span></li>
@@ -846,8 +853,8 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
           <div class="dia-folie" aria-hidden="true"><div class="karte"><div class="innen">
 <div class="k-kopf"><div><p class="k-klein">Unterlagen</p><p class="k-titel">So sehen Interessenten deine Unterlagen</p></div></div>
             <div class="blaetter">
-              <div class="blatt"><p class="blatt-titel">Original <span>nur bei uns</span></p><p class="blatt-kopf">Grundbuchauszug</p><dl><dt>Eigentümer</dt><dd>Frida Muster</dd><dt>geboren am</dt><dd>14.03.1968</dd><dt>Abteilung III</dt><dd>Grundschuld 180.000 €</dd></dl></div>
-              <div class="blatt"><p class="blatt-titel">Für Interessenten <span>geschwärzt</span></p><p class="blatt-kopf">Grundbuchauszug</p><dl><dt>Eigentümer</dt><dd><i style="width:74%"></i></dd><dt>geboren am</dt><dd><i style="width:52%"></i></dd><dt>Abteilung III</dt><dd><i style="width:88%"></i></dd></dl></div>
+              <div class="blatt"><p class="blatt-titel">Original <span>nur bei uns</span></p><p class="blatt-kopf" data-kauf="Grundbuchauszug" data-miete="Nebenkostenabrechnung">Grundbuchauszug</p><dl><dt data-kauf="Eigentümer" data-miete="Vormieter">Eigentümer</dt><dd data-kauf="Frida Muster" data-miete="Max Beispiel">Frida Muster</dd><dt data-kauf="geboren am" data-miete="IBAN">geboren am</dt><dd data-kauf="14.03.1968" data-miete="DE89 3704 0044 0532 0130 00">14.03.1968</dd><dt data-kauf="Abteilung III" data-miete="Nachzahlung">Abteilung III</dt><dd data-kauf="Grundschuld 180.000 €" data-miete="184,20 €">Grundschuld 180.000 €</dd></dl></div>
+              <div class="blatt"><p class="blatt-titel">Für Interessenten <span>geschwärzt</span></p><p class="blatt-kopf" data-kauf="Grundbuchauszug" data-miete="Nebenkostenabrechnung">Grundbuchauszug</p><dl><dt data-kauf="Eigentümer" data-miete="Vormieter">Eigentümer</dt><dd><i style="width:74%"></i></dd><dt data-kauf="geboren am" data-miete="IBAN">geboren am</dt><dd><i style="width:52%"></i></dd><dt data-kauf="Abteilung III" data-miete="Nachzahlung">Abteilung III</dt><dd><i style="width:88%"></i></dd></dl></div>
             </div>
             <p class="schutz"><svg class="sym" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Persönliche Angaben schwärzen wir, bevor Interessenten etwas sehen – das Original bleibt sicher bei uns.</p>
             <div class="besorgen"><b>Fehlt etwas?</b><span>Mit deiner Vollmacht fordern wir Unterlagen direkt bei Ämtern und Hausverwaltung an.</span></div>
@@ -906,7 +913,7 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
             <div class="bericht">
               <div class="bericht-kopf"><b>Bericht 7 · 04.12.–11.12.</b><span class="m-btn rand">PDF</span></div>
               <div class="bericht-zahlen"><span><b>2.751</b> Aufrufe <em class="plus">↑ 8 %</em></span><span><b>78</b> Merklisten <em class="plus">↑ 10 %</em></span><span><b>5</b> Anfragen <em class="plus">↑ 25 %</em></span></div>
-              <p><b>Unsere Einschätzung:</b> Die Aufrufe steigen seit drei Wochen, die Anfragen ziehen nach. Wir empfehlen, den Preis zu halten und am Wochenende weitere Besichtigungstermine anzubieten.</p>
+              <p><b>Unsere Einschätzung:</b> <span data-kauf="Die Aufrufe steigen seit drei Wochen, die Anfragen ziehen nach. Wir empfehlen, den Preis zu halten und am Wochenende weitere Besichtigungstermine anzubieten." data-miete="Die Aufrufe steigen seit drei Wochen, die Anfragen ziehen nach. Wir empfehlen, die Miete zu halten und am Wochenende weitere Besichtigungstermine anzubieten.">Die Aufrufe steigen seit drei Wochen, die Anfragen ziehen nach. Wir empfehlen, den Preis zu halten und am Wochenende weitere Besichtigungstermine anzubieten.</span></p>
             </div>
             <ul class="berichte">
               <li><b>Bericht 6</b><span>27.11.–04.12.</span><span class="link">PDF</span></li>
@@ -922,7 +929,7 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
       <div class="text" data-reihe>
         <p class="nr">05 – Interessenten</p>
         <h3>Viele Anfragen sind schön. Die richtigen Interessenten sind besser.</h3>
-        <p>Wer interessiert sich für deine Immobilie? Wer hat sie bereits besichtigt? Wer möchte den nächsten Schritt gehen? Und warum hat sich jemand dagegen entschieden? Du kannst den Weg jedes Interessenten nachvollziehen und weißt, wie konkret das Kaufinteresse ist.</p>
+        <p data-kauf="Wer interessiert sich für deine Immobilie? Wer hat sie bereits besichtigt? Wer möchte den nächsten Schritt gehen? Und warum hat sich jemand dagegen entschieden? Du kannst den Weg jedes Interessenten nachvollziehen und weißt, wie konkret das Kaufinteresse ist." data-miete="Wer interessiert sich für deine Immobilie? Wer hat sie bereits besichtigt? Wer möchte den nächsten Schritt gehen? Und warum hat sich jemand dagegen entschieden? Du kannst den Weg jedes Interessenten nachvollziehen und weißt, wie konkret das Mietinteresse ist.">Wer interessiert sich für deine Immobilie? Wer hat sie bereits besichtigt? Wer möchte den nächsten Schritt gehen? Und warum hat sich jemand dagegen entschieden? Du kannst den Weg jedes Interessenten nachvollziehen und weißt, wie konkret das Kaufinteresse ist.</p>
         <ul class="punkte">
           <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Jede Anfrage und jeder Interessentenstatus im Blick</li>
           <li><svg class="sym" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Einfacher Check-in bei Besichtigungen per QR-Code</li>
@@ -936,11 +943,11 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
             <ul class="leute">
               <li class="offen">
                 <div class="l-kopf"><span class="punkt">1</span><div class="l-text"><b>Interessent 1 <span class="chip ok">Eingecheckt</span></b><small><svg class="sym" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2M20 14v6h-4M14 18v2"/></svg>Besichtigt am 05.12., eingecheckt 14:02 Uhr</small></div><span class="schalter"><span class="an">Interessiert</span><span>Nicht interessiert</span></span></div>
-                <div class="weg6"><span class="ja">Anfrage</span><span class="ja">Besichtigt</span><span class="jetzt">Interesse</span><span>Angebot</span><span><span class="l-lang">Finanzierungs&shy;bestätigung</span><span class="l-kurz">Finanzierung</span></span><span>Notartermin</span></div>
-                <p class="l-status">Interessiert nach der Besichtigung <span>· als Nächstes: Kaufangebot</span></p>
+                <div class="weg6"><span class="ja">Anfrage</span><span class="ja">Besichtigt</span><span class="jetzt">Interesse</span><span data-kauf="Angebot" data-miete="Bewerbung">Angebot</span><span><span class="l-lang" data-kauf="Finanzierungs&shy;bestätigung" data-miete="Selbst&shy;auskunft">Finanzierungs&shy;bestätigung</span><span class="l-kurz" data-kauf="Finanzierung" data-miete="Selbstauskunft">Finanzierung</span></span><span data-kauf="Notartermin" data-miete="Mietvertrag">Notartermin</span></div>
+                <p class="l-status">Interessiert nach der Besichtigung <span data-kauf="· als Nächstes: Kaufangebot" data-miete="· als Nächstes: Bewerbung">· als Nächstes: Kaufangebot</span></p>
                 <div class="l-bewertung"><span>Eigene Bewertung</span><span class="sterne">★★★★★</span><span class="l-noten">Grundriss 4/5 · Lage 5/5</span><span class="chip">Guter Grundriss</span><span class="chip">Ruhige Lage</span></div>
               </li>
-              <li><span class="punkt">2</span><div class="l-text"><b>Interessent 2</b><small>Möchte ein Angebot abgeben</small></div><span class="chip ok">Interessiert</span></li>
+              <li><span class="punkt">2</span><div class="l-text"><b>Interessent 2</b><small data-kauf="Möchte ein Angebot abgeben" data-miete="Möchte sich bewerben">Möchte ein Angebot abgeben</small></div><span class="chip ok">Interessiert</span></li>
               <li><span class="punkt">3</span><div class="l-text"><b>Interessent 3</b><small>Rückmeldung nach der Besichtigung liegt vor</small></div><span class="chip">Nicht interessiert</span></li>
               <li><span class="punkt">4</span><div class="l-text"><b>Interessent 4</b><small>Besichtigung am 19.12.</small></div><span class="chip gelb">Steht noch aus</span></li>
             </ul>
@@ -980,11 +987,11 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
       <div class="extra"><svg class="sym" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
         <h4>Deine Immobilie.<br>Deine Entscheidung.</h4><p>Du behältst die volle Kontrolle über deinen Außenauftritt. Erst wenn du mit deinem Exposé zufrieden bist, geht es an die Öffentlichkeit.</p></div>
       <div class="extra"><svg class="sym" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-        <h4>Dein Immobilienverkauf hat einen eigenen Kalender.</h4><p>Schluss mit verstreuten Terminen und unübersichtlichen Absprachen. Organisiere Beratungen, Fototermine und Besichtigungen zentral an einem Ort.</p></div>
+        <h4 data-kauf="Dein Immobilienverkauf hat einen eigenen Kalender." data-miete="Deine Vermietung hat einen eigenen Kalender.">Dein Immobilienverkauf hat einen eigenen Kalender.</h4><p>Schluss mit verstreuten Terminen und unübersichtlichen Absprachen. Organisiere Beratungen, Fototermine und Besichtigungen zentral an einem Ort.</p></div>
       <div class="extra"><svg class="sym" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
-        <h4>Kurze Wege.<br>Direkte Antworten.</h4><p>Verkaufe deine Immobilie, nicht deine Privatsphäre. Die gesamte Kommunikation mit deinen Interessenten läuft bequem über dein Dashboard.</p></div>
+        <h4>Kurze Wege.<br>Direkte Antworten.</h4><p data-kauf="Verkaufe deine Immobilie, nicht deine Privatsphäre. Die gesamte Kommunikation mit deinen Interessenten läuft bequem über dein Dashboard." data-miete="Vermiete deine Immobilie, nicht deine Privatsphäre. Die gesamte Kommunikation mit deinen Interessenten läuft bequem über dein Dashboard.">Verkaufe deine Immobilie, nicht deine Privatsphäre. Die gesamte Kommunikation mit deinen Interessenten läuft bequem über dein Dashboard.</p></div>
       <div class="extra"><svg class="sym" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-        <h4>Das richtige Werkzeug für deinen Immobilienverkauf.</h4><p>Spare dir stundenlange Recherche und unnötige Unsicherheit. Mit 46 Vorlagen und Anleitungen bist du für deinen Verkauf bestens vorbereitet.</p></div>
+        <h4 data-kauf="Das richtige Werkzeug für deinen Immobilienverkauf." data-miete="Das richtige Werkzeug für deine Vermietung.">Das richtige Werkzeug für deinen Immobilienverkauf.</h4><p data-kauf="Spare dir stundenlange Recherche und unnötige Unsicherheit. Mit 46 Vorlagen und Anleitungen bist du für deinen Verkauf bestens vorbereitet." data-miete="Spare dir stundenlange Recherche und unnötige Unsicherheit. Mit 46 Vorlagen und Anleitungen bist du für deine Vermietung bestens vorbereitet.">Spare dir stundenlange Recherche und unnötige Unsicherheit. Mit 46 Vorlagen und Anleitungen bist du für deinen Verkauf bestens vorbereitet.</p></div>
     </div>
   </div>
 </section>
@@ -994,12 +1001,12 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
     <div class="kopf">
       <p class="eyebrow">So startest du</p>
       <h2 class="h2" data-woerter>Einfach mal anfangen.<br><span class="soft">Ganz ohne Verpflichtungen.</span></h2>
-      <p class="sub">Du musst heute noch keine Entscheidung über deinen Immobilienverkauf treffen.<br>Lern uns und dein Dashboard erst einmal kennen.</p>
+      <p class="sub"><span data-kauf="Du musst heute noch keine Entscheidung über deinen Immobilienverkauf treffen." data-miete="Du musst heute noch keine Entscheidung über deine Vermietung treffen.">Du musst heute noch keine Entscheidung über deinen Immobilienverkauf treffen.</span><br>Lern uns und dein Dashboard erst einmal kennen.</p>
     </div>
     <div class="schritte" data-reihe>
-      <div class="schritt"><i>01</i><h3>Dein Verkauf beginnt mit einem kostenlosen Konto.</h3><p>Entdecke deinen persönlichen Verkaufsbereich und mach dich in Ruhe mit allem vertraut. Kostenlos, unverbindlich und ohne Entscheidungsdruck.</p></div>
-      <div class="schritt"><i>02</i><h3>Erzähl uns von deiner Immobilie.</h3><p>Die ersten Informationen sind der Anfang deines Immobilienverkaufs. Ergänze sie, wann immer es für dich passt. Unsere kostenlosen Vorlagen stehen dir von Anfang an zur Verfügung.</p></div>
-      <div class="schritt"><i>03</i><h3>Bist du bereit, sind wir es auch.</h3><p>Du entscheidest, wann es losgeht und welche Werkbank zu deinem Immobilienverkauf passt. Zum transparenten Festpreis ab 199 €. Keine Maklerprovision. Nicht für dich. Nicht für deinen Käufer.</p></div>
+      <div class="schritt"><i>01</i><h3 data-kauf="Dein Verkauf beginnt mit einem kostenlosen Konto." data-miete="Deine Vermietung beginnt mit einem kostenlosen Konto.">Dein Verkauf beginnt mit einem kostenlosen Konto.</h3><p data-kauf="Entdecke deinen persönlichen Verkaufsbereich und mach dich in Ruhe mit allem vertraut. Kostenlos, unverbindlich und ohne Entscheidungsdruck." data-miete="Entdecke deinen persönlichen Vermietungsbereich und mach dich in Ruhe mit allem vertraut. Kostenlos, unverbindlich und ohne Entscheidungsdruck.">Entdecke deinen persönlichen Verkaufsbereich und mach dich in Ruhe mit allem vertraut. Kostenlos, unverbindlich und ohne Entscheidungsdruck.</p></div>
+      <div class="schritt"><i>02</i><h3>Erzähl uns von deiner Immobilie.</h3><p data-kauf="Die ersten Informationen sind der Anfang deines Immobilienverkaufs. Ergänze sie, wann immer es für dich passt. Unsere kostenlosen Vorlagen stehen dir von Anfang an zur Verfügung." data-miete="Die ersten Informationen sind der Anfang deiner Vermietung. Ergänze sie, wann immer es für dich passt. Unsere kostenlosen Vorlagen stehen dir von Anfang an zur Verfügung.">Die ersten Informationen sind der Anfang deines Immobilienverkaufs. Ergänze sie, wann immer es für dich passt. Unsere kostenlosen Vorlagen stehen dir von Anfang an zur Verfügung.</p></div>
+      <div class="schritt"><i>03</i><h3>Bist du bereit, sind wir es auch.</h3><p data-kauf="Du entscheidest, wann es losgeht und welche Werkbank zu deinem Immobilienverkauf passt. Zum transparenten Festpreis ab 199 €. Keine Maklerprovision. Nicht für dich. Nicht für deinen Käufer." data-miete="Du entscheidest, wann es losgeht und welche Werkbank zu deiner Vermietung passt. Zum transparenten Festpreis ab 129 €. Keine Maklerprovision. Nicht für dich. Nicht für deinen Mieter.">Du entscheidest, wann es losgeht und welche Werkbank zu deinem Immobilienverkauf passt. Zum transparenten Festpreis ab 199 €. Keine Maklerprovision. Nicht für dich. Nicht für deinen Käufer.</p></div>
     </div>
   </div>
 </section>
@@ -1010,18 +1017,18 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
       <h2 class="h2" data-woerter>Gut zu wissen.<br><span class="soft">Vertrauen beginnt <span class="zus">mit Antworten.</span></span></h2>
     </div>
     <div class="fragen">
-      <details><summary>Was kostet mich das Eigentümerdashboard?</summary><p class="a">Das Kennenlernen kostet dich keinen Cent. Dein Konto ist kostenlos. Sobald du mit deinem Verkauf richtig loslegen möchtest, stehen dir mit deiner Werkbank ab 199 € alle Dashboard-Funktionen zur Verfügung. Keine prozentuale Maklerprovision, sondern ein klarer Festpreis.</p></details>
+      <details><summary>Was kostet mich das Eigentümerdashboard?</summary><p class="a" data-kauf="Das Kennenlernen kostet dich keinen Cent. Dein Konto ist kostenlos. Sobald du mit deinem Verkauf richtig loslegen möchtest, stehen dir mit deiner Werkbank ab 199 € alle Dashboard-Funktionen zur Verfügung. Keine prozentuale Maklerprovision, sondern ein klarer Festpreis." data-miete="Das Kennenlernen kostet dich keinen Cent. Dein Konto ist kostenlos. Sobald du mit deiner Vermietung richtig loslegen möchtest, stehen dir mit deiner Werkbank ab 129 € alle Dashboard-Funktionen zur Verfügung. Keine prozentuale Maklerprovision, sondern ein klarer Festpreis.">Das Kennenlernen kostet dich keinen Cent. Dein Konto ist kostenlos. Sobald du mit deinem Verkauf richtig loslegen möchtest, stehen dir mit deiner Werkbank ab 199 € alle Dashboard-Funktionen zur Verfügung. Keine prozentuale Maklerprovision, sondern ein klarer Festpreis.</p></details>
       <details><summary>Muss ich technisch fit sein?</summary><p class="a">Überhaupt nicht. Du brauchst weder eine App noch ein besonderes Programm. Dein Dashboard funktioniert ganz einfach im Browser – am Handy, Tablet oder Laptop.</p></details>
       <details><summary>Was passiert mit meinen persönlichen Daten?</summary><p class="a">Deine privaten Daten sollen auch privat bleiben. Deshalb schützen wir deine Unterlagen und schwärzen sensible Angaben, bevor Interessenten diese zu sehen bekommen.</p></details>
-      <details><summary>Kann ich mich erst einmal unverbindlich umschauen?</summary><p class="a">Na klar! Genau dafür gibt es das kostenlose Konto. Schau dich um, lern deinen Verkaufsbereich kennen und entscheide ganz in Ruhe, wann du den nächsten Schritt machen möchtest.</p></details>
+      <details><summary>Kann ich mich erst einmal unverbindlich umschauen?</summary><p class="a" data-kauf="Na klar! Genau dafür gibt es das kostenlose Konto. Schau dich um, lern deinen Verkaufsbereich kennen und entscheide ganz in Ruhe, wann du den nächsten Schritt machen möchtest." data-miete="Na klar! Genau dafür gibt es das kostenlose Konto. Schau dich um, lern deinen Vermietungsbereich kennen und entscheide ganz in Ruhe, wann du den nächsten Schritt machen möchtest.">Na klar! Genau dafür gibt es das kostenlose Konto. Schau dich um, lern deinen Verkaufsbereich kennen und entscheide ganz in Ruhe, wann du den nächsten Schritt machen möchtest.</p></details>
     </div>
   </div>
 </section>
 
 <div class="wrap">
   <section class="schluss">
-    <h2 class="h2" data-woerter>Immobilien verkaufen, wie es zu dir passt.</h2>
-    <p class="sub">Mit uns verkaufst du selbstbestimmt, aber niemals allein. Wir geben dir die richtigen Werkzeuge, fundiertes Immobilienwissen und persönliche Unterstützung – genau dann, wenn du sie brauchst.</p>
+    <h2 class="h2" data-woerter data-kauf="Immobilien verkaufen, wie es zu dir passt." data-miete="Immobilien vermieten, wie es zu dir passt.">Immobilien verkaufen, wie es zu dir passt.</h2>
+    <p class="sub" data-kauf="Mit uns verkaufst du selbstbestimmt, aber niemals allein. Wir geben dir die richtigen Werkzeuge, fundiertes Immobilienwissen und persönliche Unterstützung – genau dann, wenn du sie brauchst." data-miete="Mit uns vermietest du selbstbestimmt, aber niemals allein. Wir geben dir die richtigen Werkzeuge, fundiertes Immobilienwissen und persönliche Unterstützung – genau dann, wenn du sie brauchst.">Mit uns verkaufst du selbstbestimmt, aber niemals allein. Wir geben dir die richtigen Werkzeuge, fundiertes Immobilienwissen und persönliche Unterstützung – genau dann, wenn du sie brauchst.</p>
     <p class="sub">Entdecke dein persönliches Eigentümerdashboard.</p>
     <p class="sub"><strong>Kostenlos. Unverbindlich. <span class="zus">Von Anfang an an deiner Seite.</span></strong></p>
     <div class="cta">
@@ -1039,6 +1046,21 @@ html.js:not(.ruhig) .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .25s 
   </div>
 </footer>
 
+<script>
+// Verkaufen / Vermieten: gleiche Logik wie auf der Startseite (data-kauf/data-miete auf Blattelementen)
+function setModus(m){
+  document.querySelectorAll("[data-kauf]").forEach(function(el){ el.textContent = el.dataset[m]; });
+  document.querySelectorAll("[data-woerter][aria-label]").forEach(function(h){ h.setAttribute("aria-label", h.textContent.replace(/\s+/g, " ").trim()); });
+  document.querySelectorAll(".hero-seg button").forEach(function(b){ b.classList.toggle("on", b.dataset.m === m); });
+  var logo = document.querySelector(".logo");
+  if(logo){
+    if(!logo.dataset.basis) logo.dataset.basis = logo.getAttribute("href");
+    logo.setAttribute("href", m === "miete" ? logo.dataset.basis + "?modus=miete" : logo.dataset.basis);
+  }
+  document.documentElement.classList.toggle("miete", m === "miete");
+}
+if(new URLSearchParams(location.search).get("modus") === "miete") setModus("miete");
+</script>
 <script>
 (function(){
   var html = document.documentElement, ruhig = html.classList.contains("ruhig");

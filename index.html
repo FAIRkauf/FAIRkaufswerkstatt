@@ -130,6 +130,7 @@ svg.sym{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-widt
 @media(max-width:980px){.hero-g{grid-template-columns:1fr;gap:48px}.hero{padding-top:48px}.hero .lead{max-width:none}}
 /* Zahlen unter dem Hero (wie Eigentümerdashboard-Seite) */
 .zahlen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:96px;text-align:left}
+html.miete .zahl b .einheit{font-size:.38em;font-weight:500;letter-spacing:-.01em}
 .zahl b{display:block;font-family:var(--display);font-size:clamp(44px,5vw,64px);font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
 .zahl > strong{display:block;margin-top:16px;font-size:17px;line-height:1.3;font-weight:600;color:var(--ink);letter-spacing:-.01em;max-width:260px;text-wrap:balance}
 .zahl > span{display:block;margin-top:8px;font-size:15px;line-height:1.45;color:var(--ink-2);max-width:260px;text-wrap:pretty}
@@ -1234,7 +1235,7 @@ html.js:not(.ruhig) .fz .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .
       <div class="zahl"><b><span data-zahl="48">48</span> h</b><strong>Nicht lange warten. Einfach starten.</strong><span>In nur 48 Stunden kann deine Immobilie professionell am Markt präsentiert werden.</span></div>
       <div class="zahl"><b>24/7</b><strong data-kauf="Dein Verkauf kennt keine Öffnungszeiten." data-miete="Deine Vermietung kennt keine Öffnungszeiten.">Dein Verkauf kennt keine Öffnungszeiten.</strong><span data-kauf="Mit deinem Eigentümerdashboard hast du deinen Immobilienverkauf jederzeit und überall im Blick." data-miete="Mit deinem Eigentümerdashboard hast du deine Vermietung jederzeit und überall im Blick.">Mit deinem Eigentümerdashboard hast du deinen Immobilienverkauf jederzeit und überall im Blick.</span></div>
       <div class="zahl"><b><span data-zahl="100">100</span> %</b><strong>Deine Immobilie. Dein letztes Wort.</strong><span data-kauf="Vom Verkaufspreis bis zur Käuferwahl: Alle Entscheidungen bleiben bei dir." data-miete="Vom Mietpreis bis zur Mieterwahl: Alle Entscheidungen bleiben bei dir.">Vom Verkaufspreis bis zur Käuferwahl: Alle Entscheidungen bleiben bei dir.</span></div>
-      <div class="zahl"><b><span data-zahl="0" data-von="3.57" data-stellen="2">0</span> %</b><strong><span>Null Provision.</span><br><span data-kauf="Für dich und deinen Käufer." data-miete="Für dich und deinen Mieter.">Für dich und deinen Käufer.</span></strong><span data-kauf="Statt 3,57 % Maklerprovision zahlst du einen festen Preis. Dein Käufer zahlt nichts." data-miete="Statt Maklerprovision zahlst du einen festen Preis. Dein Mieter zahlt nichts.">Statt 3,57 % Maklerprovision zahlst du einen festen Preis. Dein Käufer zahlt nichts.</span></div>
+      <div class="zahl"><b><span data-zahl="0" data-von="3.57" data-stellen="2">0</span> <span class="einheit" data-kauf="%" data-miete="Nettokaltmieten">%</span></b><strong><span>Null Provision.</span><br><span data-kauf="Für dich und deinen Käufer." data-miete="Für dich und deinen Mieter.">Für dich und deinen Käufer.</span></strong><span data-kauf="Statt 3,57 % Maklerprovision zahlst du einen festen Preis. Dein Käufer zahlt nichts." data-miete="Statt 2 Nettokaltmieten Maklerprovision zahlst du einen festen Preis. Dein Mieter zahlt nichts.">Statt 3,57 % Maklerprovision zahlst du einen festen Preis. Dein Käufer zahlt nichts.</span></div>
     </div>
   </div>
 </section>
@@ -1729,14 +1730,14 @@ function makler(){
   const satz = pctWert();
   const netto = miete ? kp * satz : kp * satz / 100;
   const prov = netto * 1.19;
-  document.getElementById("kpLbl").textContent = miete ? "Kaltmiete je Monat" : "Kaufpreis";
-  document.getElementById("pctLbl").textContent = miete ? "Makler, Anzahl Kaltmieten" : "Maklerprovision netto";
+  document.getElementById("kpLbl").textContent = miete ? "Nettokaltmiete je Monat" : "Kaufpreis";
+  document.getElementById("pctLbl").textContent = miete ? "Makler, Anzahl Nettokaltmieten" : "Maklerprovision netto";
   document.getElementById("pctEinheit").textContent = miete ? "Mieten" : "%";
-  document.getElementById("mkLbl").textContent = miete ? "Provision netto (" + String(satz).replace(".", ",") + " Kaltmieten)" : "Provision netto (" + String(satz).replace(".", ",") + " %)";
+  document.getElementById("mkLbl").textContent = miete ? "Provision netto (" + String(satz).replace(".", ",") + " Nettokaltmieten)" : "Provision netto (" + String(satz).replace(".", ",") + " %)";
   document.getElementById("kpVal").textContent = euroRund(kp);
   document.getElementById("mkNetto").textContent = euroRund(netto);
   document.getElementById("mkVal").textContent = euroRund(prov);
-  document.getElementById("saveVal").innerHTML = euroRund(Math.max(0, prov - c.preis)) + " bleiben bei dir<small>" + (miete ? "Festpreis statt Maklermieten, Mieter zahlen bei uns nie" : "Festpreis statt Provision, Käufer zahlen bei uns nie") + "</small>";
+  document.getElementById("saveVal").innerHTML = euroRund(Math.max(0, prov - c.preis)) + " bleiben bei dir<small>" + (miete ? "Festpreis statt Nettokaltmieten, Mieter zahlen bei uns nie" : "Festpreis statt Provision, Käufer zahlen bei uns nie") + "</small>";
 }
 if (document.getElementById("sizes")) {
   document.getElementById("kp").addEventListener("input", makler);
@@ -1774,6 +1775,9 @@ if (document.getElementById("leadForm")) document.getElementById("leadForm").add
 </script>
 <script>
 function heroLink(m){
+  // Vermietung: Provision nie in Prozent, sondern 2 Nettokaltmieten (Julija 15.12.)
+  document.documentElement.classList.toggle("miete", m === "miete");
+  document.querySelectorAll("[data-von]").forEach(z => { z.setAttribute("data-von", m === "miete" ? "2" : "3.57"); z.setAttribute("data-stellen", m === "miete" ? "0" : "2"); });
   // Hero-Knöpfe und die schwebende Leiste: Werkbank- und Live-Demo-Link tragen den Modus mit
   document.querySelectorAll(".hero-cta a, .fab a").forEach(a => {
     if (!a.dataset.basis) a.dataset.basis = a.getAttribute("href");

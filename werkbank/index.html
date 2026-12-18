@@ -27,7 +27,7 @@
 </script>
 <style>
 /* ============================================================
-   FAIRkaufswerkstatt – Seite „werkbank“ (Quelle: Claude Code/fkw-neu/index.html, gebaut mit werkzeug/seiten_bauen.py am 2026-12-16)
+   FAIRkaufswerkstatt – Seite „werkbank“ (Quelle: Claude Code/fkw-neu/index.html, gebaut mit werkzeug/seiten_bauen.py am 2026-12-18)
    Bildwelt: Werkbank · Werkzeuge · Extras, Koffer S / M / L
    v8 Feinschliff: Schrift, Gewichte und Grade wie v7 (Julija), eine Tinte,
    ein Akzent, Haarlinien statt Schatten, drei Radien, 8er-Raster.
@@ -1152,7 +1152,7 @@ html.js:not(.ruhig) .fz .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .
             <div class="sum-adv" id="sumAdv"><span>Gegenüber Einzelbuchung</span><b id="advVal">–18 %</b></div>
             <a class="btn btn-p zur-buchung" href="https://portal.fairkaufswerkstatt.de/#registrieren" id="sumCta" rel="nofollow">Weiter zur Buchung</a>
             <p class="sum-alt">Du legst dein kostenloses Konto im Eigentümerdashboard an und buchst dort. Lieber erst reden? <a href="/kontakt/">Kostenloses Erstgespräch</a></p>
-            <p class="fine" id="sumFine">Alle Preise inkl. 19 % MwSt. Die Werkbank läuft drei Monate, danach 99,90 € je Monat, jederzeit zum Monatsende beendbar. Amtsgebühren für Unterlagen werden durchgereicht.</p>
+            <p class="fine" id="sumFine">Alle Preise inkl. 19 % MwSt. Die Werkbank läuft drei Monate, danach verlängerst du monatsweise für 99,00 €, Werkbank und Inserate inklusive, ohne Abo. Amtsgebühren für Unterlagen werden durchgereicht.</p>
           </div>
         </aside>
     </div>
@@ -1215,7 +1215,7 @@ html.js:not(.ruhig) .fz .held .karte > .innen{animation:ruhe 1.8s var(--sanft) .
 /* ============================================================
    Werkbank-Konfigurator – Preise aus dem Konzept vom 04.12.2026
    ============================================================ */
-const BASIS_START = 199, BASIS_MONAT = 99.9;
+const BASIS_START = 199, BASIS_MONAT = 99;
 const basis3 = BASIS_START + 2 * BASIS_MONAT; // 398,80
 const KLASSE_MAX = {1: 49, 2: 99, 3: 149};
 const WERKZEUGE = [
@@ -1274,8 +1274,8 @@ const V_GROESSEN = [
   {id:"V", k:"M", liste:["Mietpreis und Zielgruppe","Vermietermappe","Mietvertrag und Übergabe","Bildpflege eigener Fotos"], n:"Vermietet in zwei Monaten", d:["3 Werkzeuge nach Wahl","1 Extra aus Klasse 1 nach Wahl"], preis:349, nw:3, nx:1, kl:1, preset:{w:["mp","vm","mv"], x:["bild"]}, tag:"Festpreis"},
 ];
 const MODI = {
-  kauf:  {W: WERKZEUGE,   X: EXTRAS,   G: GROESSEN,   basis: basis3, start: BASIS_START,  monat: BASIS_MONAT,  laufzeit: "3 Monate", std: "M", fine: "Alle Preise inkl. 19 % MwSt. Die Werkbank läuft drei Monate, danach 99,90 € je Monat, jederzeit zum Monatsende beendbar. Amtsgebühren für Unterlagen werden durchgereicht."},
-  miete: {W: V_WERKZEUGE, X: V_EXTRAS, G: V_GROESSEN, basis: vbasis2, start: VBASIS_START, monat: VBASIS_MONAT, laufzeit: "2 Monate", std: "V", fine: "Alle Preise inkl. 19 % MwSt. Die Werkbank läuft zwei Monate, danach 59,00 € je Monat, jederzeit zum Monatsende beendbar. Keine Rechtsprüfung, keine Übergabe vor Ort."},
+  kauf:  {W: WERKZEUGE,   X: EXTRAS,   G: GROESSEN,   basis: basis3, start: BASIS_START,  monat: BASIS_MONAT,  laufzeit: "3 Monate", std: "M", fine: "Alle Preise inkl. 19 % MwSt. Die Werkbank läuft drei Monate, danach verlängerst du monatsweise für 99,00 €, Werkbank und Inserate inklusive, ohne Abo. Amtsgebühren für Unterlagen werden durchgereicht."},
+  miete: {W: V_WERKZEUGE, X: V_EXTRAS, G: V_GROESSEN, basis: vbasis2, start: VBASIS_START, monat: VBASIS_MONAT, laufzeit: "2 Monate", std: "V", fine: "Alle Preise inkl. 19 % MwSt. Die Werkbank läuft zwei Monate, danach verlängerst du monatsweise für 59,00 €, Werkbank und Inserate inklusive, ohne Abo. Keine Rechtsprüfung, keine Übergabe vor Ort."},
 };
 let modus = "kauf", D = MODI.kauf;
 // Julija 11.12.2026: Preise der Werkstatt immer mit Cent wie im Dashboard („199,00 €“); Rechenbeispiele (Kaufpreis, Provision) in ganzen Euro
@@ -1396,7 +1396,7 @@ function render(){
   document.getElementById("sumFine").textContent = D.fine;
   const rows = [];
   if (size.preis) rows.push(`<li><span>Werkbank, ${D.laufzeit} (im Koffer)</span><b>inklusive</b></li>`);
-  else { rows.push(`<li><span>Werkbank, Start und erster Monat</span><b>${euro(D.start)}</b></li>`); rows.push(`<li><span>Jeder weitere Monat, jederzeit beendbar</span><b>${euro(D.monat)}</b></li>`); }
+  else { rows.push(`<li><span>Werkbank, Start und erster Monat</span><b>${euro(D.start)}</b></li>`); rows.push(`<li><span>Jeder weitere Monat, nur wenn du verlängerst</span><b>${euro(D.monat)}</b></li>`); }
   if (size.preis) {
     rows.push(`<li><span>${c.inklW.length} Werkzeug${c.inklW.length === 1 ? "" : "e"}, ${c.inklX.length} Extra${c.inklX.length === 1 ? "" : "s"} im Koffer</span><b>inklusive</b></li>`);
     for (const id of c.extraW) rows.push(`<li class="plus"><span>${wz(id).t}</span><b>+ ${euro(wz(id).p)}</b></li>`);
